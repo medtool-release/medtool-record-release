@@ -2,24 +2,26 @@
   "schemaVersion": 1,
   "channel": "stable",
   "appId": "com.medtool.record",
-  "versionCode": 204,
-  "versionName": "5.41.35",
-  "publishedAt": "2027-01-02T07:08:37Z",
-  "apkUrl": "https://aka.doubaocdn.com/s/NdOUcTB5bD",
+  "versionCode": 205,
+  "versionName": "5.41.36",
+  "publishedAt": "2027-01-02T07:26:27Z",
+  "apkUrl": "https://aka.doubaocdn.com/s/AZkzBfGj5f",
   "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
-  "apkSha256": "f91e4956014da54ae20a039eafb2ff984cd54600ac9549f8947483d51f28a820",
-  "apkSize": 19469618,
+  "apkSha256": "cb39398e75570fbe5c63f1b2df7c350ac5d093738e0c00724f4bdcd633080cf4",
+  "apkSize": 19471602,
   "minSupportedVersionCode": 181,
   "forceUpdate": false,
   "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
-  "releaseNotes": "界面入口调整：「检查更新 · 当前版本」按钮仅从首页底部与数据页移除，统一只放在「本机账号」页面（弹窗底部、关闭按钮上方），点击检查更新/待安装提示/下载进度逻辑不变；首页「知识库状态」等其他功能保持不变。",
+  "releaseNotes": "界面视觉重设计（设计师版式与配色）：\n1）本机账号页：重构为清爽浅灰画布+白卡细边框卡片流；白底吸顶标题栏配紧凑单行关闭键；未激活/已激活状态合并为一张柔和状态卡；昵称输入框与保存键并排；开通区去掉多层套卡和橙色大圆点，改为横向三步进度条与统一克制蓝主按钮；顶部与底部重复法律长文合并为唯一默认折叠的协议说明；检查更新入口仍只在本页底部显示。\n2）快捷工作台悬浮按钮：改为对称圆角白底胶囊浮起样式，蓝色方格线性图标替代原文件夹emoji，位置固定右下角右对齐，展开面板同步右对齐贴合。",
   "artifactStatus": "release",
   "publicationStatus": "published",
   "apkUrlStatus": "published",
   "downloadPageStatus": "published",
   "moduleCatalog": "modules/module-catalog.json",
   "releaseNotesList": [
-    "界面入口调整：「检查更新 · 当前版本」按钮仅从首页底部与数据页移除，统一只放在「本机账号」页面（弹窗底部、关闭按钮上方），点击检查更新/待安装提示/下载进度逻辑不变；首页「知识库状态」等其他功能保持不变。"
+    "界面视觉重设计（设计师版式与配色）：",
+    "1）本机账号页：重构为清爽浅灰画布+白卡细边框卡片流；白底吸顶标题栏配紧凑单行关闭键；未激活/已激活状态合并为一张柔和状态卡；昵称输入框与保存键并排；开通区去掉多层套卡和橙色大圆点，改为横向三步进度条与统一克制蓝主按钮；顶部与底部重复法律长文合并为唯一默认折叠的协议说明；检查更新入口仍只在本页底部显示。",
+    "2）快捷工作台悬浮按钮：改为对称圆角白底胶囊浮起样式，蓝色方格线性图标替代原文件夹emoji，位置固定右下角右对齐，展开面板同步右对齐贴合。"
   ],
   "sourceLayout": {
     "latestManifest": "latest/release-manifest.json",
@@ -30,7 +32,7 @@
     "nativeShellDir": "sources/android-shell-code201/",
     "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
   },
-  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.35/medtool-record-v5.41.35-code204-release.apk",
-  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.35/medtool-record-v5.41.35-code204-release.apk",
-  "signature": "6wgaFg0gWXWTxSkuGPtdSFbKuD2xU_C_F2foJp6dKYdcYtoMIP4jXZmS5UGdupfj_-0wfolxM8KYRdEhqxslGA"
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.36/medtool-record-v5.41.36-code205-release.apk",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.36/medtool-record-v5.41.36-code205-release.apk",
+  "signature": "nW_jjEaRrvPNLKIsVA6Oi4aVDE8xy4AoQtzgN3gDexRYYaVQl1pJv8QpCnLJFzui0t9xsZ4z1J9oByI0OtlYNw"
 }

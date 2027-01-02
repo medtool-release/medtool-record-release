@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "appId": "com.medtool.record",
+  "versionCode": 205,
+  "versionName": "5.41.36",
+  "publishedAt": "2027-01-02T07:26:27Z",
+  "apkUrl": "https://aka.doubaocdn.com/s/AZkzBfGj5f",
+  "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
+  "apkSha256": "cb39398e75570fbe5c63f1b2df7c350ac5d093738e0c00724f4bdcd633080cf4",
+  "apkSize": 19471602,
+  "minSupportedVersionCode": 181,
+  "forceUpdate": false,
+  "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
+  "releaseNotes": "界面视觉重设计（设计师版式与配色）：\n1）本机账号页：重构为清爽浅灰画布+白卡细边框卡片流；白底吸顶标题栏配紧凑单行关闭键；未激活/已激活状态合并为一张柔和状态卡；昵称输入框与保存键并排；开通区去掉多层套卡和橙色大圆点，改为横向三步进度条与统一克制蓝主按钮；顶部与底部重复法律长文合并为唯一默认折叠的协议说明；检查更新入口仍只在本页底部显示。\n2）快捷工作台悬浮按钮：改为对称圆角白底胶囊浮起样式，蓝色方格线性图标替代原文件夹emoji，位置固定右下角右对齐，展开面板同步右对齐贴合。",
+  "artifactStatus": "release",
+  "publicationStatus": "published",
+  "apkUrlStatus": "published",
+  "downloadPageStatus": "published",
+  "moduleCatalog": "modules/module-catalog.json",
+  "releaseNotesList": [
+    "界面视觉重设计（设计师版式与配色）：",
+    "1）本机账号页：重构为清爽浅灰画布+白卡细边框卡片流；白底吸顶标题栏配紧凑单行关闭键；未激活/已激活状态合并为一张柔和状态卡；昵称输入框与保存键并排；开通区去掉多层套卡和橙色大圆点，改为横向三步进度条与统一克制蓝主按钮；顶部与底部重复法律长文合并为唯一默认折叠的协议说明；检查更新入口仍只在本页底部显示。",
+    "2）快捷工作台悬浮按钮：改为对称圆角白底胶囊浮起样式，蓝色方格线性图标替代原文件夹emoji，位置固定右下角右对齐，展开面板同步右对齐贴合。"
+  ],
+  "sourceLayout": {
+    "latestManifest": "latest/release-manifest.json",
+    "versionedManifest": "releases/v5.41.32/release-manifest.json",
+    "modulesDir": "modules/",
+    "sourceDir": "web-code201/",
+    "sourceHtml": "web-code201/assets/medical-record-v541.html",
+    "nativeShellDir": "sources/android-shell-code201/",
+    "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
+  },
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.36/medtool-record-v5.41.36-code205-release.apk",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.36/medtool-record-v5.41.36-code205-release.apk",
+  "signature": "nW_jjEaRrvPNLKIsVA6Oi4aVDE8xy4AoQtzgN3gDexRYYaVQl1pJv8QpCnLJFzui0t9xsZ4z1J9oByI0OtlYNw"
+}
