@@ -2,27 +2,27 @@
   "schemaVersion": 1,
   "channel": "stable",
   "appId": "com.medtool.record",
-  "versionCode": 208,
-  "versionName": "5.41.39",
-  "publishedAt": "2027-01-02T09:51:36Z",
-  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.39/medtool-record-v5.41.39-code208-release.apk",
+  "versionCode": 209,
+  "versionName": "5.41.40",
+  "publishedAt": "2027-01-02T11:17:56Z",
+  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.40/medtool-record-v5.41.40-code209-release.apk",
   "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
-  "apkSha256": "1c25ceb587bcd276000bca0d4932665f99a105038bd0fc35f672c1777e333734",
-  "apkSize": 19492658,
+  "apkSha256": "ca2f040dca7b8b81ec58b6ead872e8728b5b1c67845782b9e102e643229e9078",
+  "apkSize": 19525702,
   "minSupportedVersionCode": 181,
   "forceUpdate": false,
   "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
-  "releaseNotes": "1. 修复真机（v5.41.36 / code205）点击「本机账号」时崩溃报错 BUILD_NAME is not defined 的问题：账号弹窗此前在闭包外引用了仅在更新中心内部声明的 BUILD_NAME。现改为独立函数 acctCurVersionName() 动态读取当前版本名，根治且不再写死版本字符串。\n2. 优化「本机账号」弹窗内点击「检查更新」体验：自动先关闭本机账号弹窗再打开更新中心，消除两个弹窗叠放遮挡；增加未加载完成时的延时重试兜底。\n3. 清理 APK 内误打入的 HTML 备份文件（.bak），安装包体积恢复正常（约 19.49 MB），软件原有功能与数据完全不变。\n4. 沿用原程序 PP-OCRv4 深度中文识别默认引擎，含 207 版全部检验解析与出院带药安全门禁改进。",
+  "releaseNotes": "1. OCR入口去重收敛：快捷工作台只保留一个「📷 拍照/识别」主入口直达统一识别窗，去除浮动蓝胶囊对「共享病历」等入口的遮挡；统一弹窗内「拍照识别/相册多选/解析粘贴文本」整理为等宽不换行主按钮，原「完整核对窗」保留为次级按钮。原 PP-OCRv4 引擎、原 4 项引擎下拉（自动优选/本地最准/本地快速/Paddle服务）及全部原能力完整保留、不削减。\n2. 三级查房与出院记录检验代入重构：主治医师查房、副主任/主任医师查房、普通病程、出院记录按规则区分共用/不共用检验结果；每项检验标注报告日期，辅助检查行与异常分析行数值和日期一致，修复概念张冠李戴。主任医师查房优先分析新发异常（ALT/AST/白蛋白/空腹血糖等），普通病程不重复上级已分析的检验。\n3. 出院诊断自动代入与提醒：出院单识别后自动同步出院诊断、出院时间、出院带药（含用法用量与不良反应）及青霉素过敏禁用警示；入院时间自动取自门急诊首诊记录并同步至出院记录。未录入出院诊断时表单顶部显示黄色醒目提醒，录入后转为绿色提示。\n4. 彻底封堵更新跳外部浏览器：HTML 与原生 WebView/JS桥双层拦截更新链接（.apk / release-manifest / GitHub更新页）外跳，移除更新弹窗「浏览器下载」入口，点击更新一律走原生应用内下载器与 FileProvider 安装；豆包/文心等用户主动选择的联网 AI 平台正常打开不受影响。",
   "artifactStatus": "release",
   "publicationStatus": "published",
   "apkUrlStatus": "published",
   "downloadPageStatus": "published",
   "moduleCatalog": "modules/module-catalog.json",
   "releaseNotesList": [
-    "1. 修复真机（v5.41.36 / code205）点击「本机账号」时崩溃报错 BUILD_NAME is not defined 的问题：账号弹窗此前在闭包外引用了仅在更新中心内部声明的 BUILD_NAME。现改为独立函数 acctCurVersionName() 动态读取当前版本名，根治且不再写死版本字符串。",
-    "2. 优化「本机账号」弹窗内点击「检查更新」体验：自动先关闭本机账号弹窗再打开更新中心，消除两个弹窗叠放遮挡；增加未加载完成时的延时重试兜底。",
-    "3. 清理 APK 内误打入的 HTML 备份文件（.bak），安装包体积恢复正常（约 19.49 MB），软件原有功能与数据完全不变。",
-    "4. 沿用原程序 PP-OCRv4 深度中文识别默认引擎，含 207 版全部检验解析与出院带药安全门禁改进。"
+    "1. OCR入口去重收敛：快捷工作台只保留一个「📷 拍照/识别」主入口直达统一识别窗，去除浮动蓝胶囊对「共享病历」等入口的遮挡；统一弹窗内「拍照识别/相册多选/解析粘贴文本」整理为等宽不换行主按钮，原「完整核对窗」保留为次级按钮。原 PP-OCRv4 引擎、原 4 项引擎下拉（自动优选/本地最准/本地快速/Paddle服务）及全部原能力完整保留、不削减。",
+    "2. 三级查房与出院记录检验代入重构：主治医师查房、副主任/主任医师查房、普通病程、出院记录按规则区分共用/不共用检验结果；每项检验标注报告日期，辅助检查行与异常分析行数值和日期一致，修复概念张冠李戴。主任医师查房优先分析新发异常（ALT/AST/白蛋白/空腹血糖等），普通病程不重复上级已分析的检验。",
+    "3. 出院诊断自动代入与提醒：出院单识别后自动同步出院诊断、出院时间、出院带药（含用法用量与不良反应）及青霉素过敏禁用警示；入院时间自动取自门急诊首诊记录并同步至出院记录。未录入出院诊断时表单顶部显示黄色醒目提醒，录入后转为绿色提示。",
+    "4. 彻底封堵更新跳外部浏览器：HTML 与原生 WebView/JS桥双层拦截更新链接（.apk / release-manifest / GitHub更新页）外跳，移除更新弹窗「浏览器下载」入口，点击更新一律走原生应用内下载器与 FileProvider 安装；豆包/文心等用户主动选择的联网 AI 平台正常打开不受影响。"
   ],
   "sourceLayout": {
     "latestManifest": "latest/release-manifest.json",
@@ -33,7 +33,7 @@
     "nativeShellDir": "sources/android-shell-code201/",
     "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
   },
-  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.39",
-  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.39/medtool-record-v5.41.39-code208-release.apk",
-  "signature": "uXSDb1NOVkr90YEIBzVIVb4Z7WLMX5BwLTpgsl-ZMBbFDSaKHNuCesIREnC1WA7MZivw0RWz1GGyn41eNImW_g"
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.40",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.40/medtool-record-v5.41.40-code209-release.apk",
+  "signature": "MsoTVOn_kza68zxNBrgfO5LC0iqXeQIpnQF-4JFX0O84Blajz7rayoecGK295149Yn5QUC9GKGvZK-5npwMxCg"
 }
