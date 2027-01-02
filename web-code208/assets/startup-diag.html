@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>启动诊断页</title>
+<style>
+  body{margin:0;background:#f4f7fc;color:#172033;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;padding:20px 16px calc(32px + env(safe-area-inset-bottom))}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  h1{font-size:22px;margin:0 0 8px;color:#1d4ed8}
+  h2{font-size:16px;margin:0 0 10px}
+  p{font-size:14px;margin:7px 0;color:#475569}
+  pre{white-space:pre-wrap;word-break:break-all;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:12px;color:#334155;max-height:40vh;overflow:auto}
+  button{width:100%;min-height:50px;border:0;border-radius:14px;background:#1d4ed8;color:#fff;font-size:16px;font-weight:800;margin:8px 0}
+  button.primary{background:#15803d;font-size:17px}
+  button.secondary{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+  button.ghost{background:#fff;color:#475569;border:1px solid #cbd5e1;font-weight:600}
+  .ok{color:#166534;background:#ecfdf3;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
+  .warn{color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;font-size:13px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>启动诊断页</h1>
+    <p style="color:#0f172a;font-weight:600">你的手机 WebView 和本地存储运行正常，病历数据没有丢失。点下面绿色按钮即可直接回到病历主页。</p>
+    <button class="primary" id="dlLatestBrowser" style="background:#ea580c;font-size:17px;min-height:56px">用浏览器下载最新版安装包（覆盖安装不删数据）</button>
+    <button class="primary" id="goMain">直接回到病历主页（保留全部数据）</button>
+    <button class="secondary" id="cleanGoMain">清除网页临时缓存后回主页（不删病历）</button>
+  </div>
+
+  <div class="card">
+    <h2>设备与安装包信息</h2>
+    <div class="ok" id="jsStatus">JavaScript 已执行</div>
+    <pre id="info">正在读取…</pre>
+  </div>
+
+  <div class="card">
+    <h2>为什么进了本页（原生启动与下载记录）</h2>
+    <p>以下内容来自原生层记录，能直接看出刚才触发了哪类提示或下载状态：</p>
+    <pre id="nativeLog">正在读取原生启动记录…</pre>
+    <button id="copy">复制完整诊断（含原生日志）</button>
+  </div>
+<script>
+(function(){
+  function safe(v){try{return v instanceof Error ? (v.stack||v.message) : String(v);}catch(e){return "";}}
+  var realVer = '读取中';
+  var realCode = 0;
+  try {
+    if (window.MedUpdateBridge && typeof window.MedUpdateBridge.getConfigJson === 'function') {
+      var cfg = JSON.parse(window.MedUpdateBridge.getConfigJson() || '{}');
+      if (cfg.versionName) realVer = 'v' + cfg.versionName;
+      if (cfg.versionCode) realCode = Number(cfg.versionCode) || 0;
+    }
+  } catch(e) {}
+
+  var info = {
+    apkVersion: realCode ? (realVer + '（code' + realCode + '）') : realVer,
+    time: new Date().toISOString(),
+    url: location.href,
+    ua: navigator.userAgent,
+    language: navigator.language,
+    screen: window.screen.width + 'x' + window.screen.height + ' dpr=' + window.devicePixelRatio,
+    viewport: window.innerWidth + 'x' + window.innerHeight,
+    localStorage: '未知',
+    sessionStorage: '未知',
+    indexedDB: '检测中'
+  };
+  try {
+    localStorage.setItem('__med_diag_test__', 'ok');
+    info.localStorage = localStorage.getItem('__med_diag_test__') === 'ok' ? '可用' : '读写异常';
+    localStorage.removeItem('__med_diag_test__');
+  } catch(e) { info.localStorage = '异常：' + safe(e); }
+  try {
+    sessionStorage.setItem('__med_diag_test__', 'ok');
+    info.sessionStorage = sessionStorage.getItem('__med_diag_test__') === 'ok' ? '可用' : '读写异常';
+    sessionStorage.removeItem('__med_diag_test__');
+  } catch(e) { info.sessionStorage = '异常：' + safe(e); }
+
+  var nativeExtra = '';
+  function renderNative(){
+    var txt = '当前环境未检测到原生桥（若在电脑浏览器打开属正常情况）';
+    try {
+      if (window.MedUpdateBridge && typeof window.MedUpdateBridge.getStartupDiagJson === 'function') {
+        var d = JSON.parse(window.MedUpdateBridge.getStartupDiagJson() || '{}');
+        var parts = [];
+        parts.push('安装包：' + (d.versionName || '') + '（code' + (d.versionCode || '') + '）');
+        parts.push('模型/SDK：' + (d.model || '') + ' / SDK ' + (d.sdkInt || ''));
+        parts.push('主页面完成标记：' + d.webPageFinished + '，遮罩隐藏：' + d.splashHidden);
+        parts.push('最近页面地址：' + (d.lastPageUrl || '-'));
+        var ev = String(d.events || '').trim().split('\n').filter(Boolean);
+        parts.push('--- 原生日志（最近20条）---');
+        parts.push(ev.slice(-20).join('\n') || '（无）');
+        nativeExtra = txt = parts.join('\n') + '\n\n--- 最近健康探测 ---\n' + summarizeHealth(d.health);
+      } else {
+        txt = '当前安装包原生桥较旧（无 getStartupDiagJson），可点下方复制基础诊断；安装新版本后此处会显示完整原生日志。';
+        nativeExtra = txt;
+      }
+      // 附带原生更新下载状态
+      if (window.MedUpdateBridge && typeof window.MedUpdateBridge.getUpdateStateJson === 'function') {
+        var st = window.MedUpdateBridge.getUpdateStateJson() || '{}';
+        nativeExtra += '\n\n--- 原生更新下载状态 ---\n' + st.slice(0, 1200);
+      }
+    } catch(e) { nativeExtra = '读取原生日志异常：' + safe(e); }
+    document.getElementById('nativeLog').textContent = nativeExtra;
+  }
+  function summarizeHealth(h){
+    try {
+      var arr = typeof h === 'string' ? JSON.parse(h) : h;
+      if (!Array.isArray(arr) || !arr.length) return '（无）';
+      return arr.slice(-6).map(function(x){
+        return (x.trigger||'') + ' ready=' + x.renderedReady + ' body=' + x.bodyUsable + ' portal=' + x.portalUsable + ' reasons=' + JSON.stringify(x.reasons||[]);
+      }).join('\n');
+    } catch(e) { return String(h||'').slice(0, 800); }
+  }
+
+  function text(){ return Object.keys(info).map(function(k){ return k + ': ' + info[k]; }).join('\n'); }
+  function render(){ document.getElementById('info').textContent = text(); }
+  render();
+  renderNative();
+  setTimeout(renderNative, 1200);
+
+  try {
+    var req = indexedDB.open('med_diag_probe_v1', 1);
+    req.onsuccess = function(){ info.indexedDB='可用'; try{req.result.close();}catch(e){} render(); };
+    req.onerror = function(){ info.indexedDB='异常：' + safe(req.error); render(); };
+    req.onblocked = function(){ info.indexedDB='被阻塞'; render(); };
+  } catch(e) { info.indexedDB = '异常：' + safe(e); }
+
+  document.getElementById('dlLatestBrowser').onclick = function(){
+    var url = 'https://medtool-release.github.io/medtool-record-release/latest/latest.apk';
+    try {
+      if (window.MedUpdateBridge && typeof window.MedUpdateBridge.openBrowserDownload === 'function') {
+        window.MedUpdateBridge.openBrowserDownload(url);
+        return;
+      }
+    } catch(e) {}
+    location.href = url;
+  };
+  document.getElementById('goMain').onclick = function(){
+    try {
+      if (window.MedUpdateBridge && typeof window.MedUpdateBridge.openLocalMainNow === 'function') {
+        window.MedUpdateBridge.openLocalMainNow();
+        return;
+      }
+    } catch(e) {}
+    location.replace('medical-record-v541.html?diag=' + Date.now());
+  };
+  document.getElementById('cleanGoMain').onclick = function(){
+    try {
+      if (window.MedUpdateBridge && typeof window.MedUpdateBridge.clearCacheAndOpenLocalMain === 'function') {
+        window.MedUpdateBridge.clearCacheAndOpenLocalMain();
+        return;
+      }
+    } catch(e) {}
+    try { window.caches && caches.keys && caches.keys().then(function(ks){ ks.forEach(function(k){caches.delete(k);}); }); } catch(e) {}
+    location.replace('medical-record-v541.html?clean=' + Date.now());
+  };
+  document.getElementById('copy').onclick = function(){
+    var full = text() + '\n\n===== 原生启动与下载记录 =====\n' + (nativeExtra || document.getElementById('nativeLog').textContent);
+    var done = function(){ document.getElementById('copy').textContent = '已复制完整诊断，请发给管理员'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(done).catch(done);
+    else {
+      var ta=document.createElement('textarea'); ta.value=full; document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done();
+    }
+  };
+})();
+</script>
+</body>
+</html>
