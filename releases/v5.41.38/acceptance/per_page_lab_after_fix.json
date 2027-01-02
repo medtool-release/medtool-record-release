@@ -1,0 +1,327 @@
+[
+  {
+    "page": 0,
+    "count": 8,
+    "items": [
+      {
+        "name": "白细胞计数",
+        "val": "12.6",
+        "unit": "×10⁹/L"
+      },
+      {
+        "name": "中性粒细胞百分比",
+        "val": "88",
+        "unit": "%"
+      },
+      {
+        "name": "C反应蛋白",
+        "val": "128",
+        "unit": "mg/L"
+      },
+      {
+        "name": "乳酸",
+        "val": "2.8",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "肌酐",
+        "val": "118",
+        "unit": "μmol/L"
+      },
+      {
+        "name": "尿素氮",
+        "val": "11.2",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "血清钠",
+        "val": "148",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "降钙素原",
+        "val": "2.6",
+        "unit": "ng/mL"
+      }
+    ],
+    "patient": null
+  },
+  {
+    "page": 1,
+    "count": 15,
+    "items": [
+      {
+        "name": "白细胞计数",
+        "val": "12.6",
+        "unit": "×10⁹/L"
+      },
+      {
+        "name": "中性粒细胞百分比",
+        "val": "88",
+        "unit": "%"
+      },
+      {
+        "name": "C反应蛋白",
+        "val": "128",
+        "unit": "mg/L"
+      },
+      {
+        "name": "乳酸",
+        "val": "2.8",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "肌酐",
+        "val": "118",
+        "unit": "μmol/L"
+      },
+      {
+        "name": "尿素氮",
+        "val": "11.2",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "血清钠",
+        "val": "148",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "血清钾",
+        "val": "3.4",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "碳酸氢根",
+        "val": "17",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "肌钙蛋白I",
+        "val": "0.02",
+        "unit": "ng/mL"
+      },
+      {
+        "name": "B型利钠肽",
+        "val": "168",
+        "unit": "pg/mL"
+      },
+      {
+        "name": "降钙素原",
+        "val": "2.6",
+        "unit": "ng/mL"
+      },
+      {
+        "name": "估算肾小球滤过率",
+        "val": "48",
+        "unit": "mL/min/1.73m²"
+      },
+      {
+        "name": "pH值",
+        "val": "7.33",
+        "unit": ""
+      },
+      {
+        "name": "氧分压",
+        "val": "68",
+        "unit": "mmHg"
+      }
+    ],
+    "patient": null
+  },
+  {
+    "page": 2,
+    "count": 16,
+    "items": [
+      {
+        "name": "白细胞计数",
+        "val": "11.2",
+        "unit": "×10⁹/L"
+      },
+      {
+        "name": "中性粒细胞百分比",
+        "val": "82",
+        "unit": "%"
+      },
+      {
+        "name": "C反应蛋白",
+        "val": "96",
+        "unit": "mg/L"
+      },
+      {
+        "name": "乳酸",
+        "val": "1.6",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "肌酐",
+        "val": "96",
+        "unit": "μmol/L"
+      },
+      {
+        "name": "尿素氮",
+        "val": "8.6",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "血清钠",
+        "val": "141",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "血清钾",
+        "val": "3.8",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "碳酸氢根",
+        "val": "21",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "B型利钠肽",
+        "val": "142",
+        "unit": "pg/mL"
+      },
+      {
+        "name": "D-二聚体",
+        "val": "0.62",
+        "unit": "mg/L"
+      },
+      {
+        "name": "降钙素原",
+        "val": "1.4",
+        "unit": "ng/mL"
+      },
+      {
+        "name": "白细胞介素-6",
+        "val": "52",
+        "unit": "pg/mL"
+      },
+      {
+        "name": "估算肾小球滤过率",
+        "val": "58",
+        "unit": "mL/min/1.73m²"
+      },
+      {
+        "name": "pH值",
+        "val": "7.38",
+        "unit": ""
+      },
+      {
+        "name": "氧分压",
+        "val": "78",
+        "unit": "mmHg"
+      }
+    ],
+    "patient": null
+  },
+  {
+    "page": 3,
+    "count": 16,
+    "items": [
+      {
+        "name": "白细胞计数",
+        "val": "9.6",
+        "unit": "×10⁹/L"
+      },
+      {
+        "name": "中性粒细胞百分比",
+        "val": "74",
+        "unit": "%"
+      },
+      {
+        "name": "C反应蛋白",
+        "val": "46",
+        "unit": "mg/L"
+      },
+      {
+        "name": "乳酸",
+        "val": "1.2",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "肌酐",
+        "val": "88",
+        "unit": "μmol/L"
+      },
+      {
+        "name": "尿素氮",
+        "val": "6.4",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "丙氨酸氨基转移酶",
+        "val": "48",
+        "unit": "U/L"
+      },
+      {
+        "name": "天冬氨酸氨基转移酶",
+        "val": "52",
+        "unit": "U/L"
+      },
+      {
+        "name": "白蛋白",
+        "val": "31",
+        "unit": "g/L"
+      },
+      {
+        "name": "葡萄糖",
+        "val": "8.2",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "B型利钠肽",
+        "val": "110",
+        "unit": "pg/mL"
+      },
+      {
+        "name": "D-二聚体",
+        "val": "0.45",
+        "unit": "mg/L"
+      },
+      {
+        "name": "降钙素原",
+        "val": "0.42",
+        "unit": "ng/mL"
+      },
+      {
+        "name": "白细胞介素-6",
+        "val": "22",
+        "unit": "pg/mL"
+      },
+      {
+        "name": "pH值",
+        "val": "7.40",
+        "unit": ""
+      },
+      {
+        "name": "估算肾小球滤过率",
+        "val": "64",
+        "unit": "mL/min/1.73m²"
+      }
+    ],
+    "patient": null
+  },
+  {
+    "page": 4,
+    "count": 3,
+    "items": [
+      {
+        "name": "白细胞计数",
+        "val": "7.8",
+        "unit": "×10⁹/L"
+      },
+      {
+        "name": "C反应蛋白",
+        "val": "12",
+        "unit": "mg/L"
+      },
+      {
+        "name": "降钙素原",
+        "val": "0.05",
+        "unit": "ng/mL"
+      }
+    ],
+    "patient": null
+  }
+]

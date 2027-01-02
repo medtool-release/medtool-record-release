@@ -1,0 +1,212 @@
+{
+  "gates": [
+    {
+      "label": "1. 完整2种带药信息（对照组）",
+      "blocked": false,
+      "fields": [],
+      "titles": [],
+      "audited": 0,
+      "reason": ""
+    },
+    {
+      "label": "2. 不良反应写「无不良反应」",
+      "blocked": true,
+      "fields": [
+        "adverseReaction"
+      ],
+      "titles": [
+        "第1项「苯磺酸氨氯地平片」缺少不良反应（不得写“无不良反应”，须写明已知真实不良反应，无法取得时请选择医生例外原因）"
+      ],
+      "audited": 0,
+      "reason": ""
+    },
+    {
+      "label": "3. 不良反应写「未见不良反应」",
+      "blocked": true,
+      "fields": [
+        "adverseReaction"
+      ],
+      "titles": [
+        "第2项「盐酸二甲双胍片」缺少不良反应（不得写“未见不良反应。”，须写明已知真实不良反应，无法取得时请选择医生例外原因）"
+      ],
+      "audited": 0,
+      "reason": ""
+    },
+    {
+      "label": "4. 药品名称三键全部留空",
+      "blocked": true,
+      "fields": [
+        "drugName"
+      ],
+      "titles": [
+        "第1项「未命名药品」缺少药品名称"
+      ],
+      "audited": 0,
+      "reason": ""
+    },
+    {
+      "label": "5. 疗程/总量留空",
+      "blocked": true,
+      "fields": [
+        "courseOrTotal"
+      ],
+      "titles": [
+        "第2项「盐酸二甲双胍片」缺少疗程/总量"
+      ],
+      "audited": 0,
+      "reason": ""
+    },
+    {
+      "label": "6. 过敏冲突标记(allergyStatus=conflict)",
+      "blocked": true,
+      "fields": [
+        "allergy"
+      ],
+      "titles": [
+        "第1项「苯磺酸氨氯地平片」存在过敏冲突"
+      ],
+      "audited": 0,
+      "reason": ""
+    },
+    {
+      "label": "7. 阿莫西林入带药+青霉素过敏史(联动allergyCheck)",
+      "blocked": true,
+      "fields": [
+        "allergy"
+      ],
+      "titles": [
+        "第1项「阿莫西林胶囊」存在过敏冲突"
+      ],
+      "audited": 0,
+      "reason": ""
+    },
+    {
+      "label": "8. 合法医生例外(不良反应选说明书未载明+确认时间)",
+      "blocked": false,
+      "fields": [],
+      "titles": [],
+      "audited": 1,
+      "reason": ""
+    },
+    {
+      "label": "9. 暂存草稿(isDraft=true)不拦截",
+      "blocked": false,
+      "fields": [],
+      "titles": [],
+      "audited": 0,
+      "reason": "draft_allowed"
+    }
+  ],
+  "allergy": {
+    "checkResults": {
+      "amoxicillin": "conflict",
+      "penicillinNa": "conflict",
+      "amlodipine": "manual"
+    },
+    "docCanaryCases": [
+      {
+        "label": "给药违规 canary1：青霉素G钠 800万U 静滴",
+        "type": "violation",
+        "r": {
+          "errCount": 2,
+          "allergyErrTitles": [
+            "过敏药物暴露风险：青霉素",
+            "《入院记录》 文书用药疑似包含过敏药物"
+          ]
+        }
+      },
+      {
+        "label": "给药违规 canary2：阿莫西林胶囊 0.5g 口服",
+        "type": "violation",
+        "r": {
+          "errCount": 1,
+          "allergyErrTitles": [
+            "过敏药物暴露风险：青霉素"
+          ]
+        }
+      },
+      {
+        "label": "安全告知1：青霉素过敏禁用青霉素类，切勿服用",
+        "type": "safe",
+        "r": {
+          "errCount": 0,
+          "allergyErrTitles": []
+        }
+      },
+      {
+        "label": "安全告知2：非青霉素类抗感染替代说明",
+        "type": "safe",
+        "r": {
+          "errCount": 0,
+          "allergyErrTitles": []
+        }
+      },
+      {
+        "label": "安全告知3：对青霉素过敏未使用青霉素记录",
+        "type": "safe",
+        "r": {
+          "errCount": 0,
+          "allergyErrTitles": []
+        }
+      }
+    ],
+    "doseUnitFix": [
+      "5mg",
+      "0.5g",
+      "5mg"
+    ],
+    "doseFormatAdviceSample": ""
+  },
+  "consistency": [
+    {
+      "title": "门急诊初诊病历",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "title": "入院记录",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "title": "首次病程记录",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "title": "沟通记录1（病情告知谈话）",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "title": "沟通记录2（出院带药告知）",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "title": "主治医师查房记录",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "title": "副主任医师查房记录",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "title": "主任医师查房记录",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "title": "普通日常病程记录",
+      "issueCount": 0,
+      "issues": []
+    },
+    {
+      "title": "出院记录",
+      "issueCount": 0,
+      "issues": []
+    }
+  ]
+}
