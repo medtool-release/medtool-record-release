@@ -2,35 +2,36 @@
   "schemaVersion": 1,
   "channel": "stable",
   "appId": "com.medtool.record",
-  "versionCode": 197,
-  "versionName": "5.41.28",
-  "publishedAt": "2027-01-02T04:18:46Z",
-  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.28/medtool-record-v5.41.28-code197-release.apk",
+  "versionCode": 198,
+  "versionName": "5.41.29",
+  "publishedAt": "2027-01-02T04:47:13Z",
+  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.29/medtool-record-v5.41.29-code198-release.apk",
   "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
-  "apkSha256": "f25bb7809193f7241515865dcad5750b0d53eb93d1ccdcef0374528b4e03d8fa",
-  "apkSize": 19458918,
+  "apkSha256": "de81a91187cd5141f8bae55ef046bdc90580ef0bceb0809b0c320966f8025f6f",
+  "apkSize": 19459478,
   "minSupportedVersionCode": 181,
   "forceUpdate": false,
   "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
-  "releaseNotes": "v5.41.28（code197）修复与自动更新正式版：1）修复部分手机首页卡片被截断、下方大片空白的问题，WebView 原生布局改为满屏精确高度，并优化首页与二级入口排版；2）冷启动即自动检测更新，发现新版本立即弹窗提醒，不再受旧 24 小时检查间隔与 10 秒延迟限制；3）保持单文件内联提速与公共医学库随包离线自动导入，病历与数据仅存本机。",
+  "releaseNotes": "v5.41.29（code198）更新进度与极简弹窗正式版：1）「发现新版本」弹窗只保留标题、版本号、更新说明、大小/发布时间/更新通道和底部按钮，迁移包导出导入、签名条、知识库模块列表等其他内容全部隐藏；2）点击「立即更新」后弹窗内实时显示下载进度条、百分比、已下载/总大小、速度与预计剩余时间，下载完成自动变为「安装更新」；3）修复原生进度事件因字符串未解析导致进度不动、按钮卡灰的问题；4）支持取消下载、后台下载后继续写病历、异常后一键重试。",
   "artifactStatus": "release",
   "publicationStatus": "published",
   "apkUrlStatus": "published",
   "downloadPageStatus": "published",
   "moduleCatalog": "modules/module-catalog.json",
   "releaseNotesList": [
-    "修复原生 WebView 容器高度测量过小导致的首页卡片被截断、下方大片空白问题，并优化门户与二级入口排版。",
-    "冷启动 1.5 秒内自动检测更新并立即弹窗提醒；去掉旧版 24 小时检查间隔与 10 秒延迟限制，返回前台也会检查。",
-    "单文件内联提速；14 本教材与药品不良反应原文等公共医学库随包自动离线导入；同包名同签名覆盖安装保留本机病历数据。"
+    "更新弹窗只保留版本号、更新说明、安装包大小/发布时间/更新通道与操作按钮，其余说明框、迁移包按钮、签名与知识库列表全部隐藏。",
+    "点击立即更新后，弹窗内实时显示下载进度条、百分比、已下载 MB / 总 MB、下载速度与预计剩余时间。",
+    "修复原生下载进度与完成事件以字符串回调未解析导致进度丢失、按钮永久变灰的根因。",
+    "下载完成自动切换为可用的「安装更新」，支持取消下载、后台下载及失败重试。"
   ],
   "sourceLayout": {
     "latestManifest": "latest/release-manifest.json",
-    "versionedManifest": "releases/v5.41.28/release-manifest.json",
+    "versionedManifest": "releases/v5.41.29/release-manifest.json",
     "modulesDir": "modules/",
     "sourceDir": "web-code197/",
     "code196SourceDir": "web-code196/",
     "sourceHtml": "web-code197/assets/medical-record-v541.html",
     "code196SourceHtml": "web-code196/assets/medical-record-v541.html"
   },
-  "signature": "4xP3ya4Tm7KWsfhvT81xx0iH1XekDwQS_AGG9t3ROpmn61OsUfaDP9zBk8drGETtfEim2tgZYzax_8XloL4zFg"
+  "signature": "a_CghIsDYOn2Ll6R8cEdF19em9TvPkksWUSVppJj-IgKhVKKTsgHAzeJJX1AiV_glKxFzqFNRUezTI-omXQIUA"
 }
