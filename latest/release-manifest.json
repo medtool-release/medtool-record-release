@@ -12,7 +12,7 @@
   "minSupportedVersionCode": 181,
   "forceUpdate": false,
   "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
-  "releaseNotes": "v5.41.29（code198）更新进度与极简弹窗正式版：1）「发现新版本」弹窗只保留标题、版本号、更新说明、大小/发布时间/更新通道和底部按钮，迁移包导出导入、签名条、知识库模块列表等其他内容全部隐藏；2）点击「立即更新」后弹窗内实时显示下载进度条、百分比、已下载/总大小、速度与预计剩余时间，下载完成自动变为「安装更新」；3）修复原生进度事件因字符串未解析导致进度不动、按钮卡灰的问题；4）支持取消下载、后台下载后继续写病历、异常后一键重试。",
+  "releaseNotes": "1）更新弹窗只显示版本、说明、大小与更新时间等精简信息，其他内容全部隐藏。\n2）点击「立即更新」实时显示下载进度、速度与剩余时间，完成后可直接安装。",
   "artifactStatus": "release",
   "publicationStatus": "published",
   "apkUrlStatus": "published",
@@ -33,5 +33,5 @@
     "sourceHtml": "web-code197/assets/medical-record-v541.html",
     "code196SourceHtml": "web-code196/assets/medical-record-v541.html"
   },
-  "signature": "a_CghIsDYOn2Ll6R8cEdF19em9TvPkksWUSVppJj-IgKhVKKTsgHAzeJJX1AiV_glKxFzqFNRUezTI-omXQIUA"
+  "signature": "c0KZ30I3AJX_JrR3TQDs5ieyyNeFhXv68weGqcLTLLBI00YemfeOKr9HSY19nNNbJNQ37tIyOcKvVc0B_OmX6A"
 }
