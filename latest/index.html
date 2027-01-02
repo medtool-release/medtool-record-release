@@ -60,6 +60,7 @@
     <div id="apk-error" class="note err hidden"></div>
     <div id="apk-content" class="hidden"></div>
     <div class="btn-row">
+      <a class="btn" href="./latest.apk" download="medtool-record-latest.apk" style="background:#15803d">浏览器直下最新安装包（.apk 标准文件）</a>
       <button class="btn secondary" id="reloadBtn" type="button">重新读取清单</button>
       <a class="btn ghost" href="https://github.com/medtool-release/medtool-record-release/releases/latest" target="_blank" rel="noopener">GitHub 最新 Release 页</a>
     </div>
@@ -217,7 +218,7 @@
       '</div>' +
       '<div class="btn-row">' +
         (ready
-          ? '<a class="btn" href="' + escapeHtml(m.apkUrl) + '" target="_blank" rel="noopener" download>下载 APK（v' + escapeHtml(m.versionName) + ' · ' + fmtSize(m.apkSize) + '）</a>'
+          ? '<a class="btn" href="' + escapeHtml(m.apkUrl) + '" target="_blank" rel="noopener" download>下载 APK（v' + escapeHtml(m.versionName) + ' · ' + fmtSize(m.apkSize) + '）</a>' + '<a class="btn secondary" href="./latest.apk" download="medtool-record-latest.apk">备用直下通道（GitHub Pages 固定 APK）</a>'
           : '<a class="btn ghost" href="' + escapeHtml(EMERGENCY_RELEASE_URL) + '" target="_blank" rel="noopener">前往 GitHub Release 下载页</a>') +
         '<a class="btn ghost" href="' + escapeHtml(new URL('../releases/v' + encodeURIComponent(m.versionName) + '/release-manifest.json', sourceUrl).href) + '" target="_blank" rel="noopener">查看该版本签名清单</a>' +
       '</div>' +
