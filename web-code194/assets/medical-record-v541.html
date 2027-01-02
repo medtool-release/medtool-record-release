@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><style id="v533NoProgCss">#ocrGlobalProgV524{display:none!important}</style>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><style id="bootGateV384Css">html.boot-gate-v384{background:#f3f6fa !important;}html.boot-gate-v384 body{visibility:visible !important;opacity:1 !important;background:#f3f6fa !important;}html.boot-gate-v384 #appVerBadgeV381{display:none !important;}#medDiagBannerV2,#medDiagPanelV2{position:fixed;z-index:2147483647;}</style><meta name="app-ver" content="5.41.27"><meta name="build" content="20270102-code194">
+<title>病历文书助手 · 移动端更新中心版</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --blue: #1e6fd9; --blue-light: #eaf2ff; --green: #179162; --red: #d21f26; --red-bg: #fff1f1;
+    --bg: #f3f6fa; --card: #ffffff; --text: #212936; --sub: #697482; --line: #e4e9f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
+  header { background: var(--blue); color: #fff; padding: 14px 16px 11px; }
+  header h1 { margin: 0 0 4px; font-size: 19px; font-weight: 700; }
+  header p { margin: 0; font-size: 12px; color: #dbeaff; line-height: 1.6; }
+  nav { display: flex; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  nav button { flex: 1; border: 0; background: none; padding: 12px 4px; font-size: 14px; color: var(--sub); cursor: pointer; border-bottom: 3px solid transparent; font-weight: 500; }
+  nav button.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 700; }
+  main { max-width: 960px; margin: 0 auto; padding: 8px 10px 40px; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .card { background: var(--card); border-radius: 10px; padding: 13px; margin: 10px 0; box-shadow: 0 1px 3px rgba(20,40,80,0.04); }
+  .card h3 { margin: 0 0 10px; font-size: 15px; color: var(--blue); }
+  .notice { background: #fff5f5; border-left: 4px solid var(--red); color: #9b2222; font-size: 12px; line-height: 1.7; padding: 10px 12px; border-radius: 6px; margin: 8px 0; }
+  .tip { background: var(--blue-light); color: #24548f; font-size: 12px; line-height: 1.7; padding: 10px 12px; border-radius: 6px; margin: 8px 0; }
+  label { display: block; font-size: 12px; color: var(--sub); margin: 8px 0 4px; }
+  input[type=text], input[type=password], select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px; font-size: 14px; color: var(--text); background: #fff; font-family: inherit; outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+  textarea { resize: vertical; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { border: 0; border-radius: 8px; padding: 11px 14px; font-size: 14px; color: #fff; background: var(--blue); cursor: pointer; font-weight: 600; flex: 1 1 auto; }
+  .btn.green { background: var(--green); }
+  .btn.gray { background: #566573; }
+  .btn.red { background: var(--red); }
+  .btn.outline { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
+  .btn.red-outline { background: #fff; color: var(--red); border: 1px solid #f0a3a3; }
+  .btn.sm { flex: 0 0 auto; padding: 6px 10px; font-size: 12px; font-weight: 600; border-radius: 6px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: #f7f9fc; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; }
+  .toolbar button { border: 1px solid #d6deea; background: #fff; color: var(--text); border-radius: 5px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
+  #editor { min-height: 440px; border: 1px solid var(--line); border-radius: 0 0 8px 8px; background: #fff; padding: 16px 18px; font-size: 15px; line-height: 1.9; outline: none; overflow-x: auto; font-family: "SimSun", "宋体", "Microsoft YaHei", serif; }
+  #editor:focus { border-color: var(--blue); }
+  #editor p { margin: 0 0 4px; }
+  .status { font-size: 12px; color: var(--sub); margin-top: 8px; line-height: 1.6; }
+
+  .pat-card { background: #fff; border-radius: 10px; padding: 13px 14px; margin: 10px 0; border: 1.5px solid var(--line); cursor: pointer; transition: all .15s; }
+  .pat-card:hover { border-color: var(--blue); box-shadow: 0 3px 12px rgba(30,111,217,0.10); }
+  .pat-top { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pat-name { font-size: 16px; font-weight: 700; }
+  .pat-meta { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 10px; background: #eef3fa; color: #336699; margin: 4px 4px 0 0; }
+  .tag-red { background: #ffe6e6; color: var(--red); font-weight: 600; }
+  .tag-green { background: #e5f7ee; color: #177a4e; }
+
+  .box-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
+  @media (max-width: 760px) { .box-grid { grid-template-columns: repeat(2, 1fr); } }
+  .doc-box { background: #fff; border-radius: 11px; padding: 14px 12px; cursor: pointer; border: 1.5px solid var(--line); transition: all .15s; }
+  .doc-box:hover, .doc-box:active { border-color: var(--blue); background: #f8fbff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(30,111,217,0.10); }
+  .doc-ico { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+  .doc-name { font-size: 14px; font-weight: 700; line-height: 1.4; margin-bottom: 4px; }
+  .doc-desc { font-size: 11px; color: var(--sub); line-height: 1.5; }
+  .doc-enter { margin-top: 8px; font-size: 11px; color: var(--blue); font-weight: 600; }
+
+  .pat-banner { background: #fff; border-radius: 10px; padding: 12px 14px; border-left: 5px solid var(--blue); margin: 10px 0; }
+  .doc-item { border-bottom: 1px solid var(--line); padding: 10px 0; display: flex; align-items: center; gap: 8px; }
+  .doc-item:last-child { border-bottom: 0; }
+  .data-mini { font-size: 12px; line-height: 1.7; background: #f7f9fc; border-radius: 7px; padding: 8px 10px; margin-top: 8px; color: var(--text); }
+  .pool-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .pool-table th { text-align: left; color: var(--sub); font-weight: 600; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .pool-table td { padding: 7px 4px; border-bottom: 1px solid #f0f3f7; vertical-align: top; }
+  .radio-row label { display: inline-block; margin: 4px 14px 4px 0; font-size: 13px; color: var(--text); }
+  .radio-row input { width: auto; margin-right: 4px; }
+
+  .red-mask { position: fixed; inset: 0; background: rgba(120, 10, 10, 0.55); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .red-box { background: #fff; border: 3px solid var(--red); border-radius: 14px; width: 100%; max-width: 620px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 12px 40px rgba(180,0,0,0.4); }
+  .red-head { background: var(--red); color: #fff; padding: 14px 16px; font-size: 16px; font-weight: 700; }
+  .red-body { padding: 12px 14px; overflow-y: auto; }
+  .red-item { background: var(--red-bg); border-left: 4px solid var(--red); border-radius: 6px; padding: 10px 11px; margin-bottom: 10px; }
+  .red-item-title { color: var(--red); font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .red-item-desc { color: #3a2020; font-size: 13px; line-height: 1.65; }
+  .red-item-law { color: #8b3333; font-size: 11px; margin-top: 5px; line-height: 1.5; }
+  .red-foot { padding: 11px 14px; border-top: 1px solid #f3d0d0; display: flex; flex-wrap: wrap; gap: 8px; background: #fffafa; }
+
+  .modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 998; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal-box { background: #fff; border-radius: 12px; padding: 16px; max-width: 560px; width: 100%; max-height: 85vh; overflow: auto; }
+  /* 滚筒选择器 3D 滚轮效果 */
+  .drum-wrap { position: relative; height: 170px; margin: 10px auto 4px; max-width: 520px; perspective: 760px; overflow: hidden; touch-action: pan-y; user-select: none; }
+  .drum-highlight { position: absolute; left: 4px; right: 4px; top: 62px; height: 46px; background: rgba(30,111,217,0.09); border-top: 2px solid #1e6fd9; border-bottom: 2px solid #1e6fd9; border-radius: 6px; pointer-events: none; z-index: 5; }
+  .drum-item { position: absolute; left: 6px; right: 6px; top: 62px; height: 46px; line-height: 44px; text-align: center; font-size: 13.5px; font-weight: 700; color: #2b3a4e; background: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(20,50,90,0.06); cursor: pointer; transition: transform 0.34s cubic-bezier(.2,.75,.25,1), opacity 0.34s, background 0.25s; backface-visibility: hidden; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+  .drum-item.active { color: #0f56b8; background: #eaf3ff; }
+  .drum-fade-top, .drum-fade-bottom { position: absolute; left: 0; right: 0; height: 48px; pointer-events: none; z-index: 4; }
+  .drum-fade-top { top: 0; background: linear-gradient(180deg, rgba(247,250,255,0.98) 20%, rgba(247,250,255,0) 100%); }
+  .drum-fade-bottom { bottom: 0; background: linear-gradient(0deg, rgba(238,245,255,0.98) 20%, rgba(238,245,255,0) 100%); }
+
+
+  /* ===== v2.2 临床工作台清爽增强 ===== */
+  header { padding: 11px 14px 9px !important; }
+  header h1 { font-size: 18px !important; }
+  header p { font-size: 11.5px !important; }
+  .ctx-bar { background:#fff; border:1px solid #dce6f5; border-radius:10px; padding:8px 10px; margin:8px 0 4px; box-shadow:0 1px 4px rgba(30,111,217,0.05); }
+  .ctx-bar-top { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:12px; }
+  .ctx-bar-btns { display:flex; gap:6px; margin-top:7px; }
+  .ctx-bar-btns button { flex:1; font-size:12px !important; padding:7px 4px !important; border-radius:7px; }
+  .scene-chip { border:1px solid #cfe0f7; background:#f4f8ff; color:#1e4fa3; font-size:12px; font-weight:600; padding:6px 9px; border-radius:20px; cursor:pointer; white-space:nowrap; }
+  .scene-chip:active { background:#e1eeff; }
+  .voice-btn { border:1px solid #bfd8f7; background:#eef6ff; color:#1e6fd9; font-size:11px; font-weight:600; padding:3px 8px; border-radius:12px; cursor:pointer; flex:none; margin-left:8px; }
+  .qc-stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+  .qc-stat { border-radius:8px; padding:8px 6px; text-align:center; background:#f4f8fd; border:1px solid #e1eaf8; }
+  .qc-stat b { display:block; font-size:19px; line-height:1.3; }
+  .qc-stat span { font-size:11px; color:#5b6875; }
+  .ws-compact-card { padding:10px 11px !important; margin:7px 0 !important; }
+  .ws-compact-card > div > div > div { font-size:14px !important; }
+  #editor { min-height:360px; font-size:15px; line-height:1.85; border:1px solid #dbe3ee; border-radius:8px; padding:12px; background:#fff; }
+  .toolbar button { font-size:12px !important; }
+  #drumWrap .drum-item { font-size:13px !important; }
+
+  /* ===== 双路径工作台专属样式 ===== */
+  .dp-sec-title { font-size:12px; font-weight:700; color:#14784e; margin-bottom:5px; }
+  .dp-doc-saved { background:#fff; border:1px solid #d5e5f7; border-radius:8px; padding:8px 9px; margin-top:6px; }
+  .dp-val-item { border-radius:6px; padding:7px 8px; margin-top:5px; font-size:12px; line-height:1.6; }
+  .dp-val-err { background:#fff2f2; border-left:4px solid #d21f26; color:#8c161b; }
+  .dp-val-warn { background:#fff9ec; border-left:4px solid #e69b16; color:#7a5208; }
+  .dp-val-ok { background:#eefaf3; border-left:4px solid #179162; color:#14633f; }
+  #dpRedMask { position:fixed; inset:0; background:rgba(120,10,14,0.62); z-index:150000; display:flex; align-items:center; justify-content:center; padding:14px; box-sizing:border-box; }
+  #dpRedBox { background:#fff; border:3px solid #d21f26; border-radius:12px; max-width:520px; width:100%; max-height:84vh; display:flex; flex-direction:column; box-shadow:0 12px 40px rgba(0,0,0,0.3); }
+
+  /* ===== v2.3 问诊页极简单页病历单风格 ===== */
+  #view-pat .card { margin: 8px 0 !important; padding: 11px 12px; border-radius: 10px; }
+  #pageInquiry > .row { margin-bottom: 4px; }
+  .dp-seg-bar { display:flex; gap:0; background:#eef2f7; border-radius:9px; padding:3px; margin-bottom:10px; }
+  .dp-seg-btn { flex:1; border:none; background:transparent; color:#4b5563; font-weight:700; font-size:13px; padding:9px 6px; border-radius:7px; cursor:pointer; }
+  .dp-seg-btn.active-local { background:#1e6fd9; color:#fff; box-shadow:0 1px 3px rgba(30,111,217,.25); }
+  .dp-seg-btn.active-ai { background:#179162; color:#fff; box-shadow:0 1px 3px rgba(23,145,98,.25); }
+  .dp-sec-flat { background:transparent !important; border:none !important; border-top:1px solid #e5efe9 !important; border-radius:0 !important; padding:8px 0 2px !important; margin-top:6px !important; }
+  .dp-sec-flat .row { margin-top:5px !important; }
+  .dp-val-item { padding:5px 7px !important; margin-top:4px !important; font-size:11.5px !important; line-height:1.55 !important; border-radius:5px !important; }
+  #dpI_wrap .btn, #dpF_wrap .btn { white-space:normal; line-height:1.35; }
+  .mini-label { font-size:10.5px; color:#6b7684; margin-bottom:2px; display:block; }
+  #pageInquiry label { margin-top:9px; margin-bottom:4px; font-size:12.5px; }
+  #pageInquiry textarea { font-size:13.5px !important; padding:9px 10px; border-radius:7px; }
+
+  /* ===== 三份核心结果页 + 选AI校验样式 ===== */
+  .core3-ai-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+  .core3-ai-opt { display:flex; align-items:center; gap:6px; border:1.5px solid #d7e3dc; border-radius:8px; padding:8px 9px; margin:0 !important; cursor:pointer; background:#fff; font-size:12.5px !important; font-weight:600; color:#24313d; }
+  .core3-ai-opt.checked { border-color:#179162 !important; background:#eefaf3 !important; color:#0f6b44; }
+  .core3-ai-opt .sub { display:block; font-size:10px; color:#8792a0; font-weight:400; }
+  .core3-ai-opt input { width:14px; height:14px; margin:0 !important; flex:none; }
+  .core3-doc-card { display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1px solid #d6e3f5; border-radius:10px; padding:12px 11px; margin-top:8px; cursor:pointer; }
+  .core3-doc-card:active { background:#f2f7ff; }
+</style>
+<style id="clinicalUiSystemV1">
+/* ===== CLINICAL_UI_SYSTEM_V1：临床视觉与布局规范 ===== */
+:root {
+  --ui-bg: #edf2f8; --ui-card: #ffffff;
+  --ui-ink: #10233f; --ui-text: #1e2d44; --ui-sub: #4a5b73; --ui-muted: #6b7b91;
+  --ui-line: #d8e2ef; --ui-blue: #1c5fd6; --ui-blue-dark: #164bb0; --ui-blue-soft: #eaf2ff;
+  --ui-teal: #0f766e; --ui-green: #15805d; --ui-red: #d32029;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif !important;
+  background: var(--ui-bg) !important; color: var(--ui-text) !important;
+  font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+main { max-width: 860px !important; padding: 10px 12px 56px !important; }
+/* 去除非首页重复的全局上下文导航条（各页均保留自身返回/工作台入口） */
+#globalCtxBar { display: none !important; }
+
+/* 统一按钮体系：清晰主次、触控友好 */
+.btn {
+  border-radius: 10px !important; font-weight: 600 !important; min-height: 40px;
+  letter-spacing: .2px; box-shadow: 0 1px 3px rgba(16,35,63,.05);
+  transition: background-color .15s, box-shadow .15s, transform .1s;
+}
+.btn:active { transform: translateY(1px); box-shadow: none; }
+.btn.outline { border: 1.5px solid #b9cff2 !important; color: #1b55bd !important; background: #fff !important; }
+.btn.outline:hover { background: #f3f8ff !important; }
+.btn.red-outline { border-color: #f0b4b4 !important; color: #c81e25 !important; }
+.btn.green { background: var(--ui-green) !important; color: #fff !important; }
+.btn.gray { background: #5b6b7f !important; color: #fff !important; }
+.btn.sm { min-height: 34px !important; font-size: 12.5px !important; border-radius: 8px !important; font-weight: 600 !important; }
+.btn.sm.outline { border-width: 1px !important; }
+
+/* 统一卡片、标签与输入控件 */
+.card {
+  border-radius: 13px !important; background: #fff !important;
+  border: 1px solid #dce5f2 !important; box-shadow: 0 2px 9px rgba(16,35,63,.045) !important;
+  margin: 10px 0 !important; padding: 14px !important;
+}
+.card h3 { font-size: 15.5px !important; font-weight: 800 !important; color: #173c6e !important; line-height: 1.4; }
+label { color: var(--ui-sub); font-weight: 600; line-height: 1.45; }
+input[type="text"], input[type="tel"], input[type="password"], select, textarea {
+  font-family: inherit; color: #10233f !important; border: 1.5px solid #cbd7e6 !important;
+  border-radius: 9px !important; background-color: #fff; transition: border-color .15s, box-shadow .15s;
+}
+input::placeholder, textarea::placeholder { color: #8a97a8 !important; font-weight: 400 !important; }
+input:focus, select:focus, textarea:focus {
+  border-color: #2563eb !important; box-shadow: 0 0 0 3px rgba(37,99,235,.13) !important; outline: none;
+}
+.notice { background: #fff6f5 !important; border: 1px solid #f5d2cf !important; border-left: 4px solid #d32029 !important; color: #7a1d1d !important; font-size: 13px !important; line-height: 1.7 !important; border-radius: 9px !important; }
+.tip { background: #f0f6ff !important; border: 1px solid #d5e5ff !important; color: #1e4d8c !important; font-size: 13px !important; line-height: 1.7 !important; border-radius: 9px !important; }
+
+/* ===== 首页「写病历」顶栏与规则提示 ===== */
+#pageInquiry > .row:first-child {
+  background: #fff !important; border: 1px solid #d6e3f5 !important; border-radius: 13px !important;
+  padding: 11px 13px !important; margin: 0 0 8px !important; box-shadow: 0 2px 8px rgba(16,35,63,.05) !important;
+}
+#inqPageTitle { font-size: 20px !important; font-weight: 800 !important; color: #10233f !important; line-height: 1.25 !important; letter-spacing: .5px; }
+.inq-ui-subtitle { display: none !important;  font-size: 12px; color: #52637a; margin-top: 3px; line-height: 1.4; font-weight: 500; }
+#inqPageTitle + .inq-ui-subtitle { display: block; }
+#pageInquiry #btnInqToList, #pageInquiry #btnInqToWs {
+  min-height: 38px !important; font-size: 13px !important; font-weight: 600 !important;
+  padding: 7px 12px !important; border-radius: 9px !important; white-space: nowrap;
+}
+#inqRuleDetails {
+  background: #eef5ff !important; border: 1px solid #cfe2ff !important; border-radius: 10px !important;
+  padding: 8px 12px !important; margin: 6px 0 10px !important;
+}
+#inqRuleDetails summary {
+  display: block !important; font-size: 12.5px !important; font-weight: 600 !important;
+  color: #1e4e8c !important; line-height: 1.5 !important; white-space: normal !important;
+  word-break: break-word !important; overflow: visible !important; cursor: pointer;
+}
+
+/* 六步书写卡：色阶醒目功能框 */
+#inqCard1General { border-top: 3px solid #5a6c8c !important; }
+#inqCard2ChiefPresent { border-top: 3px solid #1c5fd6 !important; }
+#inqCard3Past { border-top: 3px solid #5b52c8 !important; }
+#inqCard4Exam { border-top: 3px solid #0d7d6e !important; }
+#inqCard5Aux { border-top: 3px solid #0f766e !important; }
+#inqCard6Diag { border-top: 3px solid #b45309 !important; }
+
+#inqCard1General > div:first-child { background:#f2f5fa !important; color:#43516e !important; border-left:4px solid #5a6c8c !important; }
+#inqCard2ChiefPresent > div:first-child { background:#edf4ff !important; color:#1c5fd6 !important; border-left:4px solid #1c5fd6 !important; }
+#inqCard3Past > div:first-child { background:#f2f1fc !important; color:#4c44b0 !important; border-left:4px solid #5b52c8 !important; }
+#inqCard4Exam > div:first-child { background:#ebf8f5 !important; color:#0b6e61 !important; border-left:4px solid #0d7d6e !important; }
+#inqCard5Aux > div:first-child { background:#ecf8f4 !important; color:#0f766e !important; border-left:4px solid #0f766e !important; }
+#inqCard6Diag > div:first-child { background:#fff6e5 !important; color:#9a4508 !important; border-left:4px solid #b45309 !important; }
+
+#inqCard1General > div:first-child, #inqCard2ChiefPresent > div:first-child,
+#inqCard3Past > div:first-child, #inqCard4Exam > div:first-child,
+#inqCard5Aux > div:first-child, #inqCard6Diag > div:first-child {
+  border-radius: 8px !important; padding: 8px 11px !important; margin: 0 0 11px !important;
+  font-size: 15.5px !important; font-weight: 800 !important; line-height: 1.4 !important;
+  flex-wrap: wrap !important; align-items: center !important;
+}
+#inqCard2ChiefPresent > div:first-child { display: flex !important; justify-content: space-between !important; gap: 8px !important; }
+#coreCompleteBadge { font-size: 11.5px !important; font-weight: 700 !important; padding: 3px 9px !important; border-radius: 12px !important; }
+
+#pageInquiry > .card > label, #pageInquiry details label {
+  font-size: 13.5px !important; font-weight: 700 !important; margin-top: 10px !important; margin-bottom: 5px !important;
+}
+#pageInquiry input[type="text"], #pageInquiry select {
+  font-size: 14.5px !important; min-height: 44px !important; padding: 9px 11px !important; border-radius: 9px !important;
+}
+#pageInquiry textarea {
+  font-size: 15px !important; line-height: 1.68 !important; padding: 11px 12px !important;
+  border-radius: 10px !important; border-color: #c6d4e6 !important;
+}
+#pageInquiry details { border-radius: 9px !important; }
+#inqExtraDetails { background: #fbfcfe !important; border-style: dashed !important; border-color: #b9c8dd !important; }
+#inqExtraDetails > summary {
+  font-size: 14px !important; font-weight: 700 !important; color: #2c4a78 !important;
+  background: #f1f5fb !important; margin: -14px -14px 0 -14px !important; padding: 12px 14px !important;
+  border-radius: 12px !important; line-height: 1.5 !important; word-break: break-word;
+}
+#inqExtraDetails[open] > summary { margin-bottom: 10px !important; border-radius: 12px 12px 0 0 !important; }
+#autoPreviewDetails { background: #f8fbff !important; border: 1px solid #dce9fb !important; }
+#autoPreviewDetails > summary { font-size: 13.5px !important; font-weight: 700 !important; line-height: 1.5 !important; }
+
+/* 生命体征必填卡：高危红线醒目 + 大数字输入 */
+#vitalsReqCard {
+  background: #fff8f8 !important; border: 1px solid #f2c4c6 !important;
+  border-left: 4px solid #dc2626 !important; border-radius: 10px !important;
+  padding: 10px !important; margin: 2px 0 10px !important; box-shadow: none !important;
+}
+#vitalsReqCard input[type="text"] { min-height: 44px !important; height: 44px !important; font-size: 16px !important; font-weight: 700 !important; }
+#iqBpWrap { height: 44px !important; border-radius: 9px !important; border: 1.5px solid #cbd7e6 !important; background: #fff !important; }
+#iqSbp, #iqDbp { font-size: 16px !important; font-weight: 700 !important; }
+
+/* 辅助检查速录绿框：字号与触控优化（保持 DOM 与 ID 完全不变） */
+#inqCard5Aux > div[style*="f4fbf9"], #recInputMask div[style*="f4fbf9"] {
+  border-radius: 11px !important; border: 1px solid #b5e2d0 !important; padding: 10px !important;
+}
+#auxQuickName, #auxQuickVal, #auxQuickUnit, #nvqAuxName, #nvqAuxVal, #nvqAuxUnit {
+  font-size: 13.5px !important; min-height: 42px !important; padding: 8px 5px !important; border-radius: 8px !important; border-width: 1.5px !important;
+}
+#auxQuickName, #nvqAuxName { flex: 2.2 !important; }
+#auxQuickVal, #nvqAuxVal { flex: 1.15 !important; }
+#auxQuickUnit, #nvqAuxUnit { flex: 1.3 !important; }
+#auxQuickAddBtn, #nvqAuxAddBtn {
+  min-height: 42px !important; font-size: 13.5px !important; font-weight: 700 !important;
+  border-radius: 8px !important; padding: 8px 10px !important; background: #0f766e !important; color: #fff !important;
+}
+#auxQuickHint, #nvqAuxHint { font-size: 12px !important; line-height: 1.5 !important; }
+#homeOcrBtn, #nvOcrQuickBtn { min-height: 36px !important; font-size: 12.5px !important; font-weight: 700 !important; border-radius: 8px !important; padding: 6px 9px !important; }
+#homeOcrMsg, #nvOcrQuickMsg { font-size: 11.5px !important; line-height: 1.45 !important; color: #4b5b70 !important; }
+#iqAuxTime, #nvLabTimeInput { font-size: 14px !important; min-height: 38px !important; }
+#homeAuxTimeNowBtn, #nvLabTimeNowBtn, #homeAuxTimeSyncBtn, #nvqLabTimeSyncBtn { font-size: 12px !important; min-height: 38px !important; padding: 7px 8px !important; border-radius: 7px !important; }
+[data-time-hint="aux"] { font-size: 11.5px !important; color: #56667b !important; line-height: 1.45 !important; }
+.im8-chip { font-size: 12.5px !important; font-weight: 600 !important; border-radius: 8px !important; padding: 6px 10px !important; min-height: 32px; }
+#im8Hub_Diff > span:first-child, #im8Hub_Plan > span:first-child { font-size: 12.5px !important; font-weight: 800 !important; }
+#im8AssocHub { border: 1.5px solid #bdd8fa !important; background: #f5faff !important; border-radius: 11px !important; padding: 9px 10px !important; }
+#im8ShowDiffPlanBtn {
+  background: #1c5fd6 !important; color: #fff !important; border: none !important;
+  font-size: 12.5px !important; font-weight: 700 !important; padding: 7px 12px !important;
+  min-height: 34px !important; border-radius: 8px !important; white-space: nowrap;
+}
+
+/* 首页底部主操作卡：大绿按钮聚焦 */
+#dpI_wrap {
+  background: linear-gradient(180deg, #f5fdf9, #ecf9f2) !important;
+  border: 1.5px solid #a9dec6 !important; border-radius: 14px !important; padding: 15px 14px !important;
+}
+#dpI_wrap > div:first-child { font-size: 16px !important; font-weight: 800 !important; color: #146b4c !important; }
+#dpI_wrap > div:nth-child(2) { font-size: 12.5px !important; color: #3d5b4f !important; line-height: 1.6 !important; }
+#dpI_localCoreBtn {
+  background: linear-gradient(135deg, #1f9a6b, #157a54) !important; color: #fff !important;
+  font-size: 16.5px !important; font-weight: 800 !important; letter-spacing: .5px;
+  min-height: 54px !important; padding: 14px 16px !important; border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(21,122,84,.26) !important; margin: 0 !important;
+}
+#inqStatus, #dpI_wrap .status { font-size: 12.5px !important; line-height: 1.6 !important; color: #334155 !important; }
+
+/* 患者列表页 */
+#patSearch { min-height: 44px !important; font-size: 14.5px !important; }
+#btnNewPat { min-height: 44px !important; font-size: 14.5px !important; font-weight: 700 !important; border-radius: 10px !important; }
+.pat-card { border-radius: 12px !important; border: 1px solid #d8e3f2 !important; border-left: 4px solid #1c5fd6 !important; padding: 13px 14px !important; box-shadow: 0 2px 7px rgba(16,35,63,.04) !important; }
+.pat-name { font-size: 16.5px !important; font-weight: 800 !important; color: #10233f !important; }
+.pat-meta { font-size: 12.5px !important; color: #4a5b73 !important; line-height: 1.55 !important; }
+.tag { font-size: 11.5px !important; }
+
+/* 患者工作台：8类模板醒目优先 */
+.pat-banner { border-radius: 11px !important; border: 1px solid #d3e3fb !important; border-left: 5px solid #1c5fd6 !important; background: #f7faff !important; font-size: 13px !important; line-height: 1.65 !important; }
+#pageWorkspace .ws-top-btn { min-height: 36px !important; font-size: 13px !important; padding: 7px 12px !important; }
+#wsDocGrid { gap: 10px !important; }
+.doc-box {
+  border-radius: 12px !important; border: 1px solid #d8e4f3 !important; border-top: 3px solid #1c5fd6 !important;
+  background: #fff !important; padding: 13px 12px !important; box-shadow: 0 2px 8px rgba(16,35,63,.04) !important;
+}
+.doc-box:hover, .doc-box:active { transform: none !important; border-color: #9cc2f5 !important; background: #fbfdff !important; }
+.doc-ico { width: 38px !important; height: 38px !important; border-radius: 10px !important; font-size: 18px !important; margin-bottom: 9px !important; }
+.doc-name { font-size: 15px !important; font-weight: 800 !important; color: #10233f !important; line-height: 1.4 !important; margin-bottom: 5px !important; }
+.doc-desc { font-size: 12px !important; color: #4a5b73 !important; line-height: 1.55 !important; min-height: 36px; }
+.doc-enter { display: inline-block; font-size: 12px !important; color: #1c5fd6 !important; font-weight: 700 !important; background: #edf4ff !important; padding: 3px 8px !important; border-radius: 6px !important; margin-top: 9px !important; }
+.ws-ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.ws-ref-card { margin: 0 !important; padding: 12px !important; }
+.ws-ref-card > div { flex-direction: column !important; align-items: stretch !important; gap: 9px !important; }
+.ws-ref-card > div > div > div:first-child { font-size: 13.5px !important; line-height: 1.4 !important; }
+.ws-ref-card > div > div > div:nth-child(2) { font-size: 11.5px !important; line-height: 1.5 !important; }
+.ws-ref-card .btn { width: 100%; font-size: 12.5px !important; min-height: 38px !important; margin: 0 !important; padding: 8px 6px !important; }
+
+#im8AssocHub [style*="overflow-x"], #im8Hub_Diff, #im8Hub_Plan { scrollbar-width: thin; }
+#im8AssocHub * { scrollbar-width: thin !important; }
+#im8AssocHub div::-webkit-scrollbar { height: 3px !important; width: 3px !important; }
+#im8AssocHub div::-webkit-scrollbar-thumb { background: rgba(80,130,210,.28) !important; border-radius: 3px; }
+#im8AssocHub div::-webkit-scrollbar-track { background: transparent !important; }
+/* 三份核心文书页与单篇 AI 校验 */
+.core3-doc-card { border-radius: 12px !important; border: 1px solid #d4e1f5 !important; border-left: 4px solid #1c5fd6 !important; padding: 13px 12px !important; margin-top: 10px !important; }
+.core3-doc-card [style*="font-size:14px"] { font-size: 15.5px !important; }
+.core3-doc-card [style*="font-size:11px"] { font-size: 12px !important; color: #4a5b73 !important; }
+#core3BodyTa { font-size: 14.5px !important; line-height: 1.85 !important; padding: 12px !important; background: #fcfdff !important; }
+#core3AiCard { border: 1.5px solid #a8dfc1 !important; border-top: 3px solid #15805d !important; border-radius: 12px !important; background: #f5fcf8 !important; }
+#core3AiCard > div:first-child { font-size: 16px !important; }
+#core3AiCard .core3-ai-sub { font-size: 12.5px !important; color: #334155 !important; line-height: 1.6 !important; }
+#core3AiSelect { min-height: 46px !important; font-size: 15px !important; border-radius: 10px !important; }
+.core3-ai-select, #core3AiCard button.btn { font-size: 13.5px !important; min-height: 42px !important; }
+
+/* 共享池表格与弹窗/红窗可读性 */
+.pool-table { font-size: 12.5px !important; }
+.pool-table th { font-size: 12px !important; font-weight: 700 !important; color: #334155 !important; background: #f5f8fc; padding: 8px 5px !important; }
+.pool-table td { font-size: 12.5px !important; line-height: 1.5 !important; padding: 8px 5px !important; }
+.red-box { border-radius: 15px !important; border: 2.5px solid #d32029 !important; box-shadow: 0 16px 44px rgba(150,10,15,.38) !important; }
+.red-head { font-size: 16.5px !important; font-weight: 800 !important; padding: 14px 16px !important; }
+.red-body { padding: 13px 14px !important; }
+.red-item { border-radius: 9px !important; padding: 11px 12px !important; border-left: 4px solid #d32029 !important; }
+.red-item-title { font-size: 14px !important; font-weight: 800 !important; line-height: 1.45 !important; }
+.red-item-desc { font-size: 13.5px !important; line-height: 1.7 !important; }
+.red-item-law { font-size: 12px !important; line-height: 1.55 !important; }
+.red-foot { padding: 12px 14px !important; gap: 9px !important; }
+.red-foot .btn, #dpRedBox button { min-height: 42px !important; font-size: 13.5px !important; border-radius: 9px !important; }
+#core3LocalBtFallbackDetails:not([open]) > *:not(summary) { display: none !important; }
+.def-ai-quick-btn { display: none !important; }
+
+#core3AiWebLink { display: inline-block !important; }
+#dpF_status:empty { display: none !important; }
+#core3AiLaunchFb, #dpF_aiLaunchFeedback { margin-top: 8px !important; background: #ffffff !important; border: 1.5px solid #7ccba2 !important; border-radius: 9px !important; padding: 9px 10px !important; }
+#dpF_wrap .dp-sec-title { display: block !important; }
+.modal-box { border-radius: 14px !important; padding: 15px !important; box-shadow: 0 14px 40px rgba(10,25,50,.25) !important; }
+#recInputMask input[type="text"] { font-size: 14px !important; min-height: 42px !important; }
+.data-mini { font-size: 12.5px !important; color: #2c3b52 !important; line-height: 1.65 !important; background: #f7f9fc !important; border-radius: 8px !important; }
+
+@media (max-width: 380px) {
+  main { padding: 8px 9px 52px !important; }
+  #pageInquiry .card { padding: 12px 11px !important; }
+  #inqCard2ChiefPresent > div:first-child, #inqCard4Exam > div:first-child, #inqCard6Diag > div:first-child { font-size: 14.5px !important; }
+  #pageInquiry #btnInqToList, #pageInquiry #btnInqToWs { padding: 7px 9px !important; font-size: 12.5px !important; }
+  .ws-ref-grid { grid-template-columns: 1fr; }
+}
+</style>
+<style id="im8HubCleanGridV1">
+#im8Hub_Diff, #im8Hub_Plan {
+  overflow: visible !important; flex-wrap: wrap !important; white-space: normal !important;
+  row-gap: 8px !important; column-gap: 8px !important; max-height: none !important;
+  scrollbar-width: none !important; border-top: 1px dashed #d8e6f8 !important;
+  margin-top: 6px !important; padding: 8px 0 4px 0 !important;
+}
+#im8Hub_Diff::-webkit-scrollbar, #im8Hub_Plan::-webkit-scrollbar { display: none !important; }
+#im8Hub_Diff > span:first-child, #im8Hub_Plan > span:first-child {
+  flex: 0 0 100% !important; background: transparent !important; border: none !important;
+  padding: 0 !important; margin: 0 !important; border-radius: 0 !important;
+  font-size: 12.5px !important; font-weight: 800 !important; line-height: 1.45 !important;
+  text-overflow: clip !important; white-space: normal !important;
+}
+#im8Hub_Diff > span:first-child { color: #1d4ed8 !important; }
+#im8Hub_Plan > span:first-child { color: #0f766e !important; }
+#im8Hub_Diff .im8-chip, #im8Hub_Plan .im8-chip {
+  flex: 0 1 auto !important; max-width: 100% !important; min-height: 36px !important;
+  font-size: 12.5px !important; font-weight: 600 !important;
+  padding: 7px 11px !important; border-radius: 9px !important; line-height: 1.4 !important;
+  white-space: normal !important; word-break: break-word !important; text-overflow: clip !important;
+  border: 1.5px solid #bfd5f3 !important; background: #ffffff !important; color: #1d4e89 !important;
+  box-shadow: 0 1px 2px rgba(20,60,120,.05) !important; transition: background .12s, color .12s, border-color .12s !important;
+}
+#im8Hub_Diff .im8-chip.im8-picked, #im8Hub_Plan .im8-chip.im8-picked {
+  background: #16865f !important; border-color: #0f6b44 !important; color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(22,134,95,.24) !important; font-weight: 700 !important;
+}
+#im8Hub_Diff .im8-chip.im8-picked::before, #im8Hub_Plan .im8-chip.im8-picked::before {
+  content: "✓ "; font-weight: 800; color: #ffffff;
+}
+#im8DiseaseRow { overflow: visible !important; flex-wrap: wrap !important; white-space: normal !important; }
+</style>
+<style id="vitalsTimeUnitFixV1">
+/* 1) 生命体征标题单行 + 四列合理比例（BP 加宽，内框去边框合并为单框） */
+#vitalsReqCard > div:first-child { display:flex !important; flex-wrap:nowrap !important; justify-content:space-between !important; align-items:center !important; gap:6px !important; margin-bottom:8px !important; }
+#vitalsReqCard > div:first-child > b { white-space:nowrap !important; flex:0 1 auto !important; font-size:13px !important; letter-spacing:0 !important; }
+#vitalsReqCard > div:first-child > span { white-space:nowrap !important; flex:0 0 auto !important; font-size:10.5px !important; }
+#vitalsReqCard > div:nth-child(2) { grid-template-columns: 0.92fr 0.92fr 0.92fr 1.62fr !important; gap:5px !important; }
+#vitalsReqCard > div:nth-child(2) > div { min-width:0 !important; }
+#iqBpWrap { display:flex !important; align-items:center !important; width:100% !important; min-width:0 !important; height:44px !important; min-height:44px !important; box-sizing:border-box !important; border:1.5px solid #cbd7e6 !important; border-radius:9px !important; padding:0 4px !important; background:#fff !important; margin:0 !important; box-shadow:none !important; }
+#iqBpWrap > input#iqSbp, #iqBpWrap > input#iqDbp { display:block !important; flex:1 1 0 !important; width:0 !important; min-width:0 !important; max-width:none !important; height:40px !important; min-height:40px !important; padding:0 1px !important; margin:0 !important; border:none !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; font-size:15px !important; font-weight:800 !important; text-align:center !important; line-height:40px !important; }
+#iqBpWrap > span { flex:0 0 auto !important; font-size:14px !important; font-weight:800 !important; color:#475569 !important; padding:0 !important; margin:0 !important; line-height:1 !important; }
+
+/* 2) 报告时间行：标签+输入框第一行宽松显示完整时间，按钮排第二行紧凑整齐 */
+.lab-time-clean-row { display:flex !important; flex-wrap:wrap !important; align-items:center !important; gap:6px !important; }
+.lab-time-clean-row .lab-time-lbl { order:1 !important; flex:0 0 auto !important; white-space:nowrap !important; font-size:12px !important; font-weight:700 !important; color:#0f766e !important; }
+.lab-time-clean-row > input { order:2 !important; flex:1 1 215px !important; min-width:215px !important; height:40px !important; min-height:40px !important; font-size:14px !important; padding:7px 10px !important; margin:0 !important; text-align:left !important; letter-spacing:0 !important; }
+.lab-time-clean-row > button { order:3 !important; flex:0 0 auto !important; height:32px !important; min-height:32px !important; font-size:11.5px !important; padding:4px 10px !important; margin:0 !important; white-space:nowrap !important; }
+
+/* 3) 检验速录单位框：初始不显示，自动关联匹配到单位后再显示 */
+#auxQuickUnit:not(.u-has-assoc), #nvqAuxUnit:not(.u-has-assoc) { display:none !important; }
+#auxQuickUnit.u-has-assoc, #nvqAuxUnit.u-has-assoc { flex:1.2 1 0 !important; font-size:12px !important; padding:8px 3px !important; }
+.lab-time-clean-row > span:first-child, div:has(> input#iqAuxTime) > span:first-child, div:has(> input#nvLabTimeInput) > span:first-child { order:1 !important; flex:0 0 auto !important; white-space:nowrap !important; font-size:12px !important; font-weight:700 !important; color:#0f766e !important; }
+div:has(> input#iqAuxTime), div:has(> input#nvLabTimeInput) { display:flex !important; flex-wrap:wrap !important; align-items:center !important; gap:6px !important; }
+div:has(> input#iqAuxTime) > input, div:has(> input#nvLabTimeInput) > input { order:2 !important; flex:1 1 215px !important; min-width:215px !important; height:40px !important; min-height:40px !important; font-size:14px !important; padding:7px 10px !important; margin:0 !important; text-align:left !important; letter-spacing:0 !important; }
+div:has(> input#iqAuxTime) > button, div:has(> input#nvLabTimeInput) > button { order:3 !important; flex:0 0 auto !important; height:32px !important; min-height:32px !important; font-size:11.5px !important; padding:4px 10px !important; margin:0 !important; white-space:nowrap !important; }
+
+</style>
+<style id="vitalsGrid2x2V2">
+/* 生命体征 2×2 对称网格：杜绝 4 列挤压导致的参考值折行、输入框错位与文字截断 */
+#vitalsReqCard > div:nth-child(2) { display:grid !important; grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:9px 12px !important; align-items:start !important; }
+#vitalsReqCard > div:nth-child(2) > div { min-width:0 !important; width:100% !important; }
+#vitalsReqCard > div:nth-child(2) > div > div:nth-child(1) { font-size:12.5px !important; font-weight:800 !important; color:#24344d !important; white-space:nowrap !important; text-align:left !important; margin-bottom:2px !important; line-height:1.35 !important; }
+#vitalsReqCard > div:nth-child(2) > div > div:nth-child(2) { font-size:11px !important; font-weight:600 !important; color:#64748b !important; white-space:nowrap !important; text-align:left !important; margin-bottom:5px !important; line-height:1.3 !important; overflow:visible !important; }
+#vitalsReqCard #iqT, #vitalsReqCard #iqP, #vitalsReqCard #iqR { display:block !important; width:100% !important; height:44px !important; min-height:44px !important; max-width:100% !important; font-size:16px !important; padding:7px 6px !important; text-align:center !important; box-sizing:border-box !important; margin:0 !important; }
+#vitalsReqCard #iqBpWrap { width:100% !important; height:44px !important; min-height:44px !important; margin:0 !important; }
+#vitalsReqCard #iqBpWrap > input#iqSbp, #vitalsReqCard #iqBpWrap > input#iqDbp { font-size:16px !important; height:40px !important; }
+</style>
+
+
+<style id="medPreNatCss">
+#medPreNatWrap { margin: 3px 0 2px 0; }
+.mpn-hint { font-size: 11.5px; color: #6d7d8c; line-height: 1.45; margin: 2px 0 0 0; }
+.mpn-drop { background: #ffffff; border: 1px solid #d6e2ec; border-radius: 12px; margin-top: 5px; overflow: hidden; box-shadow: 0 4px 14px rgba(20,50,80,0.08); }
+.mpn-drop-hd { display: flex; justify-content: space-between; align-items: center; padding: 7px 11px; background: #f4f8fb; border-bottom: 1px solid #e6eef4; font-size: 12px; font-weight: 700; color: #2b5876; gap: 8px; }
+.mpn-drop-ht { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.mpn-drop-close { border: 0; background: transparent; color: #5d7a90; font-size: 12px; padding: 2px 6px; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
+.mpn-drop-list { max-height: 330px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.mpn-item { display: block; width: 100%; text-align: left; background: #fff; border: 0; border-bottom: 1px solid #eef3f7; padding: 8px 11px; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: rgba(22,140,124,0.08); }
+.mpn-item:last-child { border-bottom: 0; }
+.mpn-item:active { background: #eefaf7; }
+.mpn-it-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px 8px; }
+.mpn-it-name { font-size: 14px; font-weight: 700; color: #163e5c; line-height: 1.35; word-break: break-word; }
+.mpn-it-tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.mpn-badge { display: inline-block; font-size: 11px; font-weight: 600; line-height: 1.2; padding: 2px 6px; border-radius: 9px; white-space: nowrap; }
+.mpn-b-jia { background: #e4f6eb; color: #18793e; }
+.mpn-b-yi { background: #e7f0fe; color: #225eb5; }
+.mpn-b-mix { background: #eaf6f8; color: #176d7a; }
+.mpn-b-base { background: #f0eafc; color: #6a2cb0; }
+.mpn-b-ess { background: #f1f8f3; color: #2c6e49; border: 1px solid #cde6d4; }
+.mpn-it-no { font-size: 11px; color: #7a8d9d; white-space: nowrap; }
+.mpn-it-sub { font-size: 12px; color: #4d6173; line-height: 1.45; margin-top: 3px; word-break: break-word; }
+.mpn-it-sp { color: #0c7a67; font-weight: 700; }
+.mpn-it-nosp { color: #8a6a24; font-size: 11.5px; }
+.mpn-panel { background: #f3fbf9; border: 1px solid #bfe4d9; border-radius: 11px; padding: 7px 10px; margin-top: 6px; }
+.mpn-pn-hd { font-size: 12.5px; font-weight: 700; color: #146859; white-space: nowrap; line-height: 1.4; }
+.mpn-pn-sub { font-size: 11px; color: #5c8278; line-height: 1.4; margin: 1px 0 3px 0; }
+.mpn-pn-item { padding: 6px 0 7px 0; border-top: 1px dashed #cdeae2; }
+.mpn-pn-r1 { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.mpn-pn-title { font-size: 13px; font-weight: 700; color: #123f33; line-height: 1.4; word-break: break-word; }
+.mpn-pn-unlink { border: 0; background: transparent; color: #7c928c; font-size: 11.5px; padding: 1px 2px; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
+.mpn-pn-ref { font-size: 11.5px; color: #3f6c63; line-height: 1.4; margin-top: 1px; word-break: break-word; }
+.mpn-sp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; }
+.mpn-sp-lbl { font-size: 11.5px; color: #3d5e55; flex-shrink: 0; }
+.mpn-sp-chip { border: 1px solid #b4dcd0; background: #ffffff; color: #155e50; font-size: 12.5px; font-weight: 600; border-radius: 14px; padding: 3px 10px; line-height: 1.3; cursor: pointer; font-family: inherit; }
+.mpn-sp-chip.on { background: #167c64; border-color: #167c64; color: #ffffff; font-weight: 700; box-shadow: 0 1px 3px rgba(22,124,100,0.25); }
+.mpn-sp-fm { font-size: 11.5px; color: #5b7c73; margin-top: 4px; line-height: 1.35; word-break: break-word; }
+</style>
+
+<style id="mpnV4Css">
+.mpn-used-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid #edf4f0; flex-wrap:wrap; }
+.mpn-used-row:last-of-type { border-bottom:0; }
+.mpn-used-name { font-size:14px; font-weight:700; color:#173f35; line-height:1.4; word-break:break-word; flex:1 1 110px; min-width:0; }
+.mpn-used-timewrap { display:flex; align-items:center; gap:5px; flex:0 0 auto; max-width:100%; white-space:nowrap; }
+.mpn-used-tlabel { font-size:11.5px; color:#4d6f65; white-space:nowrap; font-weight:600; }
+input.mpn-used-time.im-start { width:148px !important; flex:0 0 148px; min-height:34px; height:34px !important; padding:5px 4px !important; font-size:12px !important; letter-spacing:-0.2px !important; border:1px solid #cde4dc; border-radius:7px; background:#fff; color:#1e332e; text-align:center; box-sizing:border-box; }
+input.mpn-used-time.im-start:focus { border-color:#179162; outline:none; }
+.mpn-tag-herb { display:inline-block; font-size:10.5px; padding:1px 6px; border-radius:8px; background:#e7f6ef; color:#13734f; font-weight:700; margin-left:6px; vertical-align:1px; white-space:nowrap; }
+.mpn-tag-inj { display:inline-block; font-size:10.5px; padding:1px 6px; border-radius:8px; background:#eaf2ff; color:#1e5fc0; font-weight:700; margin-left:6px; vertical-align:1px; white-space:nowrap; }
+</style>
+<style id="mpnV5Css">
+#mpnSearchRow { display:flex !important; align-items:center; gap:6px; width:100%; margin-top:4px; }
+#mpnSearchRow #iqMedPre { flex:1 1 auto !important; width:auto !important; min-width:0 !important; }
+.mpn-add-btn { flex:0 0 54px; width:54px; height:38px; border:1px solid #bfe0d3; background:#eef9f4; color:#13734f; font-size:13px; font-weight:700; border-radius:8px; cursor:pointer; }
+.mpn-v5-item { background:#ffffff; border:1px solid #e3efea; border-radius:9px; padding:8px 10px; margin-top:6px; }
+.mpn-v5-r1 { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.mpn-v5-name { font-size:14.5px; font-weight:700; color:#163f34; line-height:1.35; margin-right:2px; word-break:break-word; }
+.mpn-spec-num { width:64px !important; flex:0 0 64px; height:34px !important; min-height:34px !important; padding:4px 6px !important; font-size:14px !important; font-weight:600; text-align:center; border:1px solid #cfe3dc; border-radius:7px; background:#fbfefd; color:#173f35; box-sizing:border-box; }
+.mpn-spec-num:focus { border-color:#179162; outline:none; background:#fff; }
+.mpn-unit-tag { font-size:12.5px; font-weight:700; color:#246b57; margin-left:0; min-width:18px; white-space:nowrap; }
+.mpn-del-btn { margin-left:auto; border:0; background:#fff5f5; color:#b53737; font-size:11.5px; font-weight:600; padding:4px 8px; border-radius:6px; cursor:pointer; flex-shrink:0; }
+.mpn-v5-r2 { display:flex; align-items:center; gap:6px; margin-top:6px; flex-wrap:nowrap; }
+.mpn-date-lbl { font-size:12px; color:#4d6f65; white-space:nowrap; font-weight:600; }
+input.mpn-used-date { width:122px !important; flex:0 0 122px; height:34px !important; min-height:34px !important; padding:5px 6px !important; font-size:13px !important; text-align:center; border:1px solid #cfe3dc !important; border-radius:7px; background:#fff; color:#1e332e; box-sizing:border-box; }
+input.mpn-used-date:focus { border-color:#179162 !important; outline:none; }
+</style>
+<style>
+
+#im8ShowDiffPlanBtn { display: none !important; }
+[data-time-hint="medin"] { display: none !important; }
+#mpnInPanel input.mpn-used-date { width: 122px !important; flex: 0 0 122px; }
+#mpnInDrop .mpn-in-item { width:100%; text-align:left; background:#ffffff; border:1px solid #cfe0f4; border-radius:8px; padding:8px 10px; margin-top:4px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:13.5px; color:#16385b; }
+#mpnInDrop .mpn-in-item .tag-h { font-size:11px; color:#16865f; background:#e8f7f0; border-radius:4px; padding:1px 5px; flex-shrink:0; }
+#mpnInDrop .mpn-in-item .tag-s { font-size:11px; color:#1c5fd6; background:#eaf3ff; border-radius:4px; padding:1px 5px; flex-shrink:0; }
+
+</style>
+<style>
+.wr-round-opt { display:flex;align-items:center;gap:9px;padding:10px 11px;border:1.5px solid #d8e2ef;border-radius:10px;background:#fff;margin-bottom:7px;cursor:pointer;transition:all .15s;text-align:left;width:100%;box-sizing:border-box; }
+.wr-round-opt.active { border-color:#179162;background:#effaf4;box-shadow:0 0 0 1px rgba(23,145,98,.15); }
+.wr-dot { width:18px;height:18px;border-radius:50%;border:2px solid #9db2ca;flex:none;display:flex;align-items:center;justify-content:center;background:#fff; }
+.wr-round-opt.active .wr-dot { border-color:#179162;background:#179162; }
+.wr-round-opt.active .wr-dot:after { content:"";width:6px;height:6px;border-radius:50%;background:#fff; }
+.ward-sync-btn { flex:1;min-width:0;font-size:12.5px;padding:8px 6px;border:1.5px solid #9ed8b9;background:#f2fbf6;color:#14784e;font-weight:700;border-radius:8px;cursor:pointer;line-height:1.35; }
+</style>
+<style id="hideInqPresentSubV493">#inqPresentSubDetails{display:none!important;}</style>
+<style id="v501HideBoxesCss">#medHubBoxV396Inp,#medHubBoxV396Em,#uResMergeDetV396{display:none!important}</style>
+<style id="v533-diagnostic-textbook-removed-style">
+#diag10PosCard,#fpTrigD10All,#v513D10FoldSlot,#v513D10FloatMask{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<meta name="built-at" content="2027-01-01T16:58:45.898075+08:00"><!-- v540-mobile-shell-patch --><meta name="built-at" content="2027-01-01T17:14:14.001148+08:00"><!-- v541-update-center-patch --></head>
+<body style="visibility:visible !important;">
+<style id="bootSplashV545Css">
+#bootSplashV545{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;background:#eef4fb!important;display:flex!important;align-items:center!important;justify-content:center!important;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;transition:opacity .22s ease!important;margin:0!important;padding:0!important;border:0!important}
+#bootSplashV545.boot-splash-hide{opacity:0!important;pointer-events:none!important}
+#bootSplashV545 .bs-box{text-align:center;color:#0f2f66;padding:20px}
+#bootSplashV545 .bs-ico{width:56px;height:56px;margin:0 auto 14px;border-radius:15px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:34px;line-height:56px;font-weight:900;box-shadow:0 8px 20px rgba(37,99,235,.2)}
+#bootSplashV545 .bs-t{font-size:20px;font-weight:800;letter-spacing:.5px;color:#0f2f66}
+#bootSplashV545 .bs-s{margin-top:7px;font-size:12.5px;color:#64748b}
+</style>
+<div id="bootSplashV545" data-js-total="6" role="status" aria-label="正在加载"><div class="bs-box"><div class="bs-ico">+</div><div class="bs-t">病历文书助手</div><div class="bs-s">正在进入工作台…</div></div></div>
+<script id="extJsLoaderV546">
+(function () {
+  var files = ['./js/b-01-8724cbfd87.js','./js/b-02-ce309a5eec.js','./js/b-03-75fb410deb.js','./js/b-04-325b00198d.js','./js/b-05-bf72f4bd47.js','./js/b-06-b6d95b7729.js'];
+  var n = files.length;
+  var delays = [800, 1600, 3200, 6000, 10000, 15000];
+  var loadedCount = 0;
+  function setSub(t) {
+    try { var el = document.querySelector('#bootSplashV545 .bs-s'); if (el) el.textContent = t; } catch (e) {}
+  }
+  function fetchOne(i) {
+    function attempt(k) {
+      var url = k === 0 ? files[i] : (files[i] + '?retry=' + k + '_' + Date.now());
+      return fetch(url, { cache: k === 0 ? 'force-cache' : 'no-store', credentials: 'same-origin' }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      }).then(function (txt) {
+        if (!txt || txt.length < 50 || /^\s*<!doctype/i.test(txt)) throw new Error('Bad script content');
+        return txt;
+      }).catch(function () {
+        if (k < delays.length) {
+          setSub('网络波动，正在自动重试…');
+          return new Promise(function (r) { setTimeout(r, delays[k]); }).then(function () { return attempt(k + 1); });
+        }
+        setSub('网络不稳定，持续自动重连中…');
+        return new Promise(function (r) { setTimeout(r, 15000); }).then(function () { return attempt(0); });
+      });
+    }
+    return attempt(0).then(function (txt) {
+      loadedCount++;
+      setSub('正在加载核心组件 ' + loadedCount + '/' + n + '…');
+      return txt;
+    });
+  }
+  setSub('正在加载核心组件 0/' + n + '…');
+  Promise.all(files.map(function (_, i) { return fetchOne(i); })).then(function (texts) {
+    var seq = Promise.resolve();
+    texts.forEach(function (code, i) {
+      seq = seq.then(function () {
+        var sc = document.createElement('script');
+        sc.setAttribute('data-bundle', 'b-' + (i + 1));
+        sc.textContent = code;
+        var host = document.head || document.body || document.documentElement;
+        host.appendChild(sc);
+        if (sc.parentNode) sc.parentNode.removeChild(sc);
+        window.__extLoadedBundleCount = i + 1;
+        setSub('正在启动组件 ' + (i + 1) + '/' + n + '…');
+        return new Promise(function (r) { setTimeout(r, 0); });
+      });
+    });
+    return seq.then(function () {
+      window.__extJsLoaderDone = true;
+      setTimeout(function () {
+        try { if (typeof window.__extBootDismiss === 'function') window.__extBootDismiss(); } catch (e) {}
+      }, 15000);
+    });
+  });
+})();
+</script>
+
+
+
+
+<datalist id="labNames">
+  <option value="白细胞(WBC)"></option><option value="血红蛋白(Hb)"></option><option value="血小板(PLT)"></option>
+  <option value="C反应蛋白(CRP)"></option><option value="血钾(K)"></option><option value="血钠(Na)"></option>
+  <option value="肌酐(Cr)"></option><option value="白蛋白(ALB)"></option><option value="丙氨酸氨基转移酶(ALT)"></option>
+  <option value="血糖(GLU)"></option><option value="体温(T)"></option><option value="收缩压(SBP)"></option>
+  <option value="舒张压(DBP)"></option><option value="降钙素原(PCT)"></option><option value="D-二聚体"></option>
+</datalist>
+
+<header style="display:none">
+  <h1>病历文书助手 · 临床智能工作台</h1>
+  <p>像接诊一样填写 · 病历库自动补齐规范项 · 本地生成三份核心文书 · 蓝牙直输电脑</p>
+</header>
+
+<nav style="display:none">
+  <button class="active" data-tab="pat">写病历</button>
+  <button data-tab="cfg">默认AI与规范</button>
+</nav>
+
+<main>
+  <div class="ctx-bar" id="globalCtxBar">
+    <div class="ctx-bar-top">
+      <div id="globalCtxText" style="color:#2c3e50;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">当前：直接问诊</div>
+      <span style="font-size:11px;color:#179162" id="globalCtxSub">本地病历库就绪</span>
+    </div>
+    <div class="ctx-bar-btns">
+      <button type="button" class="btn sm outline" id="ctxBtnInquiry">继续问诊</button>
+      <button type="button" class="btn sm outline" id="ctxBtn8Tpl">8类模板</button>
+      <button type="button" class="btn sm outline" id="ctxBtnHistory">历史患者</button>
+      <button type="button" class="btn sm outline" id="ctxBtnEditor" style="display:none">文书编辑</button>
+    </div>
+  </div>
+  <!-- ===== 视图一：患者档案（只有打开患者后才显示 8 种模板） ===== -->
+  <section id="view-pat" class="view active">
+
+    <div id="pageList">
+      <div class="notice" style="display:none">病历文书按“患者”归档：请先新建或点选一个患者进入档案，<b>进入后才显示该患者的 8 种规范模板框</b>。同一患者所有文书共享同一套身份资料、诊断、检验数值、用药与病情分析；发现跨文书逻辑矛盾或违反法条规范时自动弹出<b>红色警示窗</b>。所有数据仅保存在当前浏览器本地。</div>
+      <div class="row" style="display:none">
+        <div style="flex:2 1 200px"><input type="text" id="patSearch" placeholder="按姓名/拼音首字母/住院号搜索…"></div>
+        <button class="btn green" id="btnNewPat" style="flex:1 1 120px">＋ 直接填写问诊</button>
+      </div>
+      <div id="patListBox" style="display:none"></div>
+    </div>
+
+    <div id="pagePatEdit" style="display:none">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <button class="btn sm outline" id="btnCancelPatEdit">← 返回</button>
+        <div style="font-weight:700;font-size:15px" id="patEditTitle">新建患者档案</div>
+      </div>
+      <div class="card">
+        <h3>基本身份资料（该患者所有文书自动引用，杜绝张冠李戴）</h3>
+        <div class="grid">
+          <div><label>患者姓名 *（可用化名）</label><input type="text" id="pfName" placeholder="如：张某某"></div>
+          <div><label>住院号 / 门诊号</label><input type="text" id="pfHospNo" placeholder="住院号"></div>
+          <div><label>性别</label><select id="pfSex"><option value="">请选择</option><option value="男">男</option><option value="女">女</option></select></div>
+          <div><label>年龄</label><input type="text" id="pfAge" placeholder="如：56岁"></div>
+          <div><label>科室</label><input type="text" id="pfDept" placeholder="如：呼吸内科"></div>
+          <div><label>床号</label><input type="text" id="pfBed" placeholder="如：3床"></div>
+          <div><label>入院日期时间（用于8h/24h时限核查）</label><input type="text" id="pfAdmit" placeholder="格式：2026-12-26 08:30"></div>
+          <div><label>病史陈述者</label><input type="text" id="pfInformant" placeholder="如：患者本人"></div>
+          <div><label>民族 / 婚姻（选填）</label><input type="text" id="pfExtra1" placeholder="如：汉族 / 已婚"></div>
+          <div><label>出生地 / 职业（选填）</label><input type="text" id="pfExtra2" placeholder="如：江苏 / 农民"></div>
+        </div>
+        <label style="color:#c82828;font-weight:700">药物过敏史（用于与用药记录/文书自动做过敏禁忌冲突核查！）</label>
+        <input type="text" id="pfAllergy" placeholder="无过敏填“无”；有过敏如实填，如：青霉素过敏、头孢过敏" style="border-color:#f0b4b4">
+      </div>
+      <div class="tip">下一步填写问诊信息：主诉、本次就诊原因、现病史、既往史、阳性体征与有鉴别诊断意义的阴性体征等（严格对应《病历书写基本规范》第18条）。保存问诊后将自动生成入院记录、首次病程记录、病情告知谈话记录。</div>
+      <div class="row"><button class="btn green" id="btnSavePatProfile" style="font-size:15px;padding:13px">保存基本信息，进入问诊采集 →</button></div>
+    </div>
+
+    <!-- ===== 第②步：问诊信息采集（规范第18条） ===== -->
+        <!-- ===== 直接问诊书写（取消新建病人独立步骤；病历库自动补齐其余规范项） ===== -->
+        <div id="pageInquiry" style="display:none">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:4px;flex-wrap:wrap;gap:6px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn sm outline" id="btnInqToList">历史病人档案</button>
+          <button class="btn sm outline" id="btnInqToWs">患者工作台（8类模板）</button>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:#179162" id="inqStepTip">按病历规范顺序填写 · 其余项病历库补齐</div>
+      </div>
+      <div class="pat-banner" id="inqPatBanner"></div>
+      <div class="notice" style="font-size:12px;line-height:1.65;margin-bottom:8px;padding:8px 10px">
+        按入院病历规范顺序书写：<b>一般资料 → 主诉 → 现病史 → 既往史 → 体格检查 → 辅助检查 → 初步诊断</b>。未填规范必填项自动从病历库按“默认正常”补齐；若与已填内容<b>互斥，红窗逐条提醒确认</b>后才生成。首次生成自动归档患者，后续进入 8 类模板均关联同一病人数据与 DRG 编码库。
+      </div>
+
+      <div class="card" id="inqCard1General" style="padding:10px 12px">
+        <div style="font-size:13.5px;font-weight:800;color:#1e4fa3;margin-bottom:6px">① 一般资料（患者标识与过敏史）</div>
+        <div style="display:grid;grid-template-columns:1.4fr 0.9fr 1fr 1.4fr;gap:6px">
+          <input type="text" id="iqPatName" placeholder="姓名/化名(选填)" style="padding:8px 6px;font-size:13px">
+          <select id="iqPatSex" style="padding:8px 2px;font-size:13px">
+            <option value="">性别</option><option value="男">男</option><option value="女">女</option>
+          </select>
+          <input type="text" id="iqPatAge" placeholder="年龄(如56岁)" style="padding:8px 6px;font-size:13px">
+          <input type="text" id="iqPatDept" placeholder="科室(如呼吸内科)" style="padding:8px 6px;font-size:13px">
+        </div>
+        <input type="text" id="iqPatAllergy" placeholder="过敏史（选填；不填默认正常写“否认药物过敏史”，有过敏请如实填写）" style="margin-top:6px;padding:8px;font-size:13px">
+      </div>
+
+      <div class="card" id="inqCard2ChiefPresent" style="padding:10px 12px">
+        <div style="font-size:13.5px;font-weight:800;color:#1e4fa3;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span>② 主诉与现病史</span><span id="coreBadgeSlot"></span></div>
+        <label style="font-weight:700;color:#212936"><span>1. 主诉 *</span></label>
+        <input type="text" id="pfChief" placeholder="如：发热伴咳嗽、咳黄痰3天">
+        <label style="font-weight:700;color:#212936"><span>2. 现病史</span></label>
+        <textarea id="pfPresent" rows="5" placeholder="直接填写完整现病史。如：3天前受凉后出现发热，最高38.6℃，伴咳嗽、咳黄色黏痰，夜间明显；自服感冒药效果不佳。发病以来精神欠佳，睡眠尚可，饮食略差，大小便正常。若某部分未写，系统将从病历库按默认正常补齐（互斥时红窗提醒）。"></textarea>
+        <label style="color:#8a5a00;font-weight:700;margin-top:8px"><span>院外（入院前）用药</span><span style="font-size:11.5px;font-weight:400;color:#6b7a8a">（入院前自行用药经过）</span></label>
+        <input type="text" id="iqMedPre" placeholder="药名+剂量用法，如：硝苯地平30mg qd（未用可留空，默认按既往史核对）" style="border-color:#ead7ab;background:#fffdf7"><div id="medPreNatWrap"></div>
+        <input type="text" id="iqMedPreTime" placeholder="院外末次用药时间 YYYY-MM-DD HH:mm（选填，应不晚于入院时间）" style="margin-top:4px;font-size:13px">
+        <details id="inqPresentSubDetails" style="display:none!important;margin-top:8px;background:#fafcff;border:1px solid #d8e6fa;border-radius:8px;padding:7px 9px">
+          <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:#1e6fd9">现病史分项辅助（就诊原因、诱因、伴随症状等 · 选填可拼入现病史）</summary>
+          <label style="margin-top:6px">本次就诊原因</label>
+          <input type="text" id="iqReason" placeholder="选填；留空时默认按“因上述症状来院就诊”表述">
+          <div style="font-size:12px;color:#697482;margin-top:6px">分项填入后，可点击下方按钮整理拼入上方“现病史”框</div>
+          <div class="grid">
+            <div><label>起病时间与诱因</label><input type="text" id="iqOnset" placeholder="如：3天前受凉后急性起病"></div>
+            <div><label>伴随症状</label><input type="text" id="iqAccompany" placeholder="如：伴畏寒乏力"></div>
+          </div>
+          <label>主要症状特点及发展变化</label>
+          <textarea id="iqSymDetail" rows="2" placeholder="选填"></textarea>
+          <label>院外诊治经过</label>
+          <input type="text" id="iqOutside" placeholder="选填">
+          <label>发病以来一般情况（已在现病史写明的可不填）</label>
+          <input type="text" id="iqGeneral" placeholder="选填">
+          <div class="row" style="margin-top:6px"><button class="btn sm outline" id="btnComposePresent" type="button">↑ 将上述分项整理拼入现病史</button></div>
+        </details>
+      </div>
+
+      <div class="card" id="inqCard3Past" style="padding:10px 12px">
+        <div style="font-size:13.5px;font-weight:800;color:#1e4fa3;margin-bottom:4px">③ 既往史与个人家族史</div>
+        <label style="font-weight:700;color:#212936"><span>3. 既往史</span></label>
+        <textarea id="pfPast" rows="2" placeholder="如：高血压病史10年，规律服药（留空的规范子项将按默认正常补齐，若与已写内容互斥会红窗逐条提醒）"></textarea>
+        <label>个人史 / 婚育月经史 / 家族史（选填，留空按规范默认正常补齐）</label>
+        <textarea id="pfFamily" rows="2" placeholder="选填；留空部分由病历库默认正常自动调入"></textarea>
+      </div>
+
+      <div class="card" id="inqCard4Exam" style="padding:10px 12px">
+        <div style="font-size:13.5px;font-weight:800;color:#1e4fa3;margin-bottom:6px">④ 体格检查（生命体征必填 + 阳性 / 鉴别阴性体征）</div>
+        <div id="vitalsSlot"></div>
+        <label style="font-weight:700;color:#179162"><span>4. 阳性体征</span></label>
+        <textarea id="iqPosSign" rows="2" placeholder="如：体温38.5℃，咽部充血，右下肺呼吸音粗，可闻及散在湿啰音" style="border-color:#bfe6d3"></textarea>
+        <label style="color:#24548f;font-weight:700"><span>5. 鉴别阴性体征</span></label>
+        <textarea id="iqNegSign" rows="2" placeholder="如：无口唇发绀，无颈静脉怒张，未闻及哮鸣音，心律齐无杂音，无双下肢水肿" style="border-color:#bfd5f2;background:#fafdff"></textarea>
+        <details id="inqPeExtraDetails" style="margin-top:6px">
+          <summary style="font-size:12.5px;color:#4b5f76;cursor:pointer">专科情况 / 其他查体补充（选填）</summary>
+          <label>专科情况补充</label>
+          <input type="text" id="iqSpec" placeholder="选填；留空按默认正常补齐专科情况参考">
+          <label>其他查体补充</label>
+          <input type="text" id="pfPe" placeholder="选填">
+        </details>
+        <div id="vitalsSeedTmp" style="display:none">
+          <label>生命体征</label>
+          <div class="grid">
+            <input type="text" id="iqT" placeholder="T 体温：如 38.2℃">
+            <input type="text" id="iqP" placeholder="P 脉搏：如 96次/分">
+            <input type="text" id="iqR" placeholder="R 呼吸：如 20次/分">
+            <input type="text" id="iqBP" placeholder="BP 血压：如 128/76mmHg">
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="inqCard5Aux" style="padding:10px 12px">
+        <div style="font-size:13.5px;font-weight:800;color:#1e4fa3;margin-bottom:4px">⑤ 辅助检查</div>
+        <label style="color:#0f766e;font-weight:700"><span>6. 辅助检查</span></label>
+        <textarea id="iqAuxExam" rows="2" placeholder="如：胸片示双肺纹理增粗；心电图示窦性心动过速（下方速录的检验数值会自动汇入文书辅助检查段）"></textarea>
+        <div style="background:#f4fbf9;border:1px solid #bfe6d8;border-radius:8px;padding:7px 8px;margin-top:6px"><div style="font-size:12px;font-weight:700;color:#0f766e;margin-bottom:4px">检验结果速录（打字/拼音首字母自动配单位，直接键入数值）</div><div style="display:flex;gap:5px;align-items:center"><input type="text" id="auxQuickName" autocomplete="off" placeholder="项目/首字母" style="flex:2.1;margin:0;padding:8px 6px;font-size:14px;min-width:0"><input type="text" id="auxQuickVal" inputmode="decimal" autocomplete="off" placeholder="结果" style="flex:1;margin:0;padding:8px 5px;font-size:14px;min-width:0"><input type="text" id="auxQuickUnit" autocomplete="off" placeholder="单位" style="flex:1.1;margin:0;padding:8px 4px;font-size:13px;background:#fff;min-width:0"><button type="button" id="auxQuickAddBtn" class="btn sm green" style="flex:0 0 auto;padding:8px 10px;font-size:12.5px;margin:0">加入</button></div><div id="auxQuickHint" style="font-size:11.5px;color:#475569;margin-top:4px;line-height:1.45">基于《临床检验基础》第5版参考区间，输入汉字/缩写/拼音首字母自动匹配。</div><div id="auxQuickChips" style="display:none;flex-wrap:wrap;gap:4px;margin-top:4px"></div><div id="auxLabChips" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px"></div><div style="margin-top:6px;padding-top:5px;border-top:1px dashed #cde9de;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><button type="button" id="homeOcrBtn" style="flex:0 0 auto;border:1px solid #99d5c2;background:#fff;color:#0f766e;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:600;margin:0">📷 OCR拍照/上传化验单</button><span id="homeOcrMsg" style="flex:1;min-width:130px;font-size:11px;color:#64748b;line-height:1.35">识别结果自动配单位进入已加项，请核对数值</span></div><input type="file" id="homeOcrFile" accept="image/*" multiple style="display:none"><details id="homePasteDet" style="margin-top:4px;font-size:11.5px;color:#0f766e"><summary style="cursor:pointer;font-weight:600;padding:2px 0">粘贴化验单文字离线提取（或查看/修正 OCR 文字）</summary><textarea id="homePasteTxt" rows="2" placeholder="如：&#10;白细胞计数 12.6 10^9/L ↑&#10;C反应蛋白 48.2 mg/L" style="width:100%;box-sizing:border-box;margin-top:4px;padding:6px;border:1px solid #bfe6d8;border-radius:6px;font-size:12px"></textarea><button type="button" id="homeParseBtn" style="border:1px solid #99d5c2;background:#fff;color:#0f766e;border-radius:6px;padding:4px 8px;font-size:11.5px;margin-top:4px;margin-left:0">提取文字中的检验并配单位</button></details><div style="margin-top:6px"><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap"><span style="font-size:12px;color:#0f766e;font-weight:600;flex:0 0 auto">报告时间</span><input type="text" id="iqAuxTime" placeholder="纯数字如12270830" style="flex:1;margin:0;padding:6px;font-size:12.5px;min-width:0"><button type="button" id="homeAuxTimeNowBtn" style="flex:0 0 auto;border:1px solid #99d5c2;background:#fff;color:#0f766e;border-radius:6px;padding:6px 8px;font-size:11.5px;margin:0">当前</button><button type="button" id="homeAuxTimeSyncBtn" title="把上方报告时间统一应用到已加入的所有检验项" style="flex:0 0 auto;border:1px solid #bfe6d8;background:#eefaf5;color:#0f766e;border-radius:6px;padding:6px 7px;font-size:11px;margin:0">同步已加项</button><button type="button" id="auxRefSavedLabsBtn" style="display:none;flex:0 0 auto;border:1px solid #99d5c2;background:#fff;color:#0f766e;border-radius:6px;padding:6px 8px;font-size:11.5px;margin:0">引用已存检验</button></div><div data-time-hint="aux" style="font-size:10.5px;color:#64748b;margin-top:3px;line-height:1.4">只输数字即可：0830＝今天08:30，12270830＝12月27日08:30</div></div></div>
+      </div>
+
+      <div class="card" id="inqCard6Diag" style="padding:10px 12px">
+        <div style="font-size:13.5px;font-weight:800;color:#1e4fa3;margin-bottom:4px">⑥ 初步诊断（关联 DRG 3.0 目录与 ICD-10 编码库）</div>
+        <label style="color:#1e6fd9;font-weight:700"><span>7. 初步诊断</span></label>
+        <input type="text" id="iqInquiryDiag" placeholder="如：社区获得性肺炎；高血压病2级" style="border-color:#b8d4f7;background:#f8fbff;font-weight:600">
+      </div>
+
+      <details class="card" id="inqExtraDetails" style="padding:10px 12px">
+        <summary style="cursor:pointer;font-size:13px;font-weight:700;color:#1e6fd9">规范补充项（诊断依据 · 鉴别诊断 · 诊疗计划 · 入院后已用药物；不填默认正常补齐）</summary>
+        <div style="margin-top:8px">
+          <label>诊断依据要点</label>
+          <textarea id="iqBasis" rows="2" placeholder="选填；留空将根据主诉、病史与阳性体征客观归纳"></textarea>
+          <label>需鉴别的疾病及理由</label>
+          <textarea id="iqDiffDx" rows="2" placeholder="如：肺结核、急性支气管炎等"></textarea>
+          <label>拟定诊疗计划</label>
+          <textarea id="iqPlan" rows="2" placeholder="选填；留空按规范补齐常规检查、监测与对症评估计划"></textarea>
+          <div style="margin-top:8px;padding-top:4px;border-top:1px dashed #d5e0ef">
+            <div style="background:#f7faff;border:1px solid #c9dcf5;border-radius:8px;padding:7px 8px;margin-top:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:12.5px;font-weight:700;color:#1e4fa3">入院后已用药物（开始时间须在入院后且不晚于当前）</span>
+            <button type="button" id="iqAddMedInBtn" class="btn sm outline" style="padding:4px 8px;font-size:11.5px;margin:0;flex:0 0 auto">+ 添加</button>
+          </div>
+          <div id="iqMedInRows" style="margin-top:6px"></div>
+          <div style="font-size:11px;color:#6b7a8a">每行：药名 ｜ 剂量与用法 ｜ 开始用药时间（留空默认按入院时间）</div>
+        </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card" id="autoPreviewDetails" style="background:#f8fbff;border:1px solid #d6e4fb;padding:10px 12px">
+        <summary style="cursor:pointer;color:#1e4fa3;font-size:13px;font-weight:700;list-style:revert">病历库自动补齐预览（查看默认正常调入项 · 点击展开）</summary>
+        <div class="row" style="justify-content:flex-end;margin-top:6px">
+          <button class="btn sm outline" id="btnRefreshAutoPreview" type="button" style="font-size:12px;padding:5px 10px">刷新预览</button>
+        </div>
+        <div id="autoFillPreviewBox" style="font-size:12px;color:#2c3e50;line-height:1.75;margin-top:6px"></div>
+      </details>
+
+      <div class="card" style="border:1.5px solid #b8d9c8;background:#f7fffb">
+        <h3 style="color:#179162;margin-bottom:6px">生成本次三份核心文书（先查互斥 → 逐条红窗确认 → 确认入档）</h3>
+        <div style="font-size:12px;color:#3b5b4c;line-height:1.7">生成并自动保存到该患者名下：<b>① 入院记录　② 首次病程记录　③ 病情告知谈话记录</b>。默认正常补齐项均来自规范必写结构及病历库正常句式参考，正式使用前请核对实测生命体征与一般资料。</div>
+        <div class="row">
+          <button class="btn green" id="btnGenAutoLocal" type="button" style="font-size:15px;padding:13px">本地生成三份核心文书（免费离线 · 自动补齐入档）</button>
+        </div>
+        <div class="row" style="display:none">
+          <button class="btn" id="btnGenAutoAi" type="button">交给手机 AI 生成全套文书（免费调AI · 带共享病历数据）</button>
+        </div>
+        <div class="status" id="inqStatus"></div>
+      </div>
+    </div>
+
+
+<!-- ===== 第③步：自动生成结果展示 ===== -->
+    <div id="pageGenResult" style="display:none">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:4px">
+        <button class="btn sm outline" id="btnGenBackInq">← 返回修改问诊信息</button>
+        <button class="btn sm outline" id="btnGenBackWs">进入患者工作台 →</button>
+      </div>
+      <div class="pat-banner" id="genResBanner"></div>
+      <div class="card">
+        <div style="font-size:13px;color:#179162;font-weight:700;margin-bottom:8px">✓ 已根据本次问诊信息与患者共享数据自动生成并保存到该患者名下（点击标签切换查看）：</div>
+        <div class="row" id="genTabRow" style="margin-top:0"></div>
+        <div class="notice" style="margin-top:8px">红色【请补充】及风险提示段需由医师结合查体与知情谈话实际补充确认；每份文书独立成篇，复制或下载后请审核签名。正式病历严禁涂改伪造。</div>
+        <div class="tip" id="genPreviewBox" style="background:#fafcff;color:#212936;font-size:14px;line-height:1.85;max-height:420px;overflow:auto;border:1px solid #e4e9f0"></div>
+        <div class="row">
+          <button class="btn green" id="btnGenOpenEdit">进入富文本编辑（含红窗质控）</button>
+          <button class="btn" id="btnGenCopyDoc">复制本篇富文本</button>
+          <button class="btn gray" id="btnGenDownloadDoc">下载本篇 Word(.doc)</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pageWorkspace" style="display:none">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:4px">
+        <button class="btn sm outline" id="btnBackPatList">← 返回患者列表</button>
+        <div>
+          <button class="btn sm outline" id="btnEditCurPat">编辑患者基本档案</button>
+          <button class="btn sm red-outline" id="btnDelPat">删除此患者</button>
+        </div>
+      </div>
+      <div class="pat-banner" id="wsBanner"></div>
+      <div class="card" style="border:1.5px solid #cfe0f8">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <h3 style="margin:0">共享临床数据中心（跨文书逻辑关联的核心）</h3>
+          <div>
+            <button class="btn sm outline" id="btnOpenPool">管理诊断 / 检验 / 用药</button>
+            <button class="btn sm red" id="btnFullCheck">一键核查全部逻辑</button>
+          </div>
+        </div>
+        <div class="data-mini" id="wsPoolSummary"></div>
+      </div>
+      <div class="card" style="border:1.5px solid #b8d9c8;background:#f9fffc">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div><div style="font-weight:700;font-size:15px;color:#179162">问诊采集与一键生成文书</div><div style="font-size:12px;color:#4c6b5c;margin-top:2px">录入主诉、就诊原因、既往史、阳性及阴性体征 → 自动生成入院记录、首次病程、谈话记录</div></div>
+          <button class="btn green sm" id="btnWsGoInquiry" style="font-size:13px;padding:9px 14px">进入问诊采集 →</button>
+        </div>
+      </div>
+      <div class="card" style="border:1.5px solid #d5c7f2;background:#fbf9ff">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div><div style="font-weight:700;font-size:15px;color:#6a3fb5">📚 沟通与知情同意模板库（269篇）</div><div style="font-size:12px;color:#5c4d75;margin-top:2px">内置您上传的《医疗知情同意书汇编》：病危通知、输血、拒绝治疗、各专科手术/操作/检查风险与同意书全文</div></div>
+          <button class="btn sm" id="btnOpenLibWs" style="background:#6a3fb5;font-size:13px;padding:9px 14px">选择沟通模板 →</button>
+        </div>
+      </div>
+      <div class="card" style="border:1.5px solid #f2d5a7;background:#fffbf4">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div><div style="font-weight:700;font-size:15px;color:#b25b14">📖 各科病历书写范文参考库</div><div style="font-size:12px;color:#7d5c38;margin-top:2px">内置您上传的范文资料：24个专科入院记录、首程、病程、手术、出院等198篇范例与书写要点</div></div>
+          <button class="btn sm" id="btnOpenSamplesWs" style="background:#e07b24;font-size:13px;padding:9px 14px">查阅参考范文 →</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>选择文书模板（当前患者：<span id="wsNameTag"></span>）</h3>
+        <div class="box-grid" id="wsDocGrid"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">该患者名下的文书档案（<span id="wsDocCount">0</span> 份）</h3>
+          <span style="font-size:11px;color:var(--sub)">点击标题重新载入编辑</span>
+        </div>
+        <div id="wsDocList"></div>
+      </div>
+    </div>
+
+    <div id="pageLib" style="display:none">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:4px">
+        <button class="btn sm outline" id="btnLibBack">← 返回</button>
+        <div style="font-size:13px;font-weight:700;color:#6a3fb5" id="libTitleTag">沟通与知情同意模板库</div>
+      </div>
+      <div class="pat-banner" id="libPatBanner" style="font-size:12px;line-height:1.7"></div>
+      <div class="card">
+        <div class="grid">
+          <div><label>按分科筛选</label><select id="libCatFilter"></select></div>
+          <div><label>搜索模板名称或首字母（如：输血、wx、胸穿）</label><input type="text" id="libSearch" placeholder="输入汉字或拼音首字母…"></div>
+        </div>
+        <div class="status" id="libCountTip"></div>
+        <div id="libListBox" style="max-height:330px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:8px"></div>
+      </div>
+      <div id="libDetailWrap" style="display:none">
+        <div class="card" style="border:2px solid #6a3fb5">
+          <h3 style="color:#6a3fb5" id="libDetailTitle"></h3>
+          <div class="data-mini" id="libDetailMeta" style="margin-bottom:6px"></div>
+          <div id="libDetailPreview" style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:320px;overflow:auto;font-size:13px;line-height:1.8;white-space:pre-wrap"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn green" id="btnLibGenTalk">① 生成【病情沟通谈话记录】</button>
+            <button class="btn" id="btnLibGenFull" style="background:#6a3fb5">② 生成【标准知情同意书全文】</button>
+          </div>
+          <div class="row">
+            <button class="btn outline" id="btnLibFillForm">③ 带入知情告知表单微调</button>
+          </div>
+          <div class="status">① 自动把该项目的真实风险、获益填入规范谈话记录（含替代方案、明确同意/拒绝与签名栏）；② 输出您上传汇编中的原版同意书全文并自动填入患者身份与诊断；三种方式生成后均保存到该患者名下并进入编辑器（支持红窗质控、复制富文本与下载 Word）。</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pageSamples" style="display:none">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:4px">
+        <button class="btn sm outline" id="btnSamplesBack">← 返回</button>
+        <div style="font-size:13px;font-weight:700;color:#b25b14">各科病历书写范文参考库</div>
+      </div>
+      <div class="pat-banner" id="smPatBanner" style="font-size:12px;line-height:1.7"></div>
+      <div class="notice">提示：以下范文摘自经典病案书写教材（部分示例年代较早，如 kPa 血压单位等旧习惯），<b>仅供学习专科病史组织、拟诊讨论思路与术语表达</b>。切勿将范文中他人的姓名、数值、诊断照抄进本患者病历；正式文书格式与时限以现行《病历书写基本规范》及本系统红窗质控为准。</div>
+      <div class="card">
+        <div class="grid">
+          <div><label>文书类型</label><select id="smTypeFilter">
+            <option value="ALL">全部文书类型</option>
+            <option value="入院记录">入院记录范文</option>
+            <option value="首次病程记录">首次病程记录范文</option>
+            <option value="日常病程记录">日常病程记录范文</option>
+            <option value="出院记录">出院记录范文</option>
+            <option value="手术记录">手术记录范文</option>
+            <option value="阶段小结">阶段小结范文</option>
+            <option value="交接班记录">交接班/接班记录范文</option>
+            <option value="入院病历（完整版）">完整入院病历范文</option>
+            <option value="专科书写要求">各专科病历书写要求</option>
+            <option value="转院记录">转院记录范文</option>
+            <option value="死亡报告">死亡报告范文</option>
+          </select></div>
+          <div><label>专科筛选</label><select id="smSpecFilter"></select></div>
+        </div>
+        <label>按病种或术语搜索（如：慢阻肺、肺心病、阑尾炎、骨折、甲亢）</label>
+        <input type="text" id="smKwFilter" placeholder="输入病种/关键词或拼音首字母…">
+        <div class="status" id="smCountTip"></div>
+        <div id="smListBox" style="max-height:310px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:8px"></div>
+      </div>
+      <div id="smDetailWrap" style="display:none">
+        <div class="card" style="border:2px solid #e07b24">
+          <h3 style="color:#b25b14" id="smDetailTitle"></h3>
+          <div class="data-mini" id="smDetailMeta" style="margin-bottom:6px"></div>
+          <div id="smDetailPreview" style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:340px;overflow:auto;font-size:13px;line-height:1.85;white-space:pre-wrap"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" id="btnSmCopy" style="background:#e07b24">复制本篇范文全文</button>
+            <button class="btn green" id="btnSmAiRef">结合本患者数据参考范文写病历</button>
+          </div>
+          <div class="row"><button class="btn outline" id="btnSmGoForm">打开本患者对应文书录入表单（用共享数据填写）</button></div>
+          <div class="status">“结合本患者数据参考范文写病历”：只借鉴范文的行文结构与专业术语表达，严禁把范文里的姓名、数值、剂量或诊断套到本患者身上。已配 API Key 时直接生成并保存到该患者名下；未配 Key 可免费复制提示词打开豆包网页生成。</div>
+          <div class="status" id="smAiStatus" style="color:#b25b14"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pagePool" style="display:none">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:4px">
+        <button class="btn sm outline" id="btnPoolBack">← 返回患者工作台</button>
+        <div style="font-weight:700;font-size:15px" id="poolPatTitle">共享数据中心</div>
+      </div>
+      <div class="tip">在此录入一次诊断、检查检验数值和用药，进入任何模板时都会自动引用。若修改了共享数据导致与已保存文书不一致（如同日同检验项不同值、用药与过敏冲突），返回时会弹出红窗提醒。</div>
+      <div class="card">
+        <h3>一、临床诊断记录（初步 / 修正 / 补充 / 出院诊断）</h3>
+        <div class="row">
+          <div style="flex:3"><input type="text" id="dgText" placeholder="诊断名称，如：社区获得性肺炎"></div>
+          <div style="flex:2"><select id="dgKind"><option>初步诊断</option><option>修正诊断</option><option>补充诊断</option><option>出院诊断</option></select></div>
+        </div>
+        <div class="row">
+          <div style="flex:2"><input type="text" id="dgTime" placeholder="确定时间 YYYY-MM-DD HH:mm（可空为当前）"></div>
+          <button class="btn green sm" id="btnAddDg" style="height:38px">＋ 添加诊断</button>
+        </div>
+        <table class="pool-table" id="dgTable"></table>
+      </div>
+      <div class="card">
+        <h3>二、检查检验结果库（数值 + 检验日期绑定，防止跨文书改值）</h3>
+        <div class="row">
+          <div style="flex:2"><label style="margin-top:0">项目名称（常用项自动带参考范围）</label><input type="text" id="lbName" list="labNames" placeholder="如：白细胞(WBC)"></div>
+          <div style="flex:1.2"><label style="margin-top:0">结果数值</label><input type="text" id="lbVal" placeholder="如：12.5"></div>
+          <div style="flex:1.2"><label style="margin-top:0">单位</label><input type="text" id="lbUnit" placeholder="×10⁹/L"></div>
+        </div>
+        <div class="row">
+          <div style="flex:1"><label style="margin-top:0">参考下限</label><input type="text" id="lbLow" placeholder="3.5"></div>
+          <div style="flex:1"><label style="margin-top:0">参考上限</label><input type="text" id="lbHigh" placeholder="9.5"></div>
+          <div style="flex:2"><label style="margin-top:0">检验日期时间</label><input type="text" id="lbTime" placeholder="如：2026-12-25 06:30"></div>
+        </div>
+        <label>备注 / 报告单描述</label>
+        <input type="text" id="lbNote" placeholder="选填，如：中性粒细胞比例85%">
+        <div class="row"><button class="btn green sm" id="btnAddLab" style="height:38px">＋ 录入检验结果</button></div>
+        <div id="labListBox"></div>
+      </div>
+      <div class="card">
+        <h3>三、用药记录 / 医嘱库（自动与过敏史比对）</h3>
+        <div class="row">
+          <div style="flex:2"><label style="margin-top:0">药品名称</label><input type="text" id="mdName" placeholder="如：注射用头孢呋辛钠"></div>
+          <div style="flex:1"><label style="margin-top:0">单次剂量</label><input type="text" id="mdDose" placeholder="如：1.5"></div>
+          <div style="flex:1"><label style="margin-top:0">单位</label><select id="mdUnit"><option>g</option><option>mg</option><option>ml</option><option>μg</option><option>单位</option><option>片</option><option>支</option></select></div>
+        </div>
+        <div class="row">
+          <div style="flex:1"><label style="margin-top:0">途径</label><select id="mdRoute"><option>静滴</option><option>口服</option><option>静注</option><option>肌注</option><option>皮下注射</option><option>泵入</option><option>雾化吸入</option></select></div>
+          <div style="flex:1"><label style="margin-top:0">频次</label><input type="text" id="mdFreq" placeholder="如：bid / q8h / qd / st"></div>
+        </div>
+        <div class="row">
+          <div style="flex:2"><label style="margin-top:0">开始时间（可空）</label><input type="text" id="mdStart" placeholder="YYYY-MM-DD HH:mm"></div>
+          <div style="flex:2"><label style="margin-top:0">停止时间（空=在用）</label><input type="text" id="mdEnd" placeholder="留空表示正在使用"></div>
+          <div style="flex:1.5"><label style="margin-top:0">用途</label><select id="mdDischarge"><option value="0">住院医嘱</option><option value="1">出院带药</option></select></div>
+        </div>
+        <div class="row"><button class="btn green sm" id="btnAddMed" style="height:38px">＋ 添加用药记录</button></div>
+        <div id="medListBox"></div>
+      </div>
+    </div>
+
+    <div id="pageForm" style="display:none">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:4px">
+        <button class="btn sm outline" id="btnFormBack">← 返回该患者工作台</button>
+        <div style="font-weight:700;font-size:15px" id="fmTitle">专属文书</div>
+      </div>
+      <div class="pat-banner" id="fmPatInfo" style="padding:10px 12px;font-size:12px;line-height:1.7"></div>
+      <div class="card">
+        <div class="tip" id="fmLawTip" style="margin-top:0"></div>
+        <div id="fmDynamicFields"></div>
+      </div>
+      <div class="card">
+        <h3>生成文书（二选一）</h3>
+        <div class="row">
+          <button class="btn" id="btnFmTemplate">本地规范模板生成（免费离线 · 直接成稿）</button>
+          <button class="btn green" id="btnFmApi">AI生成（免费 · 自动带共享病历数据）</button>
+        </div>
+        <div class="row" style="margin-top:4px">
+          <button class="btn sm outline" id="btnFmPromptOnly" style="font-size:12px;padding:7px 10px;color:#5b6875">查看 / 复制提示词（手动粘贴到AI用）</button>
+          <button class="btn gray" id="btnFmDoubao" style="display:none" tabindex="-1"></button>
+        </div>
+        <div class="status" id="fmStatus"></div>
+      </div>
+    </div>
+    <!-- ===== 滚筒式生成发送页（三种生成方式滚筒切换 + 跳转相应 AI） ===== -->
+    <div id="pageDrumSend" style="display:none">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:4px">
+        <button class="btn sm outline" id="btnDrumBack">← 返回模板表单</button>
+        <div style="font-weight:700;font-size:15px" id="drumPageTitle">滚筒生成发送页</div>
+      </div>
+      <div class="pat-banner" id="drumPatBanner" style="padding:10px 12px;font-size:12px"></div>
+
+      <div class="card" style="background:linear-gradient(180deg,#f7faff 0%,#eef5ff 100%);border:1px solid #d3e3fb">
+        <div style="font-size:13px;font-weight:700;color:#1e4fa3;text-align:center">上下拨动、滚轮滚动或点击选项切换生成方式（滚筒）</div>
+        <div class="drum-wrap" id="drumWrap">
+          <div class="drum-highlight"></div>
+          <div class="drum-item" data-idx="0">本地规范模板生成（免费离线）</div>
+          <div class="drum-item" data-idx="1">AI生成（默认平台 · 多AI同时存在弹窗提醒）</div>
+          <div class="drum-item" data-idx="2">手机豆包APP生成（带共享提示词）</div>
+          <div class="drum-item" data-idx="3">千问APP生成（带共享提示词）</div>
+          <div class="drum-item" data-idx="4">腾讯元宝APP生成（带共享提示词）</div>
+          <div class="drum-item" data-idx="5">DeepSeek生成（APP优先，未装开网页）</div>
+          <div class="drum-item" data-idx="6">百度文心网页生成（带共享提示词）</div>
+          <div class="drum-fade-top"></div>
+          <div class="drum-fade-bottom"></div>
+        </div>
+        <div style="text-align:center;font-size:12px;color:#4b6587;margin-top:2px" id="drumModeHint"></div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed #cddbef;font-size:12px;color:#2c3e50">
+          <label style="display:flex;align-items:center;gap:4px">默认 AI：
+            <select id="drumDefAiSelect" style="padding:4px 6px;border:1px solid #b9cde8;border-radius:6px;font-size:12px;background:#fff">
+              <option value="doubao">手机豆包APP</option>
+              <option value="qianwen">千问APP</option>
+              <option value="yuanbao">腾讯元宝APP</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="wenxin">百度文心网页</option>
+            </select>
+          </label>
+          <label style="display:flex;align-items:center;gap:4px;cursor:pointer;color:#8a5a00"><input type="checkbox" id="drumMultiRemindChk" checked> 多个 AI 同时存在时弹出提醒</label>
+        </div>
+      </div>
+
+      <div class="card" id="btSendCard" style="border:1.5px solid #b7dfc9;background:#fbfffd">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+          <div style="font-size:14px;font-weight:700;color:#14784e">蓝牙无线发送到电脑（Word / WPS / TXT）</div>
+          <span id="btConnBadge" style="font-size:11px;padding:3px 8px;border-radius:20px;background:#eef2f7;color:#556;font-weight:600">检测蓝牙引擎中…</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label id="btOptExe" style="display:block;padding:9px 10px;border:1.5px solid #179162;border-radius:9px;background:#effaf4;cursor:pointer">
+            <div><input type="radio" name="btPcTarget" value="clip" checked style="margin-right:4px"><b style="font-size:13px;color:#14784e">发给电脑端软件（病历接收助手 EXE）→ 自动粘贴</b></div>
+            <div style="font-size:11.5px;color:#3c5a4c;margin-top:3px;line-height:1.55">走 CH9329 自定义 HID 剪贴板通道：支持<b>完整中文+格式</b>，粘贴进 Word/WPS 保留段落格式，粘贴进 TXT 记事本自动按纯文本。<b>电脑需先打开 EXE 点「连接」</b>，再点一下 Word/TXT 正文让光标闪烁。</div>
+          </label>
+          <label id="btOptKbd" style="display:block;padding:9px 10px;border:1.5px solid #d5dde8;border-radius:9px;background:#fff;cursor:pointer">
+            <div><input type="radio" name="btPcTarget" value="kbd" style="margin-right:4px"><b style="font-size:13px;color:#263445">直接敲进电脑当前打开的 Word 或 TXT（无需开电脑 EXE）</b></div>
+            <div style="font-size:11.5px;color:#55616f;margin-top:3px;line-height:1.55">走键盘模拟通道：模拟键盘敲到当前光标处（纯英文/数字/简短内容最稳）。<br>
+              <label style="display:inline-flex;align-items:center;gap:4px;margin-top:4px;cursor:pointer;color:#92580c"><input type="checkbox" id="btAltUnicode"> 中文尝试 Alt+小键盘编码（电脑 NumLock 灯须亮，部分编辑器支持）</label>
+            </div>
+          </label>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <progress id="btProgressBar" max="100" value="0" style="flex:1;height:10px"></progress>
+          <span id="btProgressText" style="font-size:11px;color:#556;min-width:36px;text-align:right">0%</span>
+        </div>
+        <div class="row" style="margin-top:8px;flex-wrap:wrap">
+          <button class="btn green" id="btnBtSendDoc" type="button" style="flex:2;font-size:14px;padding:11px">蓝牙发送文书正文到电脑</button>
+          <button class="btn outline" id="btnBtConnect" type="button" style="flex:1;font-size:12px">连接/切换蓝牙</button>
+        </div>
+        <div class="row" style="margin-top:6px;flex-wrap:wrap">
+          <button class="btn sm outline" id="btnBtPasteSend" type="button" style="flex:1.4;font-size:12px;color:#1e6fd9;border-color:#b9d2f5">粘贴剪贴板正文直接发电脑</button>
+          <button class="btn sm outline" id="btnBtOpenInApp" type="button" style="flex:1;font-size:12px">在蓝牙 APP 内打开本页</button>
+        </div>
+        <details id="btManualDetails" style="margin-top:8px">
+          <summary style="font-size:12px;color:#556;cursor:pointer">手动粘贴 / 核对要蓝牙发送的正文（可选）</summary>
+          <textarea id="btManualText" rows="5" placeholder="把豆包或 AI 生成的正文粘贴到这里，再点上方【蓝牙发送文书正文到电脑】" style="width:100%;margin-top:6px;font-size:12.5px;padding:8px;border:1px solid #ccd6e3;border-radius:8px;font-family:inherit"></textarea>
+        </details>
+        <div class="status" id="btSendStatus" style="margin-top:8px;font-size:12px;line-height:1.6;color:#445">提示：普通手机浏览器不支持直接连接 HC-05 经典蓝牙。在浏览器点发送会自动调起「病历文书助手」APP 代发；在 APP 内打开本工作台时，可直接使用页内蓝牙发送、剪贴板和更新中心。</div>
+      </div>
+
+      <div class="card" id="drumSendCard">
+        <div id="drumTargetBar" style="font-size:13px;font-weight:700;padding:8px 10px;border-radius:8px;margin-bottom:8px"></div>
+        <div id="drumLabel" style="font-size:12px;font-weight:700;color:#333;margin-bottom:4px"></div>
+        <textarea id="drumTextArea" rows="11" style="width:100%;font-size:13px;line-height:1.7;padding:10px;border:1px solid #ccd6e3;border-radius:8px;font-family:inherit"></textarea>
+
+        <div id="drumNoKeyTip" style="display:none;background:#fff5f5;border:1px solid #f2b6b6;border-radius:8px;padding:9px 10px;margin-top:8px;font-size:12px;color:#b42323;line-height:1.6">
+          尚未配置豆包 API Key（发送页不会扣费）。可点下方「去设置填写 Key」，或直接把滚筒拨到第 3 项用免费的「带提示词打开豆包网页」方式。
+          <div class="row" style="margin-top:6px">
+            <button class="btn sm red" id="btnDrumGoCfg" type="button">去设置填写 API Key</button>
+            <button class="btn sm outline" id="btnDrumSwitchFree" type="button" style="color:#179162;border-color:#179162">切到免费豆包网页方式</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <button class="btn green" id="btnDrumSendNow" type="button" style="font-size:15px;padding:12px;flex:2">确认发送</button>
+          <button class="btn outline" id="btnDrumCopyNow" type="button" style="font-size:12px;flex:1">复制当前文本</button>
+        </div>
+        <div class="status" id="drumSendStatus" style="margin-top:8px;font-size:12px;line-height:1.6"></div>
+        <div style="margin-top:4px;font-size:12px;display:none" id="aiFallbackLinkWrap"><a id="aiWebFallbackLink" href="#" target="_blank" style="color:#1e6fd9;text-decoration:underline">点此直接打开 AI 网页</a></div>
+
+        <div id="drumAiResultCard" style="display:none;margin-top:12px;border-top:2px dashed #d7e4f5;padding-top:10px">
+          <div style="font-size:13px;font-weight:700;color:#179162;margin-bottom:6px">✓ 豆包 AI 返回草稿（可核对修改，正式使用请审核签名）</div>
+          <textarea id="drumAiResultArea" rows="10" style="width:100%;font-size:13px;line-height:1.75;padding:10px;border:1px solid #b7dfc9;border-radius:8px;font-family:inherit;background:#fbfffd"></textarea>
+          <div class="row" style="margin-top:8px">
+            <button class="btn green" id="btnDrumGoEdit" type="button" style="flex:1.4">进入富文本编辑（含逻辑质控）</button>
+            <button class="btn outline" id="btnDrumCopyResult" type="button" style="flex:1">复制 AI 正文</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== 视图二：当前文书编辑 ===== -->
+  <section id="view-edit" class="view">
+    <div class="card" style="padding:10px 14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <div id="edOwnerTag" style="font-size:13px;font-weight:700;color:var(--blue)">未关联患者</div>
+        <button class="btn sm outline" id="btnEdBackPatient">返回该患者工作台</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 id="edTitle">文书编辑（【请补充】自动标红，务必核实补全）</h3>
+      <div class="toolbar">
+        <button onclick="fmt('bold')"><b>B 加粗</b></button>
+        <button onclick="fmtColor('#c82828')" style="color:#c82828">红色重点</button>
+        <button onclick="fmtColor('#000000')">黑色</button>
+        <button onclick="fmtPt(10.5)">五号字</button>
+        <button onclick="fmtPt(12)">小四字</button>
+        <button onclick="fmtPt(14)">四号字</button>
+        <button onclick="fmtClean()">清除格式</button>
+        <button onclick="document.execCommand('undo')">撤销</button>
+        <button onclick="pasteFromClipboard()">粘贴剪贴板/豆包结果</button>
+      </div>
+      <div id="editor" contenteditable="true"></div>
+      <div class="status" id="editStatus"></div>
+      <div class="row">
+        <button class="btn red" id="btnRunCheck">逻辑一致性核查</button>
+        <button class="btn green" id="btnSaveToPatient">保存到该患者名下</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnCopyRich">复制富文本(粘贴Word保留格式)</button>
+        <button class="btn gray" id="btnCopyPlain">复制纯文本</button>
+      </div>
+      <div class="row">
+        <button class="btn outline" id="btnSaveDoc">下载Word(.doc)</button>
+        <button class="btn outline" id="btnSaveTxt">下载TXT</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图三：设置与规范依据 ===== -->
+  <section id="view-cfg" class="view">
+    <div class="card" style="border:1.5px solid #b7dfc9;background:#fbfffd">
+      <h3 style="color:#14784e">默认 AI 平台设置（已移除 API Key 调用，全部免费跳手机 AI 应用或网页）</h3>
+      <div style="font-size:12.5px;color:#3d4f41;line-height:1.65">支持：手机豆包APP、千问APP、腾讯元宝APP、DeepSeek（优先 APP，未装自动开网页）、百度文心网页。调用时自动复制带共享病历数据的提示词。</div>
+      <label style="margin-top:8px">默认使用的 AI 平台（同时安装多个时预选该项）：</label>
+      <select id="cfgDefAiSelect" style="width:100%;padding:9px;border:1px solid #c5d3e5;border-radius:8px;font-size:14px;background:#fff">
+        <option value="doubao">手机豆包APP（默认）</option>
+        <option value="qianwen">千问APP</option>
+        <option value="yuanbao">腾讯元宝APP</option>
+        <option value="deepseek">DeepSeek</option>
+        <option value="wenxin">百度文心网页</option>
+      </select>
+      <label style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:#92580c;cursor:pointer"><input type="checkbox" id="cfgMultiRemindChk" checked> 手机里同时安装了多个 AI 应用时，弹出提醒并让我确认/更换（取消勾选则每次直接用默认平台打开）</label>
+      <div class="row"><button class="btn green" id="btnSaveAiDefCfg" type="button">保存默认 AI 设置</button></div>
+      <div class="status" id="cfgAiDefStatus"></div>
+    </div>
+    <div class="card" style="display:none">
+      <div id="legacyHiddenApiInputs">
+      <h3>AI 接口设置（已停用）</h3>
+      <div class="row">
+        <button class="btn sm outline" onclick="applyPreset('ark')">预设：火山方舟豆包</button>
+        <button class="btn sm outline" onclick="applyPreset('zhipu')">预设：智谱免费 glm-4-flash</button>
+        <button class="btn sm outline" onclick="applyPreset('deepseek')">预设：DeepSeek</button>
+      </div>
+      <label>接口地址（填到 /chat/completions 或基础路径均可）</label>
+      <input type="text" id="cfgBase">
+      <label>模型 ID（火山方舟也可填接入点 ep-xxx）</label>
+      <input type="text" id="cfgModel">
+      <label>API Key</label>
+      <input type="password" id="cfgKey" autocomplete="off">
+      <div class="row"><button class="btn green" id="btnSaveCfg">保存设置</button></div>
+      <div class="status" id="cfgStatus"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>本系统模板与核查规则的国家规范与法律依据</h3>
+      <div class="data-mini" style="font-size:12.5px;line-height:1.85">
+        1. <b>《病历书写基本规范》（卫医政发〔2010〕11号）</b><br>
+        • 第3、7、8、9、10条：客观、真实、准确、及时、完整、规范；错字用双线划并注明修改时间与签名（严禁刮、粘、涂）；24小时制阿拉伯数字；知情同意签字主体顺序（本人→法定代理人/被授权人→紧急时医疗机构负责人或授权负责人）。<br>
+        • 第17、18条：入院记录于入院后24小时内完成，含一般情况、主诉、现病史、既往史、个人史婚育家族史、体格检查、专科情况、辅助检查、初步诊断、医师签名10要素。<br>
+        • 第22条（一）：首次病程记录于入院后8小时内完成，含病例特点、拟诊讨论（诊断依据及鉴别）、诊疗计划。<br>
+        • 第22条（八）：抢救记录时间精确到分钟，未及时书写者在抢救结束后6小时内据实补记并加以注明；第22条（二十三）口头医嘱复诵并即刻补记。<br>
+        • 第22条（二十）：出院记录于出院后24小时内完成，含入院日期、出院日期、入院情况、入院诊断、诊疗经过、出院诊断、出院情况、出院医嘱、医师签名。
+      </div>
+      <div class="data-mini" style="font-size:12.5px;line-height:1.85">
+        2. <b>《民法典》侵权责任编·医疗损害责任</b><br>
+        • 第1219条：医务人员应说明病情和医疗措施；手术、特殊检查、特殊治疗应<b>具体说明医疗风险、替代医疗方案</b>并取得<b>明确同意</b>；不能或不宜向患者说明的，向近亲属说明并取得明确同意。<br>
+        • 第1220条：紧急抢救生命垂危患者且不能取得患方意见时，经<b>医疗机构负责人或授权的负责人批准</b>可立即实施相应医疗措施。<br>
+        • 第1222条：违反法律/行政法规/规章/诊疗规范，或遗失、伪造、<b>篡改</b>病历资料等情形，<b>推定医疗机构有过错</b>（跨文书数值矛盾、转归前后矛盾属纠纷重大风险）。<br>
+        • 第1224条：患者或其近亲属不配合符合诊疗规范的诊疗属免责事由之一，但须以充分告知风险为前提（故模板强制写明拒绝后风险）。<br>
+        3. <b>《医疗纠纷预防和处理条例》（国务院令第701号，2018年施行）与《医疗机构病历管理规定》</b>：病历填写与妥善保管、严禁篡改伪造隐匿毁灭病历、患者依法查阅复制病历资料、抢救记录6小时内据实补记并注明。
+      </div>
+      <div class="notice">声明：本工具生成的均为文书草稿，自动逻辑核查仅作辅助质控提示，不能替代执业医师审查与科室质控。严禁篡改、伪造病历；正式归档后的病历修改须按规范第7条用双线划在错字上、保留原记录清晰可辨并注明修改时间和签名。</div>
+    </div>
+  </section>
+</main>
+
+
+<style id="v396FloatCenterCss">
+body #fpMask { overflow-x: hidden !important; box-sizing: border-box !important; }
+body #fpMask #fpSheet {
+  transform: none !important;
+  left: auto !important;
+  right: auto !important;
+  margin: 12px auto 18px !important;
+  width: calc(100% - 20px) !important;
+  max-width: 440px !important;
+  box-sizing: border-box !important;
+}
+#ocrMedModalV396 #omCardV396 {
+  position: relative !important;
+  transform: none !important;
+  left: auto !important;
+  right: auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-height: none !important;
+}
+</style>
+
+<style id="v400PlanFloatFlowCss">#emPlanKbFloatV394 > div > div:first-child{position:sticky !important;top:0 !important;background:#f0fdfa !important;z-index:8 !important;border-bottom:1px solid #99f6e4 !important;border-radius:12px 12px 0 0 !important;padding:12px 13px !important}html body #emPlanKbFloatV394 > div > div:last-child{position:static !important;bottom:auto !important;z-index:1 !important;box-shadow:none !important;border-top:1px solid #ccfbf1 !important;background:#fff !important;padding:12px 13px 10px !important}</style>
+
+<!-- SPEECH_DISABLED_V544_END -->
+
+<style id="removeHomeBoxesV544Css">
+#v542HomeWorkbench .hw-stat:nth-child(1),#v542HomeWorkbench .hw-stat:nth-child(2){order:0!important;}
+body.v543-portal-active #v542HomeWorkbench .hw-status{grid-template-columns:1fr 1fr!important;}
+body.v543-portal-active #v542HomeWorkbench .hw-actions{grid-template-columns:1fr!important;}
+body.v543-portal-active #v542HomeWorkbench .hw-actions [data-act="ocr"]{order:1!important;width:100%;}
+</style>
+
+
+</body>
+</html>

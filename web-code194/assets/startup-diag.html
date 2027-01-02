@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>启动诊断页</title>
+<style>
+  body{margin:0;background:#f4f7fc;color:#172033;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  h1{font-size:22px;margin:0 0 8px;color:#1d4ed8}
+  h2{font-size:16px;margin:0 0 10px}
+  p{font-size:14px;margin:7px 0;color:#475569}
+  pre{white-space:pre-wrap;word-break:break-all;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:11.5px;color:#334155;max-height:46vh;overflow:auto}
+  button{width:100%;min-height:48px;border:0;border-radius:14px;background:#1d4ed8;color:#fff;font-size:15px;font-weight:800;margin:8px 0}
+  button.secondary{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe}
+  .ok{color:#166534;background:#ecfdf3;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;font-size:13px}
+  .warn{color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;font-size:13px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>启动诊断页</h1>
+    <p>如果你能看到这一页，说明手机 WebView 基本可运行；主页面白屏更可能与超大 HTML 解析、脚本异常、缓存、启动遮罩或 WebView 兼容层有关。</p>
+    <div class="ok" id="jsStatus">JavaScript 已执行</div>
+  </div>
+  <div class="card">
+    <h2>设备与存储信息</h2>
+    <pre id="info">正在读取…</pre>
+  </div>
+  <div class="card">
+    <h2>操作</h2>
+    <button id="copy">复制诊断信息</button>
+    <button class="secondary" id="reloadMain">重新加载病历主页</button>
+  </div>
+  <div class="card">
+    <div class="warn">若本页也白屏，请通过电脑执行：<br><b>adb logcat -b crash</b> 与 <b>adb logcat | findstr /i "AndroidRuntime FATAL MedTool WebView chromium"</b>，并把日志发给管理员。</div>
+  </div>
+<script>
+(function(){
+  function safe(v){try{return v instanceof Error ? (v.stack||v.message) : String(v);}catch(e){return "";}}
+  var info = {
+    version: '5.41.26（193）',
+    time: new Date().toISOString(),
+    url: location.href,
+    ua: navigator.userAgent,
+    language: navigator.language,
+    screen: window.screen.width + 'x' + window.screen.height + ' dpr=' + window.devicePixelRatio,
+    viewport: window.innerWidth + 'x' + window.innerHeight,
+    localStorage: '未知',
+    sessionStorage: '未知',
+    indexedDB: '检测中'
+  };
+  try {
+    localStorage.setItem('__med_diag_test__', 'ok');
+    info.localStorage = localStorage.getItem('__med_diag_test__') === 'ok' ? '可用' : '读写异常';
+    localStorage.removeItem('__med_diag_test__');
+  } catch(e) { info.localStorage = '异常：' + safe(e); }
+  try {
+    sessionStorage.setItem('__med_diag_test__', 'ok');
+    info.sessionStorage = sessionStorage.getItem('__med_diag_test__') === 'ok' ? '可用' : '读写异常';
+    sessionStorage.removeItem('__med_diag_test__');
+  } catch(e) { info.sessionStorage = '异常：' + safe(e); }
+  try {
+    var req = indexedDB.open('med_diag_probe_v1', 1);
+    req.onsuccess = function(){ info.indexedDB='可用'; try{req.result.close();}catch(e){} render(); };
+    req.onerror = function(){ info.indexedDB='异常：' + safe(req.error); render(); };
+    req.onblocked = function(){ info.indexedDB='被阻塞'; render(); };
+  } catch(e) { info.indexedDB = '异常：' + safe(e); }
+  function text(){ return Object.keys(info).map(function(k){ return k + ': ' + info[k]; }).join('\n'); }
+  function render(){ document.getElementById('info').textContent = text(); }
+  render();
+  document.getElementById('copy').onclick = function(){
+    var done = function(){ this.textContent = '已复制，请发给管理员'; }.bind(this);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text()).then(done).catch(done);
+    else {
+      var ta=document.createElement('textarea'); ta.value=text(); document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done();
+    }
+  };
+  document.getElementById('reloadMain').onclick = function(){
+    location.replace('medical-record-v541.html?diag=' + Date.now());
+  };
+})();
+</script>
+</body>
+</html>
