@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "appId": "com.medtool.record",
+  "versionCode": 203,
+  "versionName": "5.41.34",
+  "publishedAt": "2027-01-02T06:47:14Z",
+  "apkUrl": "https://aka.doubaocdn.com/s/U1zKPjkpFB",
+  "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
+  "apkSha256": "69eb4253a4cc68f641812fc100f30c2ff4e3f9101f0fc65e5daac407b762e6cc",
+  "apkSize": 19469594,
+  "minSupportedVersionCode": 181,
+  "forceUpdate": false,
+  "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
+  "releaseNotes": "1）根治进入本机账号页、点击升级、下载失败后软件卡死：停用后台每15秒及启动8秒自动触发的全库 IndexedDB 导出与全量哈希校验（后台自动备份不再阻塞主线程，手动导出/导入迁移包功能完整保留）。\n2）修复自动备份数据滚雪球膨胀：把自动备份库加入全量导出排除列表，不再把上一次备份嵌套导出再写回；升级后首次启动自动异步清理本机已积存的超大历史自动备份块（不影响任何病历、患者、草稿与账号数据）。\n3）更新下载继续走国内高速 CDN 直链（内置3次自动断点续传重试），账号页开通码输入框提示文案精简防折行。",
+  "artifactStatus": "release",
+  "publicationStatus": "published",
+  "apkUrlStatus": "published",
+  "downloadPageStatus": "published",
+  "moduleCatalog": "modules/module-catalog.json",
+  "releaseNotesList": [
+    "1）根治进入本机账号页、点击升级、下载失败后软件卡死：停用后台每15秒及启动8秒自动触发的全库 IndexedDB 导出与全量哈希校验（后台自动备份不再阻塞主线程，手动导出/导入迁移包功能完整保留）。",
+    "2）修复自动备份数据滚雪球膨胀：把自动备份库加入全量导出排除列表，不再把上一次备份嵌套导出再写回；升级后首次启动自动异步清理本机已积存的超大历史自动备份块（不影响任何病历、患者、草稿与账号数据）。",
+    "3）更新下载继续走国内高速 CDN 直链（内置3次自动断点续传重试），账号页开通码输入框提示文案精简防折行。"
+  ],
+  "sourceLayout": {
+    "latestManifest": "latest/release-manifest.json",
+    "versionedManifest": "releases/v5.41.32/release-manifest.json",
+    "modulesDir": "modules/",
+    "sourceDir": "web-code201/",
+    "sourceHtml": "web-code201/assets/medical-record-v541.html",
+    "nativeShellDir": "sources/android-shell-code201/",
+    "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
+  },
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.34/medtool-record-v5.41.34-code203-release.apk",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.34/medtool-record-v5.41.34-code203-release.apk",
+  "signature": "OschgmWdnfSRlfeef2WGbsCllKGEBjaa38mDxzBJh2HNz5AdWwgnLHN5rRvgotk8CMBOVh1Nkn4UGinRYvsqLA"
+}
