@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "appId": "com.medtool.record",
+  "versionCode": 199,
+  "versionName": "5.41.30",
+  "publishedAt": "2027-01-02T05:06:35Z",
+  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.30/medtool-record-v5.41.30-code199-release.apk",
+  "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
+  "apkSha256": "df5bf274e1161c40623f2a654e81b61f15938bc53e2220b13ce7f6519ecfc6a7",
+  "apkSize": 19461854,
+  "minSupportedVersionCode": 181,
+  "forceUpdate": false,
+  "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
+  "releaseNotes": "1）修复内置主页偶发加载过慢或渲染进程异常后误入诊断页的问题，去掉易致内存暴涨的强制软件渲染层。\n2）诊断页改为显示真实安装版本和原生日志，并提供一键回主页；更新弹窗保留精简布局与实时下载进度。",
+  "artifactStatus": "release",
+  "publicationStatus": "published",
+  "apkUrlStatus": "published",
+  "downloadPageStatus": "published",
+  "moduleCatalog": "modules/module-catalog.json",
+  "releaseNotesList": [
+    "去除原生强制软件位图渲染层（LAYER_TYPE_SOFTWARE 改为 LAYER_TYPE_NONE），降低高分辨率手机大页面软件渲染内存暴涨与渲染进程异常风险。",
+    "原生启动超时、页面异常和渲染进程异常弹窗均提供「直接打开内置主页」，优先恢复使用而不是引导进诊断页。",
+    "全新升级 startup-diag.html：实时读取 BuildConfig 真实安装版本（不再写死 code193），回读原生日志、健康探测与更新下载状态，支持一键回到主页与清临时缓存回主页（不删病历）。",
+    "保留 v5.41.29 的极简更新弹窗与实时下载进度（修复字符串事件未解析卡灰按钮）。"
+  ],
+  "sourceLayout": {
+    "latestManifest": "latest/release-manifest.json",
+    "versionedManifest": "releases/v5.41.30/release-manifest.json",
+    "modulesDir": "modules/",
+    "sourceDir": "web-code197/",
+    "code196SourceDir": "web-code196/",
+    "sourceHtml": "web-code197/assets/medical-record-v541.html",
+    "code196SourceHtml": "web-code196/assets/medical-record-v541.html"
+  },
+  "signature": "Q1wW-t1fR9CMCNMVjA1sqWmSsG-HX-36YYYZre_4LLl2JrfD0LhQVvvVSt3sVcr9M7D9f84qyp8uNHofnESsHw"
+}

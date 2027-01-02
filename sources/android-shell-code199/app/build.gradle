@@ -1,0 +1,73 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def localProps = new Properties()
+def localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def updateManifestUrl = System.getenv("MEDTOOL_UPDATE_MANIFEST_URL") ?: localProps.getProperty("updateManifestUrl", "")
+def updatePublicKeyJwk = System.getenv("MEDTOOL_UPDATE_PUBLIC_KEY_JWK") ?: localProps.getProperty("updatePublicKeyJwk", "")
+
+// 可选客服联系方式（均非密钥）：可用环境变量或 local.properties 覆盖；QQ 为临时会话号码。
+def supportQq = System.getenv("MEDTOOL_SUPPORT_QQ") ?: localProps.getProperty("supportQq", "1214677002")
+def supportWechat = System.getenv("MEDTOOL_SUPPORT_WECHAT") ?: localProps.getProperty("supportWechat", "")
+def supportEmail = System.getenv("MEDTOOL_SUPPORT_EMAIL") ?: localProps.getProperty("supportEmail", "")
+def supportPhone = System.getenv("MEDTOOL_SUPPORT_PHONE") ?: localProps.getProperty("supportPhone", "")
+
+android {
+    namespace 'com.medtool.record'
+    compileSdk 35
+        buildToolsVersion "34.0.0"
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId "com.medtool.record"
+        minSdk 24
+        targetSdk 34
+        versionCode 199
+        versionName "5.41.30"
+        buildConfigField "String", "UPDATE_MANIFEST_URL", groovy.json.JsonOutput.toJson(updateManifestUrl)
+        buildConfigField "String", "UPDATE_PUBLIC_KEY_JWK", groovy.json.JsonOutput.toJson(updatePublicKeyJwk)
+        buildConfigField "String", "SUPPORT_QQ", groovy.json.JsonOutput.toJson(supportQq)
+        buildConfigField "String", "SUPPORT_WECHAT", groovy.json.JsonOutput.toJson(supportWechat)
+        buildConfigField "String", "SUPPORT_EMAIL", groovy.json.JsonOutput.toJson(supportEmail)
+        buildConfigField "String", "SUPPORT_PHONE", groovy.json.JsonOutput.toJson(supportPhone)
+    }
+
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("MEDTOOL_KEYSTORE_PATH") ?: "/home/user/.doubao/agent_mode/workspace/artifacts/scratch/v531-android/keystore/medtool.jks")
+            storePassword System.getenv("MEDTOOL_KEYSTORE_PASSWORD")
+            keyAlias System.getenv("MEDTOOL_KEY_ALIAS") ?: "medtool"
+            keyPassword System.getenv("MEDTOOL_KEY_PASSWORD")
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.24"
+}
