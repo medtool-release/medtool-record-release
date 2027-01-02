@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_primary">#1E6FD9</color>
+    <color name="app_background">#F6F8FB</color>
+    <color name="app_surface">#FFFFFF</color>
+    <color name="app_text">#172033</color>
+    <color name="app_text_sub">#64748B</color>
+    <color name="app_error_bg">#FEF2F2</color>
+    <color name="app_error_text">#991B1B</color>
+</resources>
