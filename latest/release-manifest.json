@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "channel": "stable",
   "appId": "com.medtool.record",
-  "versionCode": 201,
-  "versionName": "5.41.32",
-  "publishedAt": "2027-01-02T05:53:31Z",
-  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.32/medtool-record-v5.41.32-code201-release.apk",
+  "versionCode": 202,
+  "versionName": "5.41.33",
+  "publishedAt": "2027-01-02T06:09:20Z",
+  "apkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk",
   "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
-  "apkSha256": "a8f757f2ed98ec7995fe4733492d76dfeb5471bcba9cbdd83b3f40e8cd138a3b",
-  "apkSize": 19468942,
+  "apkSha256": "ef067e270ce911ad344b67544cb07d36bfc508f8fba6470bfb8a0e7c650ba4db",
+  "apkSize": 19469278,
   "minSupportedVersionCode": 181,
   "forceUpdate": false,
   "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
-  "releaseNotes": "1）新增标准 .apk 直链与「浏览器下载」按钮，绕开文件后缀异常导致的安装失败。\n2）启动遮罩最多 8 秒自动揭开，不再弹重载阻断窗，渲染异常自动原地恢复。\n3）保留 200 的后台断点续传下载、下完提醒安装、账号昵称与开通码改进。",
+  "releaseNotes": "1）修复下载失败后软件卡死：彻底移除更新前后读取整个 IndexedDB 中心库（idbGetAll kv/center）和全量数据哈希的操作，下载与重试全程不再卡死主线程。\n2）修复红色超时（原始信息：timeout）与更新慢：清单下载源改用 GitHub Pages 标准 .apk 直链，免去 GitHub Releases 跳转海外 Azure 节点的跨境超时；网络超时自动断点续传重试（最多 3 次），报错提示改为干净中文，不再拼英文原文。\n3）界面清理：去掉「更新通道：stable」一行；设备申请码不再显示一长串字母框，只保留醒目的「复制设备码」一键复制；美化「账号开通·三步完成」卡片字体、行距与步骤文案；底部三按钮排版更整齐。",
   "artifactStatus": "release",
   "publicationStatus": "published",
   "apkUrlStatus": "published",
   "downloadPageStatus": "published",
   "moduleCatalog": "modules/module-catalog.json",
   "releaseNotesList": [
-    "1）新增标准 .apk 直链与「浏览器下载」按钮，绕开文件后缀异常导致的安装失败。",
-    "2）启动遮罩最多 8 秒自动揭开，不再弹重载阻断窗，渲染异常自动原地恢复。",
-    "3）保留 200 的后台断点续传下载、下完提醒安装、账号昵称与开通码改进。"
+    "1）修复下载失败后软件卡死：彻底移除更新前后读取整个 IndexedDB 中心库（idbGetAll kv/center）和全量数据哈希的操作，下载与重试全程不再卡死主线程。",
+    "2）修复红色超时（原始信息：timeout）与更新慢：清单下载源改用 GitHub Pages 标准 .apk 直链，免去 GitHub Releases 跳转海外 Azure 节点的跨境超时；网络超时自动断点续传重试（最多 3 次），报错提示改为干净中文，不再拼英文原文。",
+    "3）界面清理：去掉「更新通道：stable」一行；设备申请码不再显示一长串字母框，只保留醒目的「复制设备码」一键复制；美化「账号开通·三步完成」卡片字体、行距与步骤文案；底部三按钮排版更整齐。"
   ],
   "sourceLayout": {
     "latestManifest": "latest/release-manifest.json",
@@ -32,5 +32,7 @@
     "nativeShellDir": "sources/android-shell-code201/",
     "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
   },
-  "signature": "8n3pUoAuVuhlJKKAKQUDUdxwEwrr5fMgAfvdk-5VSh-Eb1r42fNpESkPIfthrd1bVKoJcdPFP-_o23X_sCEOuQ"
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.33/medtool-record-v5.41.33-code202-release.apk",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.33/medtool-record-v5.41.33-code202-release.apk",
+  "signature": "WLwNaN2I9vgX9plFXBB-ZcEqyRTMDe58X3Sjb3GLTMzDnIW-gcXooPpzwd7-Ak5Q0Y61xRwNVgCSm_eOQKb6Mg"
 }
