@@ -2,29 +2,27 @@
   "schemaVersion": 1,
   "channel": "stable",
   "appId": "com.medtool.record",
-  "versionCode": 207,
-  "versionName": "5.41.38",
-  "publishedAt": "2027-01-02T09:41:57Z",
-  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.38/medtool-record-v5.41.38-code207-release.apk",
+  "versionCode": 208,
+  "versionName": "5.41.39",
+  "publishedAt": "2027-01-02T09:51:36Z",
+  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.39/medtool-record-v5.41.39-code208-release.apk",
   "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
-  "apkSha256": "54b32fea69b31af8464533bc52cdd92abb66a64878d7ee38035e76c22edd8943",
-  "apkSize": 22855013,
+  "apkSha256": "1c25ceb587bcd276000bca0d4932665f99a105038bd0fc35f672c1777e333734",
+  "apkSize": 19492658,
   "minSupportedVersionCode": 181,
   "forceUpdate": false,
   "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
-  "releaseNotes": "1. OCR引擎回归原程序「PP-OCRv4 深度中文识别（默认推荐·本机推理）」，完整保留原 4 项识别引擎下拉（默认推荐、本地双路增强、极速单路、自部署接口），移除上一内测版引入的 ML Kit 原生通道。\n2. OCR入口合并去重：仅保留工作台「拍照/识别」统一入口与医学表单内对应拍照按钮，隐藏重复的悬浮大胶囊，不再遮挡病历文书页按钮；弹窗内按钮统一规范双列/通栏排版，业务名称清晰化。\n3. 报告时间核对窗「确认并继续代入」一键确认后自动完成本批代入，不再卡在确认弹窗；粘贴列表项与检验速录直接打通。\n4. 修复临床检验OCR解析两处错漏：斜杠连排「乳酸/pH」误把 pH 值当乳酸值（现已精准分离乳酸与血气pH）；跨行断项与顿号分号混合检验行（如PCT、乳酸、肌酐等）漏识别问题修复。\n5. 出院带药安全门禁增强：不良反应严禁填写「无不良反应」敷衍项、强制明确疗程总量与过敏核查；同一药品冲突错误合并去重展示；医生例外原因留痕审计，暂存草稿不误拦截。\n6. 青霉素过敏红线复核：生成文书严禁出现青霉素类用药，安全警示语不误报，跨文书逻辑一致性核查通过。",
+  "releaseNotes": "1. 修复真机（v5.41.36 / code205）点击「本机账号」时崩溃报错 BUILD_NAME is not defined 的问题：账号弹窗此前在闭包外引用了仅在更新中心内部声明的 BUILD_NAME。现改为独立函数 acctCurVersionName() 动态读取当前版本名，根治且不再写死版本字符串。\n2. 优化「本机账号」弹窗内点击「检查更新」体验：自动先关闭本机账号弹窗再打开更新中心，消除两个弹窗叠放遮挡；增加未加载完成时的延时重试兜底。\n3. 清理 APK 内误打入的 HTML 备份文件（.bak），安装包体积恢复正常（约 19.49 MB），软件原有功能与数据完全不变。\n4. 沿用原程序 PP-OCRv4 深度中文识别默认引擎，含 207 版全部检验解析与出院带药安全门禁改进。",
   "artifactStatus": "release",
   "publicationStatus": "published",
   "apkUrlStatus": "published",
   "downloadPageStatus": "published",
   "moduleCatalog": "modules/module-catalog.json",
   "releaseNotesList": [
-    "1. OCR引擎回归原程序「PP-OCRv4 深度中文识别（默认推荐·本机推理）」，完整保留原 4 项识别引擎下拉（默认推荐、本地双路增强、极速单路、自部署接口），移除上一内测版引入的 ML Kit 原生通道。",
-    "2. OCR入口合并去重：仅保留工作台「拍照/识别」统一入口与医学表单内对应拍照按钮，隐藏重复的悬浮大胶囊，不再遮挡病历文书页按钮；弹窗内按钮统一规范双列/通栏排版，业务名称清晰化。",
-    "3. 报告时间核对窗「确认并继续代入」一键确认后自动完成本批代入，不再卡在确认弹窗；粘贴列表项与检验速录直接打通。",
-    "4. 修复临床检验OCR解析两处错漏：斜杠连排「乳酸/pH」误把 pH 值当乳酸值（现已精准分离乳酸与血气pH）；跨行断项与顿号分号混合检验行（如PCT、乳酸、肌酐等）漏识别问题修复。",
-    "5. 出院带药安全门禁增强：不良反应严禁填写「无不良反应」敷衍项、强制明确疗程总量与过敏核查；同一药品冲突错误合并去重展示；医生例外原因留痕审计，暂存草稿不误拦截。",
-    "6. 青霉素过敏红线复核：生成文书严禁出现青霉素类用药，安全警示语不误报，跨文书逻辑一致性核查通过。"
+    "1. 修复真机（v5.41.36 / code205）点击「本机账号」时崩溃报错 BUILD_NAME is not defined 的问题：账号弹窗此前在闭包外引用了仅在更新中心内部声明的 BUILD_NAME。现改为独立函数 acctCurVersionName() 动态读取当前版本名，根治且不再写死版本字符串。",
+    "2. 优化「本机账号」弹窗内点击「检查更新」体验：自动先关闭本机账号弹窗再打开更新中心，消除两个弹窗叠放遮挡；增加未加载完成时的延时重试兜底。",
+    "3. 清理 APK 内误打入的 HTML 备份文件（.bak），安装包体积恢复正常（约 19.49 MB），软件原有功能与数据完全不变。",
+    "4. 沿用原程序 PP-OCRv4 深度中文识别默认引擎，含 207 版全部检验解析与出院带药安全门禁改进。"
   ],
   "sourceLayout": {
     "latestManifest": "latest/release-manifest.json",
@@ -35,7 +33,7 @@
     "nativeShellDir": "sources/android-shell-code201/",
     "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
   },
-  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.38",
-  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.38/medtool-record-v5.41.38-code207-release.apk",
-  "signature": "rlBa_U-Iilpp0yo_S68U6XquWZoevq8wewygUaLqrTyQM4WMTfK5O4ZewkXLMNbsIrfaraQEu_2eW68TNfIY2Q"
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.39",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.39/medtool-record-v5.41.39-code208-release.apk",
+  "signature": "uXSDb1NOVkr90YEIBzVIVb4Z7WLMX5BwLTpgsl-ZMBbFDSaKHNuCesIREnC1WA7MZivw0RWz1GGyn41eNImW_g"
 }
