@@ -1,0 +1,38 @@
+{
+  "ortJs": {
+    "file": "ort.wasm.min.js",
+    "path": "ocr/ort.wasm.min.js",
+    "size": 50067,
+    "sha256": "4043d2deda6a2e2fc783afc2b06d984068808181b88d451862c1230c433fce7a"
+  },
+  "ortMjs": {
+    "file": "ort-wasm-simd-threaded.mjs",
+    "path": "ocr/ort-wasm-simd-threaded.mjs",
+    "size": 24274,
+    "sha256": "5687566b1bc1c8cf628d76c2ddb16b2a3b81a7997273d4666564880495088e57"
+  },
+  "ortWasm": {
+    "file": "ort-wasm-simd-threaded.wasm",
+    "path": "ocr/ort-wasm-simd-threaded.wasm",
+    "size": 12361745,
+    "sha256": "be0e129949062ad50290ef94683fac8be5bb6156f709e030b7a5f1661a2f6c17"
+  },
+  "det": {
+    "file": "ch_PP-OCRv4_det_infer.onnx",
+    "path": "ocr/ch_PP-OCRv4_det_infer.onnx",
+    "size": 4745517,
+    "sha256": "30a86f5731181461d08021402766601e4302a9b9b9666be8aff402696339cdff"
+  },
+  "rec": {
+    "file": "ch_PP-OCRv4_rec_infer.onnx",
+    "path": "ocr/ch_PP-OCRv4_rec_infer.onnx",
+    "size": 10822323,
+    "sha256": "06b3e6af6c59a1ba5d53790ed8c2e4b2de389870b6cf5a97f349f3412cb269c0"
+  },
+  "dict": {
+    "file": "ppocr_keys_v1.txt",
+    "path": "ocr/ppocr_keys_v1.txt",
+    "size": 26249,
+    "sha256": "28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7"
+  }
+}
