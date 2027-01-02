@@ -4,8 +4,8 @@
   "appId": "com.medtool.record",
   "versionCode": 202,
   "versionName": "5.41.33",
-  "publishedAt": "2027-01-02T06:09:20Z",
-  "apkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk",
+  "publishedAt": "2027-01-02T06:27:29Z",
+  "apkUrl": "https://aka.doubaocdn.com/s/MmScJMvtuk",
   "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
   "apkSha256": "ef067e270ce911ad344b67544cb07d36bfc508f8fba6470bfb8a0e7c650ba4db",
   "apkSize": 19469278,
@@ -34,5 +34,5 @@
   },
   "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.33/medtool-record-v5.41.33-code202-release.apk",
   "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.33/medtool-record-v5.41.33-code202-release.apk",
-  "signature": "WLwNaN2I9vgX9plFXBB-ZcEqyRTMDe58X3Sjb3GLTMzDnIW-gcXooPpzwd7-Ak5Q0Y61xRwNVgCSm_eOQKb6Mg"
+  "signature": "MiyEl2FPuyMc8uoRSyup1GJp7UnkfwcuBspFgPm5sQCAROPa5-TV93qrU-NDD65DVBGC39Z2u-u8KNSj12B1tg"
 }
