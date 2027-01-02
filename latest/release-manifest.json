@@ -2,30 +2,28 @@
   "schemaVersion": 1,
   "channel": "stable",
   "appId": "com.medtool.record",
-  "versionCode": 211,
-  "versionName": "5.41.42",
-  "publishedAt": "2027-01-02T15:00:06Z",
-  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.42/medtool-record-v5.41.42-code211-release.apk",
+  "versionCode": 212,
+  "versionName": "5.41.43",
+  "publishedAt": "2027-01-02T16:04:09Z",
+  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.43/medtool-record-5.41.43-code212-release.apk",
   "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
-  "apkSha256": "c1e04ca7004936a57a6c3315cdc0bf232533d3d0d0d224ad48f494f16c407389",
-  "apkSize": 47560014,
+  "apkSha256": "5fa4e704aa3a142e7fad02895fbe184a5014e3b87c17d97bcde2636d0da8c868",
+  "apkSize": 46949726,
   "minSupportedVersionCode": 1,
   "forceUpdate": false,
   "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
-  "releaseNotes": "1. 拍照/相册入口合并与拍照无反应根因修复：弹窗内「📷 拍照识别」合并为唯一全宽主按钮（隐藏单独相册按钮，同一按钮支持一次多选照片或在系统选择器中点「相机」拍照），移除网页 capture 强制限制并保留全部 4 项 PP-OCR 识别引擎。原生修复相机输出 Uri 在文件尚未生成时 ContentProvider.openFile 返回 null 导致相机写照片失败的问题（写入前自动建目录与空文件），完善多图 clipData 与相机单拍结果回传。完整保留「确认代入病历 / 报告时间核对 / 医嘱入用药核对 / 写入出院带药 / 撤销本批文本 / 撤销医嘱药批」按钮。\n2. 联网智能推理改为应用内置直接出结果（门急诊与住院均默认走内置中心库直接渲染并支持一键采用，不再自动跳豆包；保留单独的「手机豆包免费推理」按钮供主动点击）。\n3. 诊断输入与联想体验：门急诊初步诊断直接在原输入框下方原位联想（修复顶部下拉死循环与悬浮窗弹窗）；其他关键文本字段同步原位联想（支持拼音首字母、只替换当前分号段保留手填），原有悬浮编辑框改为可直接输入、仅留「保存」键。\n4. 住院结构对调与体征录入：第2步与第3步对调（第2步诊断检查、第3步查体既往），门禁同步调整；T/P/R/BP 直接数字键盘输入不再弹悬浮窗；药品搜索联想点选后自动填入规格数值与单位（如阿莫西林自动带 0.125 g）。\n5. 国家规范病历库与通用体征库：恢复国家规范病历库全量数十类模板卡片（含入院/首程/三级查房/普通病程/出院/各类沟通记录等，不再只剩 3 张卡），通用体征库恢复正常启用并去除「已停用」文案。\n6. 在线更新升级：所有旧版本（含 181 之前版本）均可直接覆盖升级到最新版；原生更新器支持多下载源轮换、最多 24 次自动重连重试、HTTP Range 断点续传、SHA256 校验与应用内安装，无需跳转外部浏览器。相同签名证书（SHA256 前缀 4eebeb77）覆盖安装保留全部本地病历数据。\n验证说明：全部网页交互与 APK 内置离线 PP-OCRv4 模型双图真识别（识别出完整病历 2500+ 字）已在真实 Chromium 引擎实测通过并留截图；原生系统相机/文件选择器界面因测试云主机无 Android 模拟器未在原生界面实点，已做源码与签名包构建核验。",
+  "releaseNotes": "1. 未激活试用 2 天与红圆提醒：未激活设备从首次安装起可完整试用 2 天（48 小时），试用期内不再弹出全屏试用遮罩。满 2 天未激活打开软件时，页面正中偏上出现一颗朱砂红圆由小变大弹出，外圈光环柔和呼吸，下方配奶油色圆角提醒卡提示「亲爱的，2 天试用期已到啦」；背景透明不遮盖整个页面，点击红圆或提醒卡直接跳转激活页，点击周围空白处可暂时收起，下次打开软件再次提醒。计时同时写入原生私有存储与本地锚点并采用单调时钟，防清缓存或回拨系统时间绕过。\n2. 软件昵称与设备关联：昵称与设备码绑定，点击「复制设备码」会把「软件昵称：xxx + 设备码：MEDREQ1.xxx」一起复制到剪贴板（激活页显示实时预览），并同时跳转打开拼多多店铺页面（准确店铺链接 https://mobile.yangkeduo.com/mall_page.html?ps=5w0xaDkxRe ）。\n3. 防破解加固：原生新增安装包官方签名证书 SHA256 强校验（证书指纹前缀 4eebeb77），非官方签名二次打包的安装包在原生层直接拒绝蓝牙文本发送与离线 OCR 模型读取；开启 R8 代码混淆保护原生代码；试用时钟记录原生私有目录防篡改。证书与原 code210/211 完全一致，覆盖安装不删除本机病历数据。\n4. 配套说明：「昵称+设备码」文本需搭配新版《病历账号开通码生成器_昵称识别版》使用（店主可直接粘贴整段文本自动提取昵称与设备码），旧版 v538 发码器只认纯 MEDREQ1 开头文本。\n验证说明：离线 PP-OCRv4 双图包内真识别（2573 字）、试用期计时、红圆显隐与点击跳激活页、真实 ECDSA 开通码激活、昵称设备码同复制与店铺跳转均已在 Chromium 实测通过并留截图。",
   "artifactStatus": "release",
   "publicationStatus": "published",
   "apkUrlStatus": "published",
   "downloadPageStatus": "published",
   "moduleCatalog": "modules/module-catalog.json",
   "releaseNotesList": [
-    "1. 拍照/相册入口合并与拍照无反应根因修复：弹窗内「📷 拍照识别」合并为唯一全宽主按钮（隐藏单独相册按钮，同一按钮支持一次多选照片或在系统选择器中点「相机」拍照），移除网页 capture 强制限制并保留全部 4 项 PP-OCR 识别引擎。原生修复相机输出 Uri 在文件尚未生成时 ContentProvider.openFile 返回 null 导致相机写照片失败的问题（写入前自动建目录与空文件），完善多图 clipData 与相机单拍结果回传。完整保留「确认代入病历 / 报告时间核对 / 医嘱入用药核对 / 写入出院带药 / 撤销本批文本 / 撤销医嘱药批」按钮。",
-    "2. 联网智能推理改为应用内置直接出结果（门急诊与住院均默认走内置中心库直接渲染并支持一键采用，不再自动跳豆包；保留单独的「手机豆包免费推理」按钮供主动点击）。",
-    "3. 诊断输入与联想体验：门急诊初步诊断直接在原输入框下方原位联想（修复顶部下拉死循环与悬浮窗弹窗）；其他关键文本字段同步原位联想（支持拼音首字母、只替换当前分号段保留手填），原有悬浮编辑框改为可直接输入、仅留「保存」键。",
-    "4. 住院结构对调与体征录入：第2步与第3步对调（第2步诊断检查、第3步查体既往），门禁同步调整；T/P/R/BP 直接数字键盘输入不再弹悬浮窗；药品搜索联想点选后自动填入规格数值与单位（如阿莫西林自动带 0.125 g）。",
-    "5. 国家规范病历库与通用体征库：恢复国家规范病历库全量数十类模板卡片（含入院/首程/三级查房/普通病程/出院/各类沟通记录等，不再只剩 3 张卡），通用体征库恢复正常启用并去除「已停用」文案。",
-    "6. 在线更新升级：所有旧版本（含 181 之前版本）均可直接覆盖升级到最新版；原生更新器支持多下载源轮换、最多 24 次自动重连重试、HTTP Range 断点续传、SHA256 校验与应用内安装，无需跳转外部浏览器。相同签名证书（SHA256 前缀 4eebeb77）覆盖安装保留全部本地病历数据。",
-    "验证说明：全部网页交互与 APK 内置离线 PP-OCRv4 模型双图真识别（识别出完整病历 2500+ 字）已在真实 Chromium 引擎实测通过并留截图；原生系统相机/文件选择器界面因测试云主机无 Android 模拟器未在原生界面实点，已做源码与签名包构建核验。"
+    "1. 未激活试用 2 天与红圆提醒：未激活设备从首次安装起可完整试用 2 天（48 小时），试用期内不再弹出全屏试用遮罩。满 2 天未激活打开软件时，页面正中偏上出现一颗朱砂红圆由小变大弹出，外圈光环柔和呼吸，下方配奶油色圆角提醒卡提示「亲爱的，2 天试用期已到啦」；背景透明不遮盖整个页面，点击红圆或提醒卡直接跳转激活页，点击周围空白处可暂时收起，下次打开软件再次提醒。计时同时写入原生私有存储与本地锚点并采用单调时钟，防清缓存或回拨系统时间绕过。",
+    "2. 软件昵称与设备关联：昵称与设备码绑定，点击「复制设备码」会把「软件昵称：xxx + 设备码：MEDREQ1.xxx」一起复制到剪贴板（激活页显示实时预览），并同时跳转打开拼多多店铺页面（准确店铺链接 https://mobile.yangkeduo.com/mall_page.html?ps=5w0xaDkxRe ）。",
+    "3. 防破解加固：原生新增安装包官方签名证书 SHA256 强校验（证书指纹前缀 4eebeb77），非官方签名二次打包的安装包在原生层直接拒绝蓝牙文本发送与离线 OCR 模型读取；开启 R8 代码混淆保护原生代码；试用时钟记录原生私有目录防篡改。证书与原 code210/211 完全一致，覆盖安装不删除本机病历数据。",
+    "4. 配套说明：「昵称+设备码」文本需搭配新版《病历账号开通码生成器_昵称识别版》使用（店主可直接粘贴整段文本自动提取昵称与设备码），旧版 v538 发码器只认纯 MEDREQ1 开头文本。",
+    "验证说明：离线 PP-OCRv4 双图包内真识别（2573 字）、试用期计时、红圆显隐与点击跳激活页、真实 ECDSA 开通码激活、昵称设备码同复制与店铺跳转均已在 Chromium 实测通过并留截图。"
   ],
   "sourceLayout": {
     "latestManifest": "latest/release-manifest.json",
@@ -36,13 +34,13 @@
     "nativeShellDir": "sources/android-shell-code201/",
     "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
   },
-  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.42",
-  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.42/medtool-record-v5.41.42-code211-release.apk",
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.43",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.43/medtool-record-5.41.43-code212-release.apk",
   "fallbackUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk",
   "fallbackUrls": [
-    "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.42/medtool-record-v5.41.42-code211-release.apk",
+    "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.43/medtool-record-5.41.43-code212-release.apk",
     "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
   ],
-  "sha256": "c1e04ca7004936a57a6c3315cdc0bf232533d3d0d0d224ad48f494f16c407389",
-  "signature": "B1JZmYkKirfCM2E5ScnDvkjZf7I00v1Zk8RbX4u1lbXYQaIBcLIy4k0H4yno-XgnTl5B8e6TGg6Nhqxcf8YS3A"
+  "sha256": "5fa4e704aa3a142e7fad02895fbe184a5014e3b87c17d97bcde2636d0da8c868",
+  "signature": "haUyamJx3iB5ZjCr6WUgKoNw37HJeB3_ghhPXKonMAIz1T340QsImb-AjVEZ3bp7Nv5UNlA4Ed9C5vadrswv9g"
 }

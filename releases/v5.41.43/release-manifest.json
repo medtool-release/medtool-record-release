@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "appId": "com.medtool.record",
+  "versionCode": 212,
+  "versionName": "5.41.43",
+  "publishedAt": "2027-01-02T16:04:09Z",
+  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.43/medtool-record-5.41.43-code212-release.apk",
+  "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
+  "apkSha256": "5fa4e704aa3a142e7fad02895fbe184a5014e3b87c17d97bcde2636d0da8c868",
+  "apkSize": 46949726,
+  "minSupportedVersionCode": 1,
+  "forceUpdate": false,
+  "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
+  "releaseNotes": "1. 未激活试用 2 天与红圆提醒：未激活设备从首次安装起可完整试用 2 天（48 小时），试用期内不再弹出全屏试用遮罩。满 2 天未激活打开软件时，页面正中偏上出现一颗朱砂红圆由小变大弹出，外圈光环柔和呼吸，下方配奶油色圆角提醒卡提示「亲爱的，2 天试用期已到啦」；背景透明不遮盖整个页面，点击红圆或提醒卡直接跳转激活页，点击周围空白处可暂时收起，下次打开软件再次提醒。计时同时写入原生私有存储与本地锚点并采用单调时钟，防清缓存或回拨系统时间绕过。\n2. 软件昵称与设备关联：昵称与设备码绑定，点击「复制设备码」会把「软件昵称：xxx + 设备码：MEDREQ1.xxx」一起复制到剪贴板（激活页显示实时预览），并同时跳转打开拼多多店铺页面（准确店铺链接 https://mobile.yangkeduo.com/mall_page.html?ps=5w0xaDkxRe ）。\n3. 防破解加固：原生新增安装包官方签名证书 SHA256 强校验（证书指纹前缀 4eebeb77），非官方签名二次打包的安装包在原生层直接拒绝蓝牙文本发送与离线 OCR 模型读取；开启 R8 代码混淆保护原生代码；试用时钟记录原生私有目录防篡改。证书与原 code210/211 完全一致，覆盖安装不删除本机病历数据。\n4. 配套说明：「昵称+设备码」文本需搭配新版《病历账号开通码生成器_昵称识别版》使用（店主可直接粘贴整段文本自动提取昵称与设备码），旧版 v538 发码器只认纯 MEDREQ1 开头文本。\n验证说明：离线 PP-OCRv4 双图包内真识别（2573 字）、试用期计时、红圆显隐与点击跳激活页、真实 ECDSA 开通码激活、昵称设备码同复制与店铺跳转均已在 Chromium 实测通过并留截图。",
+  "artifactStatus": "release",
+  "publicationStatus": "published",
+  "apkUrlStatus": "published",
+  "downloadPageStatus": "published",
+  "moduleCatalog": "modules/module-catalog.json",
+  "releaseNotesList": [
+    "1. 未激活试用 2 天与红圆提醒：未激活设备从首次安装起可完整试用 2 天（48 小时），试用期内不再弹出全屏试用遮罩。满 2 天未激活打开软件时，页面正中偏上出现一颗朱砂红圆由小变大弹出，外圈光环柔和呼吸，下方配奶油色圆角提醒卡提示「亲爱的，2 天试用期已到啦」；背景透明不遮盖整个页面，点击红圆或提醒卡直接跳转激活页，点击周围空白处可暂时收起，下次打开软件再次提醒。计时同时写入原生私有存储与本地锚点并采用单调时钟，防清缓存或回拨系统时间绕过。",
+    "2. 软件昵称与设备关联：昵称与设备码绑定，点击「复制设备码」会把「软件昵称：xxx + 设备码：MEDREQ1.xxx」一起复制到剪贴板（激活页显示实时预览），并同时跳转打开拼多多店铺页面（准确店铺链接 https://mobile.yangkeduo.com/mall_page.html?ps=5w0xaDkxRe ）。",
+    "3. 防破解加固：原生新增安装包官方签名证书 SHA256 强校验（证书指纹前缀 4eebeb77），非官方签名二次打包的安装包在原生层直接拒绝蓝牙文本发送与离线 OCR 模型读取；开启 R8 代码混淆保护原生代码；试用时钟记录原生私有目录防篡改。证书与原 code210/211 完全一致，覆盖安装不删除本机病历数据。",
+    "4. 配套说明：「昵称+设备码」文本需搭配新版《病历账号开通码生成器_昵称识别版》使用（店主可直接粘贴整段文本自动提取昵称与设备码），旧版 v538 发码器只认纯 MEDREQ1 开头文本。",
+    "验证说明：离线 PP-OCRv4 双图包内真识别（2573 字）、试用期计时、红圆显隐与点击跳激活页、真实 ECDSA 开通码激活、昵称设备码同复制与店铺跳转均已在 Chromium 实测通过并留截图。"
+  ],
+  "sourceLayout": {
+    "latestManifest": "latest/release-manifest.json",
+    "versionedManifest": "releases/v5.41.32/release-manifest.json",
+    "modulesDir": "modules/",
+    "sourceDir": "web-code201/",
+    "sourceHtml": "web-code201/assets/medical-record-v541.html",
+    "nativeShellDir": "sources/android-shell-code201/",
+    "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
+  },
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.43",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.43/medtool-record-5.41.43-code212-release.apk",
+  "fallbackUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk",
+  "fallbackUrls": [
+    "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.43/medtool-record-5.41.43-code212-release.apk",
+    "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
+  ],
+  "sha256": "5fa4e704aa3a142e7fad02895fbe184a5014e3b87c17d97bcde2636d0da8c868",
+  "signature": "haUyamJx3iB5ZjCr6WUgKoNw37HJeB3_ghhPXKonMAIz1T340QsImb-AjVEZ3bp7Nv5UNlA4Ed9C5vadrswv9g"
+}
