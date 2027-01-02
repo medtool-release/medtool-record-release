@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "appId": "com.medtool.record",
+  "versionCode": 204,
+  "versionName": "5.41.35",
+  "publishedAt": "2027-01-02T07:08:37Z",
+  "apkUrl": "https://aka.doubaocdn.com/s/NdOUcTB5bD",
+  "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
+  "apkSha256": "f91e4956014da54ae20a039eafb2ff984cd54600ac9549f8947483d51f28a820",
+  "apkSize": 19469618,
+  "minSupportedVersionCode": 181,
+  "forceUpdate": false,
+  "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
+  "releaseNotes": "界面入口调整：「检查更新 · 当前版本」按钮仅从首页底部与数据页移除，统一只放在「本机账号」页面（弹窗底部、关闭按钮上方），点击检查更新/待安装提示/下载进度逻辑不变；首页「知识库状态」等其他功能保持不变。",
+  "artifactStatus": "release",
+  "publicationStatus": "published",
+  "apkUrlStatus": "published",
+  "downloadPageStatus": "published",
+  "moduleCatalog": "modules/module-catalog.json",
+  "releaseNotesList": [
+    "界面入口调整：「检查更新 · 当前版本」按钮仅从首页底部与数据页移除，统一只放在「本机账号」页面（弹窗底部、关闭按钮上方），点击检查更新/待安装提示/下载进度逻辑不变；首页「知识库状态」等其他功能保持不变。"
+  ],
+  "sourceLayout": {
+    "latestManifest": "latest/release-manifest.json",
+    "versionedManifest": "releases/v5.41.32/release-manifest.json",
+    "modulesDir": "modules/",
+    "sourceDir": "web-code201/",
+    "sourceHtml": "web-code201/assets/medical-record-v541.html",
+    "nativeShellDir": "sources/android-shell-code201/",
+    "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
+  },
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.35/medtool-record-v5.41.35-code204-release.apk",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.35/medtool-record-v5.41.35-code204-release.apk",
+  "signature": "6wgaFg0gWXWTxSkuGPtdSFbKuD2xU_C_F2foJp6dKYdcYtoMIP4jXZmS5UGdupfj_-0wfolxM8KYRdEhqxslGA"
+}
