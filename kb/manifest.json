@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "libraryVersion": "20270102.1",
+  "versionCode": 2027010201,
+  "updatedAt": "2027-01-02T01:22:02Z",
+  "note": "中心文库在线升级清单：14本教材章节条目 + 药品副作用（仅不良反应）原文；不含患者数据或病历。",
+  "textbooks": {
+    "version": "20270102.1",
+    "versionCode": 2027010201,
+    "file": "textbooks/textbooks-14books-20270102.1.zip",
+    "bundledFile": "textbook-grassroots-v2-14books-20270101.zip",
+    "bundledSha256": "3864689f12fdc3f131c647049e8899ae6e92043f49adb533bf28782b552d2e6f",
+    "sha256": "3864689f12fdc3f131c647049e8899ae6e92043f49adb533bf28782b552d2e6f",
+    "size": 10598730,
+    "bookCount": 14,
+    "recordCount": 9199,
+    "sourcePdfSha256": {
+      "obstetrics_gynecology_v10": "cb2b0a63bc6c4a80562dedd29941d9875ae51cba281ae3ab3a6b1bea1ff32374",
+      "doctor_patient_communication_v3": "f5b42353c49b77d80ead89cfd6ce197f0f4d4289b1947c4a62bb12a23d651030",
+      "diagnostics_v10": "5c5198d99664db5bfe46029702d5e67f6be4b0fac8fe4f6ca986754b2c46b96d",
+      "pediatrics_v10": "f7a625ecbcdbb29fc9fe09952b7b4f2d47c7918337ebe6dd59c670956573082e",
+      "emergency_disaster_medicine_v4": "55ab2382278b9b7b514f4bbb342a2d91560d69643598527c2830537eff5c86ed",
+      "chinese_medicine_v10": "e8c630b1a1612f3fec299498d962016c3aacd42c0f2d0a898ab04ce3be8c6c46",
+      "dermatology_v10": "49313784a7b20ea26e41e456b8b407aa67ee4192a96324517ce1a8a0d0fc926c",
+      "pathology_v10": "ab05b412123d4f7d71379adc39d0c96fbc300d8339b71a52407d6560872f19a1",
+      "internal_medicine_v10": "c0bb559fa2c8448a54612f7edf751c9342df584d15ce90d0cf7e4f97bf852d78",
+      "surgery_v10": "6dcb90c23d1fa2c408f089943a2f9a68c76f712a1c97d5f05143693a74dc9624",
+      "clinical_pharmacology_v7": "1661d12609d5eb91d6a5267eb8702944aac560c0a14bcb35d7615c61020ca463",
+      "infectious_diseases_v10": "ac9147c7e3db8603dddf785a0b892cbbce5f3725f2ef079c647a48576cc17ece",
+      "psychiatry_v9": "c0ee049e050091448ba9c907119e02aa871d6c0488f1493ef2ef5d9d54e27d7c",
+      "anesthesiology_v5": "a53b1e06659759772b5a94d0e2329faf7d4678a2602a34305ec97f98e51efc6d"
+    }
+  },
+  "drugAdr": {
+    "version": "20270102.1",
+    "versionCode": 2027010201,
+    "file": "drug-adr/drug-adr-20270102.1.jsonl.gz",
+    "bundledFile": "drug-adr-20270102.1.jsonl.gz",
+    "bundledSha256": "5986af4321ca7a465d394e8d6fe5ba51f40a8c7734e695e8046d82da2b8c26cf",
+    "sha256": "5986af4321ca7a465d394e8d6fe5ba51f40a8c7734e695e8046d82da2b8c26cf",
+    "size": 1368134,
+    "jsonlSha256": "e27949f3f219443996d6016a7c953d6e57dc223204bfac7adcdba0b2d1c9d68d",
+    "recordCount": 15445,
+    "availableCount": 8478,
+    "unknownOrMissingCount": 6967,
+    "extractVersion": "adr-only-excel-v1-20270102",
+    "sourceExcelSha256": "79c3a086f7d71916891a21d21bfda84c5b51aecb8039edae4203b5ff3dffb58d",
+    "scope": "仅不良反应（副作用说明）原文"
+  }
+}

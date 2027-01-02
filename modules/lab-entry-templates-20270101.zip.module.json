@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "lab-entry-templates",
+  "type": "lab_templates",
+  "title": "检验报告录入模板（空白与示例）",
+  "version": "20270101",
+  "versionCode": 20270101,
+  "packageFile": "lab-entry-templates-20270101.zip",
+  "packageSha256": "82cc0f61951ece72205b8d11365f880868ecea0ad184b810c729592beef4f834",
+  "packageSize": 2377,
+  "format": "zip",
+  "installStrategy": "manual-csv-import",
+  "required": false,
+  "autoInstall": false,
+  "minAppVersionCode": 175,
+  "releaseNotes": [
+    "检验录入空白 CSV、含示例 CSV 与逐行粘贴文本；仅模板与示例数据。"
+  ],
+  "status": "ready",
+  "sourceAvailable": true,
+  "source": {
+    "kind": "existing-zip",
+    "relativePath": "patient-lab-reports/20270101/检验录入模板_空白与示例_20270101.zip"
+  },
+  "files": [
+    {
+      "path": "检验录入模板_空白.csv",
+      "size": 159,
+      "compressedSize": 143,
+      "sha256": "abe94f2e1c3032be7a2a43331c4f2dde289cdfc93efc0026730835b61f0e33ee"
+    },
+    {
+      "path": "检验报告录入模板_含本次两份示例.csv",
+      "size": 4807,
+      "compressedSize": 1035,
+      "sha256": "e6a67b504efd1274a9a555407e1dcc4f91cc00e5a3ba166f535fabf1ae2ec79c"
+    },
+    {
+      "path": "20261206_PT_逐行粘贴.txt",
+      "size": 89,
+      "compressedSize": 88,
+      "sha256": "edb733a78689e00432f00ecc6dd2ffb5462c305ba7f5601f804937d6f24025d8"
+    },
+    {
+      "path": "20260910_血常规_hsCRP_逐行粘贴.txt",
+      "size": 1080,
+      "compressedSize": 489,
+      "sha256": "393ba925aa16c22eabafa6ee979cfaf54d4b65d8775097d5c0485734772aec94"
+    }
+  ],
+  "contentHashStatus": "per-file-sha256",
+  "builtAt": "2027-01-01T20:53:24.770079+08:00",
+  "notes": [
+    "ZIP 内 CSV 为 UTF-8 BOM，可直接用现有检验速录/导入功能打开。"
+  ]
+}

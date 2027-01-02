@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "icd10-medical-insurance-v2",
+  "type": "icd10",
+  "title": "ICD-10 医保 2.0 公共编码库",
+  "version": "2.0-20270101",
+  "versionCode": 20270101,
+  "packageFile": "icd10-medical-insurance-v2-20270101.zip",
+  "packageSha256": "e3de07ba70265398e661202c38fc447fff709f8b45a7a23dfef55debfdd1d8ee",
+  "packageSize": 3331497,
+  "format": "zip",
+  "installStrategy": "existing-jsonl-import",
+  "required": false,
+  "autoInstall": false,
+  "minAppVersionCode": 175,
+  "releaseNotes": [
+    "ICD-10 医保 2.0 公共编码资料（34181 条有效 JSONL）；不含患者数据。"
+  ],
+  "status": "ready",
+  "sourceAvailable": true,
+  "source": {
+    "kind": "existing-zip",
+    "relativePath": "medical-center-db/packages/icd10-medical-insurance-v2-20270101.zip",
+    "internalManifest": {
+      "dataset_id": "icd10_medical_insurance_v2",
+      "dataset_name": "ICD-10 医保2.0版（PDF解析）",
+      "version": "2.0",
+      "built_at": "2027-01-01T05:15:15.706934+00:00",
+      "total_rows": 34190,
+      "valid_rows": 34181,
+      "review_rows": 9,
+      "unique_codes": 34187,
+      "source_sha256": "2f46de14c51bb5c61238431ecc4f35e4346d5fc5871a3ab8fb5ae63ca8b059e5"
+    }
+  },
+  "files": [
+    {
+      "path": "icd10-medical-insurance-v2/icd10_medical_insurance_v2_import.jsonl",
+      "size": 32353317,
+      "compressedSize": 1664003
+    },
+    {
+      "path": "icd10-medical-insurance-v2/icd10_medical_insurance_v2_valid.jsonl",
+      "size": 32343914,
+      "compressedSize": 1663103
+    },
+    {
+      "path": "icd10-medical-insurance-v2/icd10_medical_insurance_v2_review.jsonl",
+      "size": 9403,
+      "compressedSize": 1461,
+      "sha256": "9fa57faa938f041f56a3ed1df4eddcba423369cdaf15ffe559be077084a1cbaf"
+    },
+    {
+      "path": "icd10-medical-insurance-v2/icd10_medical_insurance_v2_manifest.json",
+      "size": 2024,
+      "compressedSize": 1072,
+      "sha256": "79468eedbd632ab1ee6e67c89ed52b63b3a725441487bfb359976e0f2021e2d6"
+    },
+    {
+      "path": "icd10-medical-insurance-v2/parse_report.json",
+      "size": 3682,
+      "compressedSize": 840,
+      "sha256": "3602c70d71983b72ea76607dbc53018dc207b244c8bd3fb591d0c4b540a8a054"
+    }
+  ],
+  "contentHashStatus": "package-only-large-content-skipped",
+  "builtAt": "2027-01-01T20:53:24.770079+08:00",
+  "notes": [
+    "code_valid=true 且 name 非空的记录可直接进入联想/编码核对；9 条待复核记录保留在 review 文件。"
+  ]
+}

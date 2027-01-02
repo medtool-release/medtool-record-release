@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "id": "textbook-grassroots-v2",
+  "type": "textbook",
+  "title": "基层版 14 本教材公共知识库 v2",
+  "version": "v2-14books-20270101",
+  "versionCode": 20270101,
+  "packageFile": "textbook-grassroots-v2-14books-20270101.zip",
+  "packageSha256": "cea663476b9853d0e6b330e493ea3ecba558fd3bdd3aac127f74e7785d9c7010",
+  "packageSize": 13970754,
+  "format": "zip",
+  "installStrategy": "existing-jsonl-import",
+  "required": false,
+  "autoInstall": false,
+  "minAppVersionCode": 175,
+  "releaseNotes": [
+    "14 本基层教材解析资料；仅含公共教材内容，不含患者数据。"
+  ],
+  "status": "ready",
+  "sourceAvailable": true,
+  "source": {
+    "kind": "existing-zip",
+    "relativePath": "medical-center-db/dist/medical-textbooks-grassroots-v2-14books-20270101.zip",
+    "internalManifest": {
+      "packageId": "medical-textbooks14-grassroots-v1-20270101",
+      "version": "v1-14books-20270101",
+      "summary": {
+        "textbookCount": 14,
+        "textbookRecords": 9199,
+        "grassrootsRecords": 158,
+        "drgRecords": 31,
+        "dipRecords": 127
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "manifest.json",
+      "size": 64573,
+      "compressedSize": 11537,
+      "sha256": "6c199f8cb833baea8b28e7f041751e0bd1cda9c54b51678883d7a12231f6eb33"
+    },
+    {
+      "path": "sources.json",
+      "size": 26023,
+      "compressedSize": 6697,
+      "sha256": "e0078408451c1bdf50c436d283f50658dcace1a86495263cd10af148bcabfa85"
+    },
+    {
+      "path": "summary.json",
+      "size": 796,
+      "compressedSize": 555,
+      "sha256": "f88c411c211bebd1becbc3755e35c7285b020346ece1e760c4c50a4c8a057331"
+    },
+    {
+      "path": "audit.json",
+      "size": 97549,
+      "compressedSize": 16683,
+      "sha256": "e90c5c904772cd4d8d47bd5578c7851d5fb08c9ab85f3bf050a20a179d4f1f4a"
+    },
+    {
+      "path": "textbooks/obstetrics_gynecology_v10.jsonl",
+      "size": 2502456,
+      "compressedSize": 777006,
+      "sha256": "1aea1dfad2c09335f7e9e1645a6057043e475466b6a9e5e7fc330a6571e34e30"
+    },
+    {
+      "path": "textbooks/obstetrics_gynecology_v10_preview.csv",
+      "size": 700516,
+      "compressedSize": 245050,
+      "sha256": "157322b50e9cc8a54e4e0116218fefc5f6bb51cb9bee5b69a966df7d66b492ac"
+    },
+    {
+      "path": "textbooks/obstetrics_gynecology_v10_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/obstetrics_gynecology_v10_parse_report.json",
+      "size": 1871,
+      "compressedSize": 1135,
+      "sha256": "5f676dbf51ad16ae554bb9ace88e7d80826482be52ded1e55bd31c7bf8b7adfd"
+    },
+    {
+      "path": "textbooks/doctor_patient_communication_v3.jsonl",
+      "size": 1044016,
+      "compressedSize": 346905,
+      "sha256": "a5aacd3ed474ff28aac6b03d1cb1f9330c61554d78b551e3a22b5623b8e2e174"
+    },
+    {
+      "path": "textbooks/doctor_patient_communication_v3_preview.csv",
+      "size": 924151,
+      "compressedSize": 329678,
+      "sha256": "595596f941a18c7115276ca21a0b5ccc2e8067bb9b66809757a2aa032dc2d080"
+    },
+    {
+      "path": "textbooks/doctor_patient_communication_v3_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/doctor_patient_communication_v3_parse_report.json",
+      "size": 1906,
+      "compressedSize": 1145,
+      "sha256": "45e94ce27372d07236f4815790817ec64a25a7bd7d2d7b971312e7434207f07a"
+    },
+    {
+      "path": "textbooks/diagnostics_v10.jsonl",
+      "size": 2948354,
+      "compressedSize": 857658,
+      "sha256": "a5e7f4e32da807dbc1daae308d24178895a1048b52e023773794f8ea11afc0c4"
+    },
+    {
+      "path": "textbooks/diagnostics_v10_preview.csv",
+      "size": 599149,
+      "compressedSize": 210880,
+      "sha256": "0f53fcb2ae8ae657482a9c4c5d599eeeea898f9d02e3a1f335e536c90a21a4f2"
+    },
+    {
+      "path": "textbooks/diagnostics_v10_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/diagnostics_v10_parse_report.json",
+      "size": 1907,
+      "compressedSize": 1149,
+      "sha256": "c460adbdc6e468ae71fa48b2712a3ef704155c049481948c03d18bee63ed0cc6"
+    },
+    {
+      "path": "textbooks/pediatrics_v10.jsonl",
+      "size": 2684528,
+      "compressedSize": 873937,
+      "sha256": "3732659e1086af60168ce1fd85dc25f9f7b162341e99d020a8c879ed116f49aa"
+    },
+    {
+      "path": "textbooks/pediatrics_v10_preview.csv",
+      "size": 603646,
+      "compressedSize": 218724,
+      "sha256": "946056612b3e6a1068c0299d9895e72ba3f88efc8ac079d655ef486c060b7949"
+    },
+    {
+      "path": "textbooks/pediatrics_v10_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/pediatrics_v10_parse_report.json",
+      "size": 1858,
+      "compressedSize": 1142,
+      "sha256": "1402eaefac8965b94226ff7fc581a96f4e5d1705f27f96f84ca5252170da0865"
+    },
+    {
+      "path": "textbooks/emergency_disaster_medicine_v4.jsonl",
+      "size": 1837738,
+      "compressedSize": 557752,
+      "sha256": "38c317110de7906f76b83163e613b3e6ce3d1459375b76e0883042d0f991b01c"
+    },
+    {
+      "path": "textbooks/emergency_disaster_medicine_v4_preview.csv",
+      "size": 419893,
+      "compressedSize": 143053,
+      "sha256": "2aa53594f25bbcc9d6ffb48955d58d46dfcfb284c364ea70b186aca6d096d104"
+    },
+    {
+      "path": "textbooks/emergency_disaster_medicine_v4_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/emergency_disaster_medicine_v4_parse_report.json",
+      "size": 1965,
+      "compressedSize": 1188,
+      "sha256": "3cbffd6e78c26f17ddfbffead7b354f0074810f44965446f568a8d1f0dab181a"
+    },
+    {
+      "path": "textbooks/chinese_medicine_v10.jsonl",
+      "size": 1875241,
+      "compressedSize": 590313,
+      "sha256": "09b24aa04e62953016cd0845212257bf07a31b4dd79daf4d9bf3fc95c6b9c7fa"
+    },
+    {
+      "path": "textbooks/chinese_medicine_v10_preview.csv",
+      "size": 764328,
+      "compressedSize": 268746,
+      "sha256": "077f83ca994d9f9cfd18661a12f8c38d0e0d4db42b1dec8b3856e8b978dfa92b"
+    },
+    {
+      "path": "textbooks/chinese_medicine_v10_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/chinese_medicine_v10_parse_report.json",
+      "size": 1955,
+      "compressedSize": 1187,
+      "sha256": "d4c4cb2891a786fc8f8e0d82f423ce636b854e02be33391eb2b509e9ec9ca2b7"
+    },
+    {
+      "path": "textbooks/dermatology_v10.jsonl",
+      "size": 964270,
+      "compressedSize": 302638,
+      "sha256": "8beaf42402c4ca543f176ca4f9697257806e0d54e7bf8559f4eb2b8d0f767dd1"
+    },
+    {
+      "path": "textbooks/dermatology_v10_preview.csv",
+      "size": 518993,
+      "compressedSize": 183533,
+      "sha256": "a498fc28f4451236c15d17435016df1f874d2ceed3d2e2189721891bafe811b4"
+    },
+    {
+      "path": "textbooks/dermatology_v10_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/dermatology_v10_parse_report.json",
+      "size": 2101,
+      "compressedSize": 1272,
+      "sha256": "e660b320ea1b98034c360184f423181b71023181f42ba4859c501e2879dcfbf6"
+    },
+    {
+      "path": "textbooks/pathology_v10.jsonl",
+      "size": 1893871,
+      "compressedSize": 591050,
+      "sha256": "c86e37c06031057c7a03c55ab428d7cc8f2fc70e99373f140ea0275c70312471"
+    },
+    {
+      "path": "textbooks/pathology_v10_preview.csv",
+      "size": 599443,
+      "compressedSize": 205466,
+      "sha256": "c085c7ddf8e388173db7eca664c16a2f4a27920785568b3a96948b1d3a0e2643"
+    },
+    {
+      "path": "textbooks/pathology_v10_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/pathology_v10_parse_report.json",
+      "size": 1881,
+      "compressedSize": 1162,
+      "sha256": "35ac7a8db2cc15b4a7ad18556a169158551f7ff53b9a5ed62a82d73d6fe21f99"
+    },
+    {
+      "path": "textbooks/internal_medicine_v10.jsonl",
+      "size": 6303897,
+      "compressedSize": 1695733,
+      "sha256": "fe21e8ad07540ae416d18a11980639d18601662334eff61335a7538323966267"
+    },
+    {
+      "path": "textbooks/internal_medicine_v10_preview.csv",
+      "size": 683262,
+      "compressedSize": 213679,
+      "sha256": "6bc5921742c79898032f9f7df1b4eead0ec29b860ba99cc32dcf5f5f0bc7daba"
+    },
+    {
+      "path": "textbooks/internal_medicine_v10_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/internal_medicine_v10_parse_report.json",
+      "size": 3581,
+      "compressedSize": 1732,
+      "sha256": "0f91db478b168b5c40e0ff055e7d1861793c111bd23bd62a25f1172041c4c34e"
+    },
+    {
+      "path": "textbooks/internal_medicine_v10_source_manifest.json",
+      "size": 2567,
+      "compressedSize": 1123,
+      "sha256": "19ba8c1272ea79e78e83b05cdc34c2cf93c6a221097fb58378938bec462584d4"
+    },
+    {
+      "path": "textbooks/surgery_v10.jsonl",
+      "size": 4263253,
+      "compressedSize": 1270301,
+      "sha256": "0469828aa03466c2f724e7cc4d2ecaebb6d92baeb2e68afef1245345e9063512"
+    },
+    {
+      "path": "textbooks/surgery_v10_preview.csv",
+      "size": 752974,
+      "compressedSize": 258100,
+      "sha256": "db1b088af0cef9cae22eee98a37ab2b2605f96ccca13188dd3304df8822aeb2d"
+    },
+    {
+      "path": "textbooks/surgery_v10_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/surgery_v10_parse_report.json",
+      "size": 3877,
+      "compressedSize": 1854,
+      "sha256": "092b576605150ab452227c9c81c5cb859c6d7db721ab8ea00f84ab1759d05c88"
+    },
+    {
+      "path": "textbooks/surgery_v10_source_manifest.json",
+      "size": 2454,
+      "compressedSize": 1101,
+      "sha256": "faf26c3c61070a9cff9a7d7edf4852cf01cf405de5b48813c008ad7654dc31bb"
+    },
+    {
+      "path": "textbooks/clinical_pharmacology_v7.jsonl",
+      "size": 3447690,
+      "compressedSize": 883983,
+      "sha256": "4e2acaa7269ca0f99616ba41b6cfb0b762304ed72bf8f8d72a596bcdeca75229"
+    },
+    {
+      "path": "textbooks/clinical_pharmacology_v7_preview.csv",
+      "size": 709423,
+      "compressedSize": 205469,
+      "sha256": "01be8d9394c13ff1b5aa488f91db21db388262de48cc9f34908da608b0e3cea2"
+    },
+    {
+      "path": "textbooks/clinical_pharmacology_v7_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/clinical_pharmacology_v7_parse_report.json",
+      "size": 8722,
+      "compressedSize": 3342,
+      "sha256": "4e550c8f3293892c3845562d4dc144295aa6a39b47208c5c2f65c93af602ffb4"
+    },
+    {
+      "path": "textbooks/clinical_pharmacology_v7_source_manifest.json",
+      "size": 3112,
+      "compressedSize": 1438,
+      "sha256": "e84d1b2565cabb011cae328dc915d6323a22a17c4a9ea7e1f33e0f2fef0961cb"
+    },
+    {
+      "path": "textbooks/infectious_diseases_v10.jsonl",
+      "size": 2417652,
+      "compressedSize": 680865,
+      "sha256": "e1b3461367d7bab1554c23414f06c71a28248aef8843b7e1f22fcaeb899f7191"
+    },
+    {
+      "path": "textbooks/infectious_diseases_v10_preview.csv",
+      "size": 832010,
+      "compressedSize": 266738,
+      "sha256": "65a9cdb2cd53d666bc7f15ad6563e11d10c2a5690bf644fd62c8032cf736bacc"
+    },
+    {
+      "path": "textbooks/infectious_diseases_v10_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/infectious_diseases_v10_parse_report.json",
+      "size": 7794,
+      "compressedSize": 3031,
+      "sha256": "1bcc8f8dfbe18015eb996e165615c6d0a2bc736b5d293ca92ab34f274c7f15f7"
+    },
+    {
+      "path": "textbooks/infectious_diseases_v10_source_manifest.json",
+      "size": 3068,
+      "compressedSize": 1427,
+      "sha256": "01855b92f061085b8df6753e5e0976c05f620ff35e075ca2ebd158c684706557"
+    },
+    {
+      "path": "textbooks/psychiatry_v9.jsonl",
+      "size": 2039846,
+      "compressedSize": 609867,
+      "sha256": "074bf261bc15889859585f81bc9902dcf46d2f436b5241f10ce7c6b615bc08ef"
+    },
+    {
+      "path": "textbooks/psychiatry_v9_preview.csv",
+      "size": 982212,
+      "compressedSize": 330497,
+      "sha256": "02ef65e536d6f368895025160348c015915dc52ec6a05da3173a86e6a3b9fa53"
+    },
+    {
+      "path": "textbooks/psychiatry_v9_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/psychiatry_v9_parse_report.json",
+      "size": 7198,
+      "compressedSize": 2923,
+      "sha256": "79a802afaac1c409b1f3f568108721a9d28571de38211310c6e7c2865cb4506e"
+    },
+    {
+      "path": "textbooks/psychiatry_v9_source_manifest.json",
+      "size": 2478,
+      "compressedSize": 1102,
+      "sha256": "eca6dabf8bcf2a1d5d6219052ddc012d92b6736c963ed8ec39e202aac91df4c0"
+    },
+    {
+      "path": "textbooks/anesthesiology_v5.jsonl",
+      "size": 1808421,
+      "compressedSize": 505180,
+      "sha256": "f8ce9942a29e41d5cac54551ddb10c34119899835f6c67b7e30bc21ca2e8a0a2"
+    },
+    {
+      "path": "textbooks/anesthesiology_v5_preview.csv",
+      "size": 772979,
+      "compressedSize": 234491,
+      "sha256": "aefdc8974f2a02c7294d889d1e374af9a66b4e7e1ba2d36082b8d941128ce553"
+    },
+    {
+      "path": "textbooks/anesthesiology_v5_errors.jsonl",
+      "size": 0,
+      "compressedSize": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "textbooks/anesthesiology_v5_parse_report.json",
+      "size": 3521,
+      "compressedSize": 1698,
+      "sha256": "31e3b7d5884b980343d7760340d443d0a87e513939e348be84d1705c0b5a002e"
+    },
+    {
+      "path": "textbooks/anesthesiology_v5_source_manifest.json",
+      "size": 2523,
+      "compressedSize": 1100,
+      "sha256": "66d0953531ec8293ca361e2ebdc8a6c2aae9eaa9dd711f26b1eec9fbcb83be02"
+    },
+    {
+      "path": "grassroots/drg_grassroots_first_batch.jsonl",
+      "size": 24109,
+      "compressedSize": 3153,
+      "sha256": "e96a3113fa2e5eff7a78e96895f72bf35505e6e1394058086e62535aff404e65"
+    },
+    {
+      "path": "grassroots/drg_grassroots_first_batch_preview.csv",
+      "size": 16783,
+      "compressedSize": 3196,
+      "sha256": "f16bb68e1b8e1fb03abbb0874447738f22ca9ce6972ed8ed42f05e465a5942ef"
+    },
+    {
+      "path": "grassroots/drg_grassroots_first_batch_parse_report.json",
+      "size": 790,
+      "compressedSize": 517,
+      "sha256": "2aa935a08d3c1aa26ed0f4616b3544697076b40e4e6e52a05733811e6c95ffee"
+    },
+    {
+      "path": "grassroots/dip_grassroots_first_batch.jsonl",
+      "size": 130447,
+      "compressedSize": 14123,
+      "sha256": "c2d8ee7144a15870bfc232378dcb864cc5a94a82e3b85c5d74ed44c5baacf441"
+    },
+    {
+      "path": "grassroots/dip_grassroots_first_batch_preview.csv",
+      "size": 80287,
+      "compressedSize": 13272,
+      "sha256": "84e06a9055ee6a2c9fc652f38621522600df64cf6d204c56fe683e26cc75667c"
+    },
+    {
+      "path": "grassroots/dip_grassroots_first_batch_parse_report.json",
+      "size": 3150,
+      "compressedSize": 1016,
+      "sha256": "56491857a6ff111357f5688ea6c5d0c3efb9dd19ead5f4a03659588fcfb5e0df"
+    }
+  ],
+  "contentHashStatus": "per-file-sha256",
+  "builtAt": "2027-01-01T20:53:24.770079+08:00",
+  "notes": [
+    "ZIP 内已含 manifest.json/summary.json；本侧车不重新压缩原包。"
+  ]
+}

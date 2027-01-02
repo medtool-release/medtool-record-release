@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "drg30-core-dictionary",
+  "type": "drg",
+  "title": "DRG 3.0 核心分组字典（DRG/ADRG/MDC）",
+  "version": "3.0-core-20270101",
+  "versionCode": 20270101,
+  "packageFile": "drg30-core-dictionary-20270101.zip",
+  "packageSha256": "fe9a1140dd954896d2a941e46a5dc8bd306c79abed40f09ad1276988c4cb9dd8",
+  "packageSize": 76386,
+  "format": "zip",
+  "installStrategy": "existing-jsonl-import",
+  "required": false,
+  "autoInstall": false,
+  "minAppVersionCode": 175,
+  "releaseNotes": [
+    "DRG 分组公共字典；仅公共编码资料，不含患者数据。"
+  ],
+  "status": "ready",
+  "sourceAvailable": true,
+  "source": {
+    "kind": "processed-jsonl",
+    "relativePath": "medical-center-db/processed/drg30_drg.jsonl",
+    "sourceSha256": "aae8c10f7a5bb5317898c5ef763b7beeec1d7f863da286269d4dc4dd186e2e1f",
+    "sourceUrl": "https://www.nhsa.gov.cn/module/download/downfile.jsp?classid=0&filename=e8b3d9e98f0a43b0823fe5d31758c891.xlsx",
+    "note": "来源国家医保局 DRG 3.0 配置工作簿；解析报告见包内 drg30_parse_report.json。官方工作簿未提供稳定国家 DRG→ICD 映射，本包不含该映射。"
+  },
+  "files": [
+    {
+      "path": "drg30-core-dictionary-20270101/drg30_drg.jsonl",
+      "size": 714606,
+      "sha256": "466b861b362b7d88fbd05226876bd2a50607b20b27adff2bf99a5564a4f4a209",
+      "recordCount": 870
+    },
+    {
+      "path": "drg30-core-dictionary-20270101/drg30_adrg.jsonl",
+      "size": 430014,
+      "sha256": "3708d04631ef0d3fe739dcd2aa4555ae244d4eb1fd2aa52debd316ee56b13e54",
+      "recordCount": 537
+    },
+    {
+      "path": "drg30-core-dictionary-20270101/drg30_mdc.jsonl",
+      "size": 21717,
+      "sha256": "8da865a34b584112afbd5d57e4750c784098c406158505f3f73488c2c0c818ce",
+      "recordCount": 27
+    },
+    {
+      "path": "drg30-core-dictionary-20270101/drg30_parse_report.json",
+      "size": 16701,
+      "sha256": "bac5e0be852104cdf30ebd6bcd65ddd76f1a649197e8fa9cf5efb40d20079c90"
+    }
+  ],
+  "contentHashStatus": "per-file-sha256",
+  "builtAt": "2027-01-01T20:53:24.770079+08:00",
+  "notes": [
+    "默认仅打包 DRG/ADRG/MDC 三张小型字典表（870/537/27 条）。",
+    "完整解析与 CC/排除表使用 --drg-full；drg30_icd_collection.jsonl 因待重新上传校验，默认不包含。"
+  ]
+}

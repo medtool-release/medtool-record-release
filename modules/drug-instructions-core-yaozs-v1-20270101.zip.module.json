@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "drug-instructions-core-yaozs-v1",
+  "type": "drug_instructions",
+  "title": "药品说明书核心库（药智摘要 v1）",
+  "version": "v1-20270101",
+  "versionCode": 20270101,
+  "packageFile": "drug-instructions-core-yaozs-v1-20270101.zip",
+  "packageSha256": "a1a1dd33a313c0daf582525f52cdc3ee1d248aa7fa70fca23c4de1a793d7e944",
+  "packageSize": 31319259,
+  "format": "zip",
+  "installStrategy": "manual-file-import",
+  "required": false,
+  "autoInstall": false,
+  "minAppVersionCode": 175,
+  "releaseNotes": [
+    "药品说明书公共摘要（约 11.4 万条）；解压后约 369 MB，建议下载校验后在医学库导入页手动导入。"
+  ],
+  "status": "ready",
+  "sourceAvailable": true,
+  "source": {
+    "kind": "existing-zip",
+    "relativePath": "medical-center-db/packages/drug-instructions-core-yaozs-v1-20270101.zip",
+    "internalManifest": {
+      "dataset_id": "drug_instructions_yaozs_core_v1",
+      "dataset_name": "药品说明书核心字段库（医药数据查询1–7批）",
+      "version": "20270101",
+      "built_at": "2027-01-01T05:42:59.042205+00:00"
+    }
+  },
+  "files": [
+    {
+      "path": "drug_instructions_yaozs_core_v1/drug_instructions_core_v1.jsonl",
+      "size": 369409534,
+      "compressedSize": 31313923
+    },
+    {
+      "path": "drug_instructions_yaozs_core_v1/drug_instructions_core_v1_report.json",
+      "size": 6308,
+      "compressedSize": 2340,
+      "sha256": "73f08022e296e5ce9b81c04456502943851559e7ae773102ac12c22323608bca"
+    },
+    {
+      "path": "drug_instructions_yaozs_core_v1/drug_instructions_core_v1_manifest.json",
+      "size": 6308,
+      "compressedSize": 2340,
+      "sha256": "73f08022e296e5ce9b81c04456502943851559e7ae773102ac12c22323608bca"
+    }
+  ],
+  "contentHashStatus": "package-only-large-content-skipped",
+  "builtAt": "2027-01-01T20:53:24.770079+08:00",
+  "notes": [
+    "为避免无意义重复压缩 369 MB 解压数据，默认直接硬链接/复制既有 31 MB ZIP，不做二次压缩。",
+    "该模块为手动导入过渡方案，不宣称已自动替换本地药品库；导入前请按 App 提示确认备份/重建。",
+    "如需从解压目录重新打包：python3 scripts/build_module_packages.py --rebuild-drug-from <解压目录>。"
+  ]
+}

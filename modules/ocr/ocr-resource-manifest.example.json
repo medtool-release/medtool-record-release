@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "ocr-resources",
+  "type": "ocr",
+  "title": "OCR 公共资源（模型 / 语言数据 / WASM / worker）",
+  "version": null,
+  "versionCode": 0,
+  "sourceAvailable": false,
+  "status": "missing",
+  "installStrategy": "ocr-resource-download",
+  "required": false,
+  "autoInstall": false,
+  "minAppVersionCode": 176,
+  "note": "当前发布工程不含本地 OCR 模型/WASM/语言包。此处仅为字段示例与下载校验脚本；没有任何已发布 CDN 地址、哈希或版本，禁止把临时上传链接写成长效源。",
+  "files": [],
+  "generationSteps": [
+    "取得与当前本地 OCR 引擎版本严格匹配的模型、语言数据、WASM/worker 资源，并确认许可可分发。",
+    "在固定域名/对象存储上传，记录每个文件的稳定 HTTPS URL、sha256、size、版本号与最低 App 版本。",
+    "用 scripts/download_ocr_resources.py --manifest <本文件正式版> --download 做下载与 SHA256/大小校验。",
+    "可用同一 ECDSA P-256 私钥对本清单签名（signature 字段），并把条目加入顶层 release-manifest.json 的 modules 数组。",
+    "资源下载失败时回退现有本地引擎/CDN/手动导入，不阻塞病历录入；图片默认不外发，自填 OCR 保持主动触发。"
+  ],
+  "exampleFileEntry": {
+    "name": "example-ocr-model.bin",
+    "url": "https://update.example.com/modules/ocr/<version>/example-ocr-model.bin",
+    "sha256": "64位十六进制，发布前由 scripts 计算填入",
+    "size": 0,
+    "format": "bin",
+    "note": "这是字段格式示例，URL 为保留占位域名，不是真实资源"
+  },
+  "signature": null
+}

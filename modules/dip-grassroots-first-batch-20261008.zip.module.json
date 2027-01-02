@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "dip-grassroots-first-batch",
+  "type": "dip",
+  "title": "DIP 基层病种第一批（127 条子集，非完整字典）",
+  "version": "grassroots-20261008",
+  "versionCode": 20261008,
+  "packageFile": "dip-grassroots-first-batch-20261008.zip",
+  "packageSha256": "eddfce08ae0cab6308e99f376b994e90c2a115b6f55fbd8586c508ce431cd93d",
+  "packageSize": 16386,
+  "format": "zip",
+  "installStrategy": "existing-jsonl-import",
+  "required": false,
+  "autoInstall": false,
+  "minAppVersionCode": 175,
+  "releaseNotes": [
+    "DIP 基层病种第一批公共子集（127 条）；不是完整 DIP 字典。"
+  ],
+  "status": "ready",
+  "sourceAvailable": true,
+  "source": {
+    "kind": "processed-jsonl-subset",
+    "relativePath": "medical-center-db/processed/dip_grassroots_first_batch.jsonl",
+    "sourceSha256": "10404b269eaade7c758a03ea972535317db94473d30d5922afc42bc13e122bc4",
+    "note": "每条记录自带 evidenceHash；scope=grassroots_first_batch_subset_only，isFullDipDictionary=false。完整 DIP 3.0 字典见 unavailable 登记。"
+  },
+  "files": [
+    {
+      "path": "dip-grassroots-first-batch-20261008/dip_grassroots_first_batch.jsonl",
+      "size": 130447,
+      "sha256": "c2d8ee7144a15870bfc232378dcb864cc5a94a82e3b85c5d74ed44c5baacf441",
+      "recordCount": 127
+    },
+    {
+      "path": "dip-grassroots-first-batch-20261008/dip_grassroots_first_batch_parse_report.json",
+      "size": 3150,
+      "sha256": "56491857a6ff111357f5688ea6c5d0c3efb9dd19ead5f4a03659588fcfb5e0df"
+    }
+  ],
+  "contentHashStatus": "per-file-sha256",
+  "builtAt": "2027-01-01T20:53:24.770079+08:00",
+  "notes": [
+    "该包为基层第一批子集，不能替代完整 DIP 病种/手术字典；完整规范化包尚未生成。"
+  ]
+}
