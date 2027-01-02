@@ -2,27 +2,30 @@
   "schemaVersion": 1,
   "channel": "stable",
   "appId": "com.medtool.record",
-  "versionCode": 210,
-  "versionName": "5.41.41",
-  "publishedAt": "2027-01-02T13:01:40Z",
-  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.41/medtool-record-v5.41.41-code210-release.apk",
+  "versionCode": 211,
+  "versionName": "5.41.42",
+  "publishedAt": "2027-01-02T15:00:06Z",
+  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.42/medtool-record-v5.41.42-code211-release.apk",
   "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
-  "apkSha256": "4723d4a101ca7f04f31ad5d7a644ebe08db89a285cfe7b8f87b540739e734e42",
-  "apkSize": 47517382,
-  "minSupportedVersionCode": 181,
+  "apkSha256": "c1e04ca7004936a57a6c3315cdc0bf232533d3d0d0d224ad48f494f16c407389",
+  "apkSize": 47560014,
+  "minSupportedVersionCode": 1,
   "forceUpdate": false,
   "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
-  "releaseNotes": "1. 完整离线内置 OCR 运行时：PP-OCRv4 检测/识别模型、字典与 onnxruntime-web WASM 推理核心全部内置进 APK assets/ocr/（onnx/wasm 未压缩存储），新增原生 MedAssetBridge 分块读取桥；加载优先级为 APK 内置 → 本机缓存 → 联网兜底，SHA256 校验，首次识别无需联网。正常用户不再显示下载模型/手动导入入口，识别失败只提供「重试、粘贴文本、查看只读诊断」。断网拦截全部外部请求实测 5 张病历原图全部用 ppocr_auto 成功识别出字。\n2. OCR 入口去重与排版：快捷工作台收敛为单一「拍照/识别」主入口直达统一识别窗，隐藏浮动蓝胶囊避免遮挡「共享病历」；弹窗内主按钮与底部操作按钮改为等宽网格布局，390px 窄屏无文字竖排挤压。原 PP-OCRv4 引擎与原 4 项引擎下拉（ppocr_auto/local_best/local_fast/paddle_srv）完整保留。\n3. 门急诊→住院→三级查房→出院全流程实测修复（张三 5 图 21 项断言全通过）：统一弹窗代入后立即同步检验历史日期桶，并逐张弹报告日期确认窗（默认单据日期准确，修复时间确认残留只弹第一次的问题）；主治医师、副主任/主任医师查房与普通病程按各自规则带入和分析检验，普通病程不重复分析上级已分析项目；修复出院医嘱单在统一弹窗代入被提前丢弃的问题（直通出院流程、不再误弹检验时间窗、不与入院时间弹窗叠放遮挡），自动回填出院日期、6 条出院诊断、2 种出院带药（含用法与不良反应）与青霉素过敏禁用警示；未录出院诊断黄色提醒、录入后转绿色，出院记录诊疗经过展示跨日检验指标演变、出院情况含末次复查与出院当日生命体征。\n4. 更新不跳外部浏览器：网页与原生双层拦截更新链接外跳并移除浏览器下载按钮，应用内走原生 MedUpdateBridge 下载器下载安装。注意：仍在旧版（code≤205）的手机需先手动下载安装一次本版 APK 覆盖安装（签名证书不变，病历数据保留），此后应用内更新即不再跳浏览器。",
+  "releaseNotes": "1. 拍照/相册入口合并与拍照无反应根因修复：弹窗内「📷 拍照识别」合并为唯一全宽主按钮（隐藏单独相册按钮，同一按钮支持一次多选照片或在系统选择器中点「相机」拍照），移除网页 capture 强制限制并保留全部 4 项 PP-OCR 识别引擎。原生修复相机输出 Uri 在文件尚未生成时 ContentProvider.openFile 返回 null 导致相机写照片失败的问题（写入前自动建目录与空文件），完善多图 clipData 与相机单拍结果回传。完整保留「确认代入病历 / 报告时间核对 / 医嘱入用药核对 / 写入出院带药 / 撤销本批文本 / 撤销医嘱药批」按钮。\n2. 联网智能推理改为应用内置直接出结果（门急诊与住院均默认走内置中心库直接渲染并支持一键采用，不再自动跳豆包；保留单独的「手机豆包免费推理」按钮供主动点击）。\n3. 诊断输入与联想体验：门急诊初步诊断直接在原输入框下方原位联想（修复顶部下拉死循环与悬浮窗弹窗）；其他关键文本字段同步原位联想（支持拼音首字母、只替换当前分号段保留手填），原有悬浮编辑框改为可直接输入、仅留「保存」键。\n4. 住院结构对调与体征录入：第2步与第3步对调（第2步诊断检查、第3步查体既往），门禁同步调整；T/P/R/BP 直接数字键盘输入不再弹悬浮窗；药品搜索联想点选后自动填入规格数值与单位（如阿莫西林自动带 0.125 g）。\n5. 国家规范病历库与通用体征库：恢复国家规范病历库全量数十类模板卡片（含入院/首程/三级查房/普通病程/出院/各类沟通记录等，不再只剩 3 张卡），通用体征库恢复正常启用并去除「已停用」文案。\n6. 在线更新升级：所有旧版本（含 181 之前版本）均可直接覆盖升级到最新版；原生更新器支持多下载源轮换、最多 24 次自动重连重试、HTTP Range 断点续传、SHA256 校验与应用内安装，无需跳转外部浏览器。相同签名证书（SHA256 前缀 4eebeb77）覆盖安装保留全部本地病历数据。\n验证说明：全部网页交互与 APK 内置离线 PP-OCRv4 模型双图真识别（识别出完整病历 2500+ 字）已在真实 Chromium 引擎实测通过并留截图；原生系统相机/文件选择器界面因测试云主机无 Android 模拟器未在原生界面实点，已做源码与签名包构建核验。",
   "artifactStatus": "release",
   "publicationStatus": "published",
   "apkUrlStatus": "published",
   "downloadPageStatus": "published",
   "moduleCatalog": "modules/module-catalog.json",
   "releaseNotesList": [
-    "1. 完整离线内置 OCR 运行时：PP-OCRv4 检测/识别模型、字典与 onnxruntime-web WASM 推理核心全部内置进 APK assets/ocr/（onnx/wasm 未压缩存储），新增原生 MedAssetBridge 分块读取桥；加载优先级为 APK 内置 → 本机缓存 → 联网兜底，SHA256 校验，首次识别无需联网。正常用户不再显示下载模型/手动导入入口，识别失败只提供「重试、粘贴文本、查看只读诊断」。断网拦截全部外部请求实测 5 张病历原图全部用 ppocr_auto 成功识别出字。",
-    "2. OCR 入口去重与排版：快捷工作台收敛为单一「拍照/识别」主入口直达统一识别窗，隐藏浮动蓝胶囊避免遮挡「共享病历」；弹窗内主按钮与底部操作按钮改为等宽网格布局，390px 窄屏无文字竖排挤压。原 PP-OCRv4 引擎与原 4 项引擎下拉（ppocr_auto/local_best/local_fast/paddle_srv）完整保留。",
-    "3. 门急诊→住院→三级查房→出院全流程实测修复（张三 5 图 21 项断言全通过）：统一弹窗代入后立即同步检验历史日期桶，并逐张弹报告日期确认窗（默认单据日期准确，修复时间确认残留只弹第一次的问题）；主治医师、副主任/主任医师查房与普通病程按各自规则带入和分析检验，普通病程不重复分析上级已分析项目；修复出院医嘱单在统一弹窗代入被提前丢弃的问题（直通出院流程、不再误弹检验时间窗、不与入院时间弹窗叠放遮挡），自动回填出院日期、6 条出院诊断、2 种出院带药（含用法与不良反应）与青霉素过敏禁用警示；未录出院诊断黄色提醒、录入后转绿色，出院记录诊疗经过展示跨日检验指标演变、出院情况含末次复查与出院当日生命体征。",
-    "4. 更新不跳外部浏览器：网页与原生双层拦截更新链接外跳并移除浏览器下载按钮，应用内走原生 MedUpdateBridge 下载器下载安装。注意：仍在旧版（code≤205）的手机需先手动下载安装一次本版 APK 覆盖安装（签名证书不变，病历数据保留），此后应用内更新即不再跳浏览器。"
+    "1. 拍照/相册入口合并与拍照无反应根因修复：弹窗内「📷 拍照识别」合并为唯一全宽主按钮（隐藏单独相册按钮，同一按钮支持一次多选照片或在系统选择器中点「相机」拍照），移除网页 capture 强制限制并保留全部 4 项 PP-OCR 识别引擎。原生修复相机输出 Uri 在文件尚未生成时 ContentProvider.openFile 返回 null 导致相机写照片失败的问题（写入前自动建目录与空文件），完善多图 clipData 与相机单拍结果回传。完整保留「确认代入病历 / 报告时间核对 / 医嘱入用药核对 / 写入出院带药 / 撤销本批文本 / 撤销医嘱药批」按钮。",
+    "2. 联网智能推理改为应用内置直接出结果（门急诊与住院均默认走内置中心库直接渲染并支持一键采用，不再自动跳豆包；保留单独的「手机豆包免费推理」按钮供主动点击）。",
+    "3. 诊断输入与联想体验：门急诊初步诊断直接在原输入框下方原位联想（修复顶部下拉死循环与悬浮窗弹窗）；其他关键文本字段同步原位联想（支持拼音首字母、只替换当前分号段保留手填），原有悬浮编辑框改为可直接输入、仅留「保存」键。",
+    "4. 住院结构对调与体征录入：第2步与第3步对调（第2步诊断检查、第3步查体既往），门禁同步调整；T/P/R/BP 直接数字键盘输入不再弹悬浮窗；药品搜索联想点选后自动填入规格数值与单位（如阿莫西林自动带 0.125 g）。",
+    "5. 国家规范病历库与通用体征库：恢复国家规范病历库全量数十类模板卡片（含入院/首程/三级查房/普通病程/出院/各类沟通记录等，不再只剩 3 张卡），通用体征库恢复正常启用并去除「已停用」文案。",
+    "6. 在线更新升级：所有旧版本（含 181 之前版本）均可直接覆盖升级到最新版；原生更新器支持多下载源轮换、最多 24 次自动重连重试、HTTP Range 断点续传、SHA256 校验与应用内安装，无需跳转外部浏览器。相同签名证书（SHA256 前缀 4eebeb77）覆盖安装保留全部本地病历数据。",
+    "验证说明：全部网页交互与 APK 内置离线 PP-OCRv4 模型双图真识别（识别出完整病历 2500+ 字）已在真实 Chromium 引擎实测通过并留截图；原生系统相机/文件选择器界面因测试云主机无 Android 模拟器未在原生界面实点，已做源码与签名包构建核验。"
   ],
   "sourceLayout": {
     "latestManifest": "latest/release-manifest.json",
@@ -33,7 +36,13 @@
     "nativeShellDir": "sources/android-shell-code201/",
     "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
   },
-  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.41",
-  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.41/medtool-record-v5.41.41-code210-release.apk",
-  "signature": "AkHiO6G67_9Q-ELqcr1-2dLTbjoopGT6BsNbrTDyLLRPVSQkWEYYSvmNfz-XT10cU3VZTr46Sg9wtHOqUYVF9Q"
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.42",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.42/medtool-record-v5.41.42-code211-release.apk",
+  "fallbackUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk",
+  "fallbackUrls": [
+    "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.42/medtool-record-v5.41.42-code211-release.apk",
+    "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
+  ],
+  "sha256": "c1e04ca7004936a57a6c3315cdc0bf232533d3d0d0d224ad48f494f16c407389",
+  "signature": "B1JZmYkKirfCM2E5ScnDvkjZf7I00v1Zk8RbX4u1lbXYQaIBcLIy4k0H4yno-XgnTl5B8e6TGg6Nhqxcf8YS3A"
 }
