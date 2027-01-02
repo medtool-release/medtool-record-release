@@ -1,0 +1,2 @@
+d97c271ea83097470b978d5dec0e61425fe8179aea2df65d73e881ac2a6d2176  release-manifest.json
+fcceed494700c83b7ab3a455fe3ece10d5936c70255b264172fdbc171a47ed02  ../../web-code197/assets/medical-record-v541.html

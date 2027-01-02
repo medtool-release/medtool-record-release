@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "appId": "com.medtool.record",
+  "versionCode": 197,
+  "versionName": "5.41.28",
+  "publishedAt": "2027-01-02T04:18:46Z",
+  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.28/medtool-record-v5.41.28-code197-release.apk",
+  "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
+  "apkSha256": "f25bb7809193f7241515865dcad5750b0d53eb93d1ccdcef0374528b4e03d8fa",
+  "apkSize": 19458918,
+  "minSupportedVersionCode": 181,
+  "forceUpdate": false,
+  "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
+  "releaseNotes": "v5.41.28（code197）修复与自动更新正式版：1）修复部分手机首页卡片被截断、下方大片空白的问题，WebView 原生布局改为满屏精确高度，并优化首页与二级入口排版；2）冷启动即自动检测更新，发现新版本立即弹窗提醒，不再受旧 24 小时检查间隔与 10 秒延迟限制；3）保持单文件内联提速与公共医学库随包离线自动导入，病历与数据仅存本机。",
+  "artifactStatus": "release",
+  "publicationStatus": "published",
+  "apkUrlStatus": "published",
+  "downloadPageStatus": "published",
+  "moduleCatalog": "modules/module-catalog.json",
+  "releaseNotesList": [
+    "修复原生 WebView 容器高度测量过小导致的首页卡片被截断、下方大片空白问题，并优化门户与二级入口排版。",
+    "冷启动 1.5 秒内自动检测更新并立即弹窗提醒；去掉旧版 24 小时检查间隔与 10 秒延迟限制，返回前台也会检查。",
+    "单文件内联提速；14 本教材与药品不良反应原文等公共医学库随包自动离线导入；同包名同签名覆盖安装保留本机病历数据。"
+  ],
+  "sourceLayout": {
+    "latestManifest": "latest/release-manifest.json",
+    "versionedManifest": "releases/v5.41.28/release-manifest.json",
+    "modulesDir": "modules/",
+    "sourceDir": "web-code197/",
+    "code196SourceDir": "web-code196/",
+    "sourceHtml": "web-code197/assets/medical-record-v541.html",
+    "code196SourceHtml": "web-code196/assets/medical-record-v541.html"
+  },
+  "signature": "4xP3ya4Tm7KWsfhvT81xx0iH1XekDwQS_AGG9t3ROpmn61OsUfaDP9zBk8drGETtfEim2tgZYzax_8XloL4zFg"
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "appId": "com.medtool.record",
+  "versionCode": 196,
+  "versionName": "5.41.27",
+  "publishedAt": "2027-01-02T04:01:23Z",
+  "apkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.27/medtool-record-v5.41.27-code196-release.apk",
+  "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
+  "apkSha256": "3bc2badf35357da4ba7fe595fa68707e4794a7ab95b3d91ef8c6cbfc1bd6eadd",
+  "apkSize": 19458094,
+  "minSupportedVersionCode": 181,
+  "forceUpdate": false,
+  "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
+  "releaseNotes": "v5.41.27（code196）单文件提速正式版：内联全部页面脚本与样式，解决启动闪旧页、冷启动白屏与网页加载慢；中心文库（14本教材、药品不良反应原文等公共医学数据）随包自动离线导入并支持知识库在线更新；正式签名可覆盖安装，数据仅存本机。",
+  "artifactStatus": "release",
+  "publicationStatus": "published",
+  "apkUrlStatus": "published",
+  "downloadPageStatus": "published",
+  "releaseNotesList": [
+    "v5.41.27（code196）单文件提速正式版：内联全部页面脚本与样式，解决启动闪旧页、冷启动白屏与网页加载慢；中心文库（14本教材、药品不良反应原文等公共医学数据）随包自动离线导入并支持知识库在线更新；正式签名可覆盖安装，数据仅存本机。"
+  ],
+  "sourceLayout": {
+    "latestManifest": "latest/release-manifest.json",
+    "versionedManifest": "releases/v5.41.27/release-manifest.json",
+    "modulesDir": "modules/",
+    "sourceDir": "web-code196/",
+    "sourceHtml": "web-code196/assets/medical-record-v541.html"
+  },
+  "signature": "m7qA7JacDNdQkdUlgAOpV_p6zhd-8ANdeJQGagvtXSskz-dySCjZM5dDcXTFtDQz-7Qn24tAt6-Bl8pq_6tafg"
+}

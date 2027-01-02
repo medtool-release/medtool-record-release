@@ -7,269 +7,298 @@
 <style>
   :root{
     --teal:#0f766e; --teal-dark:#115e59; --teal-soft:#ecfdf5; --teal-line:#99f6e4;
-    --bg:#f5f8f7; --card:#ffffff; --text:#18221f; --sub:#5f6f6a; --line:#e2eae7;
+    --bg:#f3f7f6; --card:#ffffff; --text:#17241f; --sub:#5b6b65; --line:#e2eae7;
     --warn-bg:#fffbeb; --warn-line:#fde68a; --warn-text:#92400e;
-    --gray-bg:#f1f5f9; --gray-line:#e2e8f0;
+    --err-bg:#fef2f2; --err-line:#fecaca; --err-text:#991b1b;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    line-height:1.68;-webkit-text-size-adjust:100%}
-  .wrap{max-width:820px;margin:0 auto;padding:22px 16px 64px}
-  header h1{font-size:23px;line-height:1.35;margin:0 0 6px}
-  header p{color:var(--sub);font-size:13.5px;margin:4px 0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
-    padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(15,118,110,.06)}
-  h2{font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-  h2 .tag{font-size:11px;font-weight:700;color:var(--teal);background:var(--teal-soft);
-    border:1px solid var(--teal-line);border-radius:999px;padding:2px 9px}
-  h3{font-size:15px;margin:12px 0 6px}
-  .btn{display:block;width:100%;min-height:50px;border-radius:14px;background:var(--teal);
-    color:#fff;font-size:16px;font-weight:800;text-decoration:none;text-align:center;
-    line-height:50px;margin:12px 0;box-shadow:0 8px 18px rgba(15,118,110,.20)}
-  .btn.secondary{background:#fff;color:var(--teal);border:1px solid var(--teal-line);box-shadow:none}
-  .btn.disabled{background:var(--gray-bg);color:#94a3b8;border:1px solid var(--gray-line);
-    box-shadow:none;pointer-events:none}
-  .meta{font-size:13px;color:#334155;word-break:break-all}
-  .meta div{background:#f8fbfa;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:8px 0}
-  code{background:#eef4f2;border-radius:5px;padding:1px 5px;font-size:12px;word-break:break-all}
-  .note{border-radius:12px;padding:12px 14px;font-size:13.5px;margin:12px 0;line-height:1.65}
-  .ok{background:var(--teal-soft);border:1px solid var(--teal-line);color:var(--teal-dark)}
-  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-text)}
-  .gray{background:var(--gray-bg);border:1px solid var(--gray-line);color:#475569}
-  .qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px}
-  .qr img{width:140px;height:140px;border:1px solid var(--line);border-radius:14px;padding:8px;background:#fff}
-  .qr .txt{flex:1;min-width:220px}
-  .grid{display:grid;grid-template-columns:1fr;gap:12px}
-  @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
-  .mod{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fcfefd}
-  .mod .name{font-weight:800;font-size:14.5px;margin-bottom:4px}
-  .mod .ver{font-size:12px;color:var(--sub);margin-bottom:8px}
-  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;margin-right:6px}
-  .b-ready{background:var(--teal-soft);color:var(--teal-dark);border:1px solid var(--teal-line)}
-  .b-script{background:var(--warn-bg);color:var(--warn-text);border:1px solid var(--warn-line)}
-  .b-missing{background:#f1f5f9;color:#475569;border:1px solid var(--gray-line)}
-  .mod dl{margin:8px 0 0;font-size:12px;color:#475569}
-  .mod dt{color:var(--sub);display:inline}
-  .mod dd{display:inline;margin:0 0 0 6px}
-  .mod .row{margin:5px 0}
-  .mod details{margin-top:8px;font-size:12.5px}
-  .mod summary{cursor:pointer;color:var(--teal);font-weight:700}
-  .mod a.dl{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--teal);text-decoration:none}
-  .mod .dl.disabled{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:#94a3b8;cursor:not-allowed;text-decoration:none}
-  ol,ul{padding-left:22px;margin:8px 0}
-  li{margin:6px 0;font-size:13.5px}
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+  .wrap{max-width:960px;margin:0 auto;padding:20px 14px 36px}
+  header.top{background:linear-gradient(135deg,#0f766e,#0d5f66);color:#fff;border-radius:18px;padding:22px 20px;margin-bottom:16px}
+  header.top h1{margin:0 0 6px;font-size:22px}
+  header.top p{margin:0;font-size:13px;opacity:.92}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,118,110,.04)}
+  h2{font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  h3{font-size:15px;margin:16px 0 6px}
+  .tag{font-size:12px;font-weight:600;background:var(--teal-soft);color:var(--teal-dark);border:1px solid var(--teal-line);padding:2px 9px;border-radius:999px}
+  .note{border-radius:12px;padding:12px 14px;font-size:14px;margin:8px 0;border:1px solid transparent}
+  .note.gray{background:#f1f5f4;color:var(--sub);border-color:#e2e8e5}
+  .note.ok{background:var(--teal-soft);border-color:var(--teal-line);color:#115e59}
+  .note.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-text)}
+  .note.err{background:var(--err-bg);border-color:var(--err-line);color:var(--err-text)}
+  .hidden{display:none!important}
+  .meta div{font-size:13px;margin:5px 0;color:#33443d;word-break:break-all}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f1f5f4;padding:1px 5px;border-radius:5px;word-break:break-all}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  a.btn, button.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 18px;border:none;border-radius:11px;cursor:pointer;font-family:inherit}
+  a.btn:hover,button.btn:hover{background:var(--teal-dark)}
+  a.btn.secondary{background:#e6f4f1;color:#0f766e}
+  a.btn.ghost{background:#fff;color:#0f766e;border:1px solid var(--teal-line)}
+  .btn.disabled{background:#cbd5e1;color:#475569;pointer-events:none}
+  .links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+  .link-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;display:block}
+  .link-item strong{display:block;color:#0f766e;font-size:15px}
+  .link-item span{font-size:12px;color:var(--sub)}
+  .qr-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .qr-img{width:156px;height:156px;border-radius:12px;border:1px solid var(--line);background:#fff}
   .small{font-size:12px;color:var(--sub)}
-  .hidden{display:none}
+  ul.clean{margin:6px 0;padding-left:20px;font-size:14px}
+  ul.clean li{margin:4px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="top">
     <h1>病历文书助手 · 软件与知识库更新中心</h1>
-    <p>更新检查与公共资源下载不传输病历、患者信息、草稿或账号数据；联网 AI 与自填 OCR 仍仅在你主动操作时请求。</p>
+    <p>检查更新与公共医学库维护不传输病历、患者信息、草稿或账号数据；病历数据仅保存在本机。</p>
   </header>
 
   <section class="card" id="software">
-    <h2>软件更新 <span class="tag">APK</span></h2>
-    <div id="apk-loading" class="note gray">正在读取 latest/release-manifest.json …</div>
+    <h2>软件更新（APK） <span class="tag" id="apkTag">读取中</span></h2>
+    <div id="apk-loading" class="note gray">正在读取 latest/release-manifest.json…</div>
+    <div id="apk-error" class="note err hidden"></div>
     <div id="apk-content" class="hidden"></div>
-  </section>
-
-  <section class="card">
-    <h2>知识库与 OCR 资源 <span class="tag">模块</span></h2>
-    <p class="small">模块只包含公共教材、编码、模板、模型或语言数据；不包含任何患者数据。大体积药品说明书为手动导入过渡方案。</p>
-    <div id="modules-loading" class="note gray">正在读取模块清单 …</div>
-    <div class="grid" id="module-grid"></div>
-  </section>
-
-  <section class="card">
-    <h2>离线导入与校验</h2>
-    <div class="note ok">
-      手动导入任何模块/APK 前，请核对页面或清单中的 <b>SHA-256、版本、大小、来源</b>；导入时按提示确认。
-      模块导入只写入公共医学库，不会删除病历、草稿、账号或迁移包；替换类导入会先写临时库，成功后再切换，失败保留旧库。
+    <div class="btn-row">
+      <button class="btn secondary" id="reloadBtn" type="button">重新读取清单</button>
+      <a class="btn ghost" href="https://github.com/medtool-release/medtool-record-release/releases/latest" target="_blank" rel="noopener">GitHub 最新 Release 页</a>
     </div>
-    <ol>
-      <li>在本机浏览器打开本页面（或把静态目录放到内网 HTTP 服务），下载需要的 ZIP/APK。</li>
-      <li>在 App 的医学库导入页选择已下载文件；药品说明书等大模块采用“下载校验保存 → 手动选择导入”，不宣称自动替换。</li>
-      <li>若 SHA-256 或大小不一致，不要导入，重新下载；中断的下载可删除后重试。</li>
-      <li>需要回滚时保留上一个已安装版本；模块安装不触碰病历本地存储。</li>
-    </ol>
-    <p class="small">模块字段与离线流程详见仓库 <code>MODULES.md</code>；正式部署（域名、备案、CORS、缓存、密钥）见 <code>DEPLOYMENT.md</code>。</p>
   </section>
 
   <section class="card">
-    <h2>扫码访问</h2>
-    <div class="qr">
-      <img id="qr-img" src="../assets/download-qr.png" alt="下载页二维码（模板占位）"
-           onerror="this.style.display='none'">
-      <div class="txt">
-        <p><b>二维码必须指向正式固定域名。</b></p>
-        <p class="small">当前二维码为静态工程模板（保留示例域名 stable.example），上线前必须用
-        <code>scripts/generate_download_qr.py</code> 以真实 HTTPS 地址重新生成。临时签名短链会过期，不能用于印刷二维码或应用内长期更新源。</p>
+    <h2>在线版本与源码归档</h2>
+    <div class="links-grid">
+      <a class="link-item" href="../web-code197/">
+        <strong>在线正式版 · v5.41.28（code197）</strong>
+        <span>当前正式网页版（单文件内联），同时对应目录源码</span>
+      </a>
+      <a class="link-item" href="../web-code196/">
+        <strong>code196 源码归档 · v5.41.27</strong>
+        <span>code196 的 BUILD_CODE=196 HTML 源码，可在线查看或下载</span>
+      </a>
+      <a class="link-item" href="https://github.com/medtool-release/medtool-record-release/tree/main/web-code197" target="_blank" rel="noopener">
+        <strong>Git 源码目录 · web-code197</strong>
+        <span>含 VERSION.json、HTML 文件与 README</span>
+      </a>
+      <a class="link-item" href="https://github.com/medtool-release/medtool-record-release/tree/main/web-code196" target="_blank" rel="noopener">
+        <strong>Git 源码目录 · web-code196</strong>
+        <span>含 code196 VERSION.json 与原始 HTML 源码</span>
+      </a>
+      <a class="link-item" href="https://github.com/medtool-release/medtool-record-release/tree/main/sources/android-shell-code197" target="_blank" rel="noopener">
+        <strong>原生安卓壳源码（Kotlin）</strong>
+        <span>code197 的 MainActivity / 更新下载器等 Kotlin 源码</span>
+      </a>
+      <a class="link-item" href="../modules/">
+        <strong>公共医学库模块说明</strong>
+        <span>ICD-10、检验模板、教材、DRG/DIP 等静态目录说明</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>公共医学库资源</h2>
+    <div id="modules-loading" class="note gray">正在读取知识库模块信息…</div>
+    <div id="module-grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>数据与隐私说明</h2>
+    <ul class="clean">
+      <li>本页只读取公开的版本清单 JSON，不读取、不上传任何患者病历、草稿、迁移包或账号信息。</li>
+      <li>App 内自动更新会在显示更新弹窗前自动完成 ECDSA P-256 清单签名验证，并在下载后核对 APK SHA-256。</li>
+      <li>ICD-10、检验模板、教材等公共医学数据随 APK 自动离线导入，无需手动选择 ZIP；完整 DIP30、DRG→ICD 映射和真实 OCR 模型仍属待补资产，页面不作虚假标注。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>直接访问</h2>
+    <div class="qr-row">
+      <img class="qr-img" src="../assets/download-qr.png" alt="更新中心二维码">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">官方更新与下载中心</div>
+        <div class="small">https://medtool-release.github.io/medtool-record-release/</div>
+        <div class="btn-row">
+          <a class="btn secondary" href="../web-code197/">进入在线版</a>
+          <a class="btn ghost" href="https://github.com/medtool-release/medtool-record-release" target="_blank" rel="noopener">访问 GitHub 仓库</a>
+        </div>
       </div>
     </div>
   </section>
-
-  <section class="card">
-    <h2>发布工程状态</h2>
-    <div class="note warn" id="template-note">
-      本页随 v542 静态发布工程提供。若 APK 哈希显示“待 code176 构建”，说明当前为<b>模板清单</b>，
-      尚未执行正式发布；模块包哈希是本地真实计算值，但下载域名仍为占位，需部署到固定 HTTPS 源后生效。
-    </div>
-    <p class="small">静态目录结构：<code>latest/release-manifest.json</code>（固定入口）、
-      <code>releases/&lt;version&gt;/</code>（不可变版本化路径）、<code>modules/</code>、
-      <code>SHA256SUMS.txt</code>、<code>modules/index.html</code>。</p>
-  </section>
 </div>
-
 <script>
 (function () {
   "use strict";
-  var MANIFEST_URL = "release-manifest.json";
+  var CANDIDATES = ["./release-manifest.json", "https://medtool-release.github.io/medtool-record-release/latest/release-manifest.json", "https://raw.githubusercontent.com/medtool-release/medtool-record-release/main/latest/release-manifest.json", "../releases/v5.41.28/release-manifest.json"];
+  var OFFICIAL_MANIFEST = 'https://medtool-release.github.io/medtool-record-release/latest/release-manifest.json';
+  var EMERGENCY_RELEASE_URL = 'https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.28';
+  var lastGoodUrl = '';
 
+  function $(id) { return document.getElementById(id); }
   function escapeHtml(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
     });
   }
   function fmtSize(n) {
-    if (!n && n !== 0) return "—";
-    var f = Number(n), u = ["B", "KB", "MB", "GB"], i = 0;
+    var f = Number(n);
+    if (!isFinite(f) || f <= 0) return "—";
+    var u = ["B", "KB", "MB", "GB"], i = 0;
     while (f >= 1024 && i < u.length - 1) { f /= 1024; i++; }
-    return (i === 0 ? f + " B" : f.toFixed(1) + " " + u[i]);
+    return (i === 0 ? Math.round(f) + " B" : f.toFixed(2) + " " + u[i]);
   }
-  function shortSha(s) { return s && s.length === 64 ? s.slice(0, 16) + "…" : (s || "待发布"); }
-  function isPlaceholder(url) { return !url || url.indexOf("https://stable.example/") === 0; }
+  function shortSha(s) { return s && s.length === 64 ? s.slice(0, 24) + "…" : (s || "—"); }
+  function normalizeNotes(m) {
+    var r = m.releaseNotesList != null ? m.releaseNotesList : m.releaseNotes;
+    if (Array.isArray(r)) return r.map(function (x) { return String(x || '').trim(); }).filter(Boolean);
+    if (typeof r === 'string' && r.trim()) {
+      var lines = r.split(/\r?\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+      return lines.length ? lines : [r.trim()];
+    }
+    return [];
+  }
   function isPending(m) {
-    return m && (m.publicationStatus === "pending-publication" ||
-      m.apkUrlStatus === "pending-publication");
+    return m.publicationStatus === 'pending-publication' || m.apkUrlStatus === 'pending-publication';
+  }
+  function isApkReady(m) {
+    return typeof m.apkUrl === 'string' && /^https:\/\//i.test(m.apkUrl) &&
+      typeof m.apkSha256 === 'string' && /^[a-fA-F0-9]{64}$/.test(m.apkSha256) &&
+      Number(m.apkSize) > 0 && !isPending(m);
+  }
+  function uniqueUrls(list) {
+    var out = [], seen = {};
+    list.forEach(function (u) {
+      try {
+        var abs = new URL(u, location.href).href;
+        if (!seen[abs]) { seen[abs] = 1; out.push(abs); }
+      } catch (e) {}
+    });
+    return out;
+  }
+  function fetchTextTimeout(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (ctrl) ctrl.abort();
+        reject(new Error('请求超时（>' + (ms/1000) + 's）'));
+      }, ms);
+      fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + '_t=' + Date.now(), {
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        clearTimeout(timer);
+        if (!r.ok) { reject(new Error('HTTP ' + r.status)); return; }
+        return r.text();
+      }).then(function (txt) {
+        if (txt !== undefined) resolve(txt);
+      }).catch(function (e) {
+        clearTimeout(timer);
+        reject(new Error(e && e.name === 'AbortError' ? '请求超时或被取消' : String(e && e.message || e)));
+      });
+    });
   }
 
-  function statusBadge(status) {
-    if (status === "ready") return '<span class="badge b-ready">可发布包</span>';
-    if (status === "package-script-only") return '<span class="badge b-script">仅打包脚本/待规范化</span>';
-    return '<span class="badge b-missing">缺失/未发布</span>';
-  }
-
-  function renderApk(m) {
-    var ready = m.artifactStatus === "release" && m.apkSha256 && m.apkSha256.length === 64;
+  function renderApk(m, sourceUrl) {
+    var ready = isApkReady(m);
     var pending = isPending(m);
-    var url = m.apkUrl || "";
-    var placeholder = isPlaceholder(url);
-    var localPath = m.apkRelativePath || "";
-    var canDownload = ready && !pending;
-    var downloadHref = canDownload ? (placeholder && localPath ? localPath : url) : "#";
-    var btnClass = canDownload ? "btn" : "btn disabled";
-    var btnText = pending
-      ? "待发布：GitHub Release 上传并校验后可下载"
-      : (ready ? "下载 APK（" + fmtSize(m.apkSize) + "）" : "APK 待构建并生成正式清单");
-    var notes = (m.releaseNotes || []).map(function (n) { return "<li>" + escapeHtml(n) + "</li>"; }).join("");
-    var cert = m.signingCertificateSha256 || "待发布";
-    var urlNote = "";
-    if (pending) {
-      urlNote = '<div class="note warn">APK 哈希与大小已固化，但 GitHub Release 资产<b>尚未上传/远端校验</b>，' +
-        '当前 URL 是可预测的发布地址模板，暂不可下载，不代表在线更新已发布。' +
-        '无网络或未配置更新源时，可使用手动导入的离线 ZIP/APK 作为兜底；离线包不是在线更新。</div>';
-    } else if (ready && placeholder) {
-      urlNote = '<div class="note warn">APK 哈希与大小已固化；当前 <code>apkUrl</code> 为保留占位域名，不能作为线上源。' +
-        (localPath ? '本地/离线静态包可通过相对路径 <code>' + escapeHtml(localPath) + '</code> 下载；' : '') +
-        '正式部署时用固定 HTTPS 域名重新生成（哈希不变）。</div>';
-    } else if (!ready) {
-      urlNote = '<div class="note warn">当前为模板清单：APK 哈希待构建后填入，URL 为保留占位域名 stable.example。</div>';
-    }
+    var notes = normalizeNotes(m);
+    var notesHtml = notes.length
+      ? '<ul class="clean">' + notes.map(function (n) { return '<li>' + escapeHtml(n) + '</li>'; }).join('') + '</ul>'
+      : '<div class="small">本版本暂无额外文字说明。</div>';
+    var cert = m.signingCertificateSha256 || '—';
     var html =
+      '<div class="note ok">已读取正式版本清单（ECDSA 签名由 App 内更新中心自动核验；网页下载请核对下方 SHA-256）。</div>' +
       '<div class="meta">' +
-        '<div>版本：<code>' + escapeHtml(m.versionName) + '（versionCode ' + m.versionCode + '）</code>　渠道：' + escapeHtml(m.channel) + '</div>' +
-        '<div>发布时间：' + escapeHtml(m.publishedAt || "—") + '</div>' +
-        '<div>APK 地址：<code>' + escapeHtml(url) + '</code></div>' +
-        (localPath ? '<div>包内相对路径：<code>' + escapeHtml(localPath) + '</code></div>' : '') +
-        '<div>SHA-256：<code>' + escapeHtml(m.apkSha256 || "待构建后填入") + '</code></div>' +
-        '<div>大小：' + fmtSize(m.apkSize) + '　最低支持 versionCode：' + escapeHtml(m.minSupportedVersionCode) + '</div>' +
-        '<div>签名证书 SHA-256：<code>' + escapeHtml(cert) + '</code></div>' +
+        '<div>最新版本：<code>v' + escapeHtml(m.versionName) + '（versionCode ' + escapeHtml(m.versionCode) + '）</code>　渠道：' + escapeHtml(m.channel || 'stable') + '</div>' +
+        '<div>发布时间：' + escapeHtml(m.publishedAt || '—') + '　最低支持 versionCode：' + escapeHtml(m.minSupportedVersionCode != null ? m.minSupportedVersionCode : '不限') + '</div>' +
+        '<div>APK 地址：<code>' + escapeHtml(m.apkUrl || '') + '</code></div>' +
+        '<div>SHA-256：<code>' + escapeHtml(m.apkSha256 || '') + '</code></div>' +
+        '<div>大小：' + fmtSize(m.apkSize) + '　正式签名证书 SHA-256：<code>' + escapeHtml(cert) + '</code></div>' +
+        '<div class="small">清单来源：' + escapeHtml(sourceUrl) + '</div>' +
       '</div>' +
-      '<a class="' + btnClass + '" href="' + escapeHtml(downloadHref) + '" download>' + btnText + '</a>' +
-      urlNote +
-      '<h3>发布说明</h3><ul>' + notes + '</ul>';
-    document.getElementById("apk-loading").classList.add("hidden");
-    var box = document.getElementById("apk-content");
-    box.classList.remove("hidden");
+      '<div class="btn-row">' +
+        (ready
+          ? '<a class="btn" href="' + escapeHtml(m.apkUrl) + '" target="_blank" rel="noopener" download>下载 APK（v' + escapeHtml(m.versionName) + ' · ' + fmtSize(m.apkSize) + '）</a>'
+          : '<a class="btn ghost" href="' + escapeHtml(EMERGENCY_RELEASE_URL) + '" target="_blank" rel="noopener">前往 GitHub Release 下载页</a>') +
+        '<a class="btn ghost" href="' + escapeHtml(new URL('../releases/v' + encodeURIComponent(m.versionName) + '/release-manifest.json', sourceUrl).href) + '" target="_blank" rel="noopener">查看该版本签名清单</a>' +
+      '</div>' +
+      '<h3>更新说明</h3>' + notesHtml;
+    $('apk-loading').classList.add('hidden');
+    $('apk-error').classList.add('hidden');
+    var box = $('apk-content');
+    box.classList.remove('hidden');
     box.innerHTML = html;
-
-    var bottom = document.getElementById("template-note");
-    if (bottom) {
-      if (pending) {
-        bottom.className = "note warn";
-        bottom.innerHTML = "code" + m.versionCode + " / v" + m.versionName + " APK 已本地固化并通过签名与哈希校验，但 <b>GitHub Release 尚未上传</b>；" +
-          "发布并远端核验后，本页下载按钮才会启用。本地离线 ZIP/手动导入仅为无网络或未配置更新源时的兜底，不代表在线更新已发布。";
-      } else if (ready) {
-        bottom.className = "note ok";
-        bottom.innerHTML = "code" + m.versionCode + " / v" + m.versionName + " APK 已固化并通过签名与哈希校验；" +
-          "模块包为真实本地哈希。上线前仍需把占位域名替换为固定 HTTPS 源并完成部署验收。";
-      } else {
-        bottom.className = "note warn";
-        bottom.innerHTML = "本页随 v542 静态发布工程提供。若 APK 哈希显示“待构建”，说明当前为<b>模板清单</b>，尚未执行正式发布；模块包哈希是本地真实计算值，URL 为占位域名，需部署到固定 HTTPS 源后生效。";
-      }
-    }
+    $('apkTag').textContent = ready ? ('v' + m.versionName + ' 可下载') : (pending ? '待发布' : '见说明');
   }
 
   function renderModules(m) {
-    var grid = document.getElementById("module-grid");
-    document.getElementById("modules-loading").classList.add("hidden");
-    var mods = (m.modules || []).slice();
+    $('modules-loading').classList.add('hidden');
+    var grid = $('module-grid');
+    var mods = Array.isArray(m.modules) ? m.modules : [];
+    var intro = '<div class="note ok">公共医学数据随正式 APK 自动离线导入，无需在本页手动下载导入；App 内「检查更新」同时支持公共知识库在线升级。仅含公共教材/编码/模板数据，不含患者病历。</div>';
     if (!mods.length) {
-      grid.innerHTML = '<div class="note gray">清单中没有模块条目。</div>';
+      grid.innerHTML = intro +
+        '<ul class="clean">' +
+          '<li>内置医学库：ICD-10 医保 2.0 编码、检验录入模板、基层版 14 本教材（9,199 段）、药品不良反应原文子句等。</li>' +
+          '<li>如实说明：完整 DIP30、DRG→ICD 完整映射及真实离线 OCR 模型包目前尚未内置完整资产，不作已具备宣称。</li>' +
+        '</ul>';
       return;
     }
-    grid.innerHTML = mods.map(function (mod) {
-      var ready = mod.buildStatus === "ready" && mod.sha256 && mod.sha256.length === 64;
-      var modPending = ready && mod.urlStatus === "pending-publication";
-      var link = "";
-      if (ready && !modPending) {
-        var href = mod.url || mod.packagePath;
-        if (isPlaceholder(mod.url) && mod.packagePath) href = mod.packagePath;
-        link = '<a class="dl" href="' + escapeHtml(href) + '" download>下载模块包（' + fmtSize(mod.size) + '）</a>';
-      } else if (modPending) {
-        link = '<span class="dl disabled" aria-disabled="true">待发布：上传 GitHub Release 后可下载（' + fmtSize(mod.size) + '）</span>';
-      }
-      var steps = "";
-      if (mod.generationSteps && mod.generationSteps.length) {
-        steps = '<details><summary>生成/发布步骤</summary><ol>' +
-          mod.generationSteps.map(function (s) { return "<li>" + escapeHtml(s) + "</li>"; }).join("") +
-          '</ol></details>';
-      }
-      var reason = mod.reason ? '<div class="note gray" style="margin:8px 0 0">' + escapeHtml(mod.reason) + '</div>' : "";
-      var notes = (mod.releaseNotes || []).map(function (n) { return "<li>" + escapeHtml(n) + "</li>"; }).join("");
-      return '<div class="mod">' +
-        '<div class="name">' + escapeHtml(mod.title || mod.id) + '</div>' +
-        '<div class="ver">' + escapeHtml(mod.id) + ' · ' + escapeHtml(mod.version || "未发布版本") + '</div>' +
-        '<div>' + statusBadge(mod.buildStatus) +
-          (mod.installStrategy ? '<span class="badge b-missing">' + escapeHtml(mod.installStrategy) + '</span>' : '') +
-        '</div>' +
-        '<div class="row"><dl><dt>SHA-256</dt><dd><code>' + escapeHtml(shortSha(mod.sha256)) + '</code></dd></dl></div>' +
-        '<div class="row"><dl><dt>大小</dt><dd>' + fmtSize(mod.size) + '</dd></dl></div>' +
-        (notes ? '<ul style="margin:8px 0 0;padding-left:18px">' + notes + '</ul>' : '') +
-        reason + steps + link +
-      '</div>';
-    }).join("");
+    grid.innerHTML = intro + '<div class="links-grid">' + mods.map(function (mod) {
+      return '<div class="link-item"><strong>' + escapeHtml(mod.title || mod.id || '公共医学模块') + '</strong><span>版本：' + escapeHtml(mod.version || '内置') + '</span></div>';
+    }).join('') + '</div>';
   }
 
-  function fail(msg) {
-    ["apk-loading", "modules-loading"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) { el.classList.remove("hidden"); el.textContent = msg; }
-    });
+  var loading = false;
+  function loadManifest() {
+    if (loading) return;
+    loading = true;
+    $('apk-loading').classList.remove('hidden');
+    $('apk-error').classList.add('hidden');
+    $('apk-content').classList.add('hidden');
+    var urls = uniqueUrls(CANDIDATES);
+    if (lastGoodUrl) urls = [lastGoodUrl].concat(urls.filter(function (u) { return u !== lastGoodUrl; }));
+    var errs = [], idx = 0;
+
+    function tryNext() {
+      if (idx >= urls.length) {
+        loading = false;
+        var html = '读取版本清单失败（已尝试 ' + urls.length + ' 个源：' + escapeHtml(urls.map(function(u){ try { return new URL(u).host; } catch(e){ return u; } }).join(' / ')) + '）。<br>' +
+          '<span class="small">详情：' + escapeHtml(errs.join('；')) + '</span><br>' +
+          '您可点击「重新读取清单」重试，或直接前往 GitHub Release 下载安装包：<code>' + EMERGENCY_RELEASE_URL + '</code>';
+        $('apk-error').innerHTML = html;
+        $('apk-error').classList.remove('hidden');
+        $('apk-loading').classList.add('hidden');
+        $('modules-loading').textContent = '暂时未能获取线上模块清单；公共医学库已随 APK 自动离线内置。';
+        return;
+      }
+      var u = urls[idx++];
+      fetchTextTimeout(u, 10000).then(function (txt) {
+        var m;
+        try { m = JSON.parse(txt); } catch (e) { throw new Error('返回内容不是有效 JSON'); }
+        if (!m || !m.versionCode || !m.versionName) throw new Error('清单缺少 versionCode/versionName');
+        lastGoodUrl = u;
+        // Render errors are reported distinctly, never disguised as manifest network failure
+        try {
+          renderApk(m, u);
+          renderModules(m);
+        } catch (re) {
+          loading = false;
+          $('apk-error').innerHTML = '清单已成功读取（v' + escapeHtml(m.versionName) + '），但页面渲染异常：' + escapeHtml(String(re && re.message || re)) + '。<br>可直接点此下载 APK：' + escapeHtml(m.apkUrl || EMERGENCY_RELEASE_URL);
+          $('apk-error').classList.remove('hidden');
+          $('apk-loading').classList.add('hidden');
+          try { renderModules(m); } catch (e2) {}
+        }
+        loading = false;
+      }).catch(function (e) {
+        errs.push((function(){ try { var x = new URL(u); return x.host + x.pathname + '：' + (e.message || e); } catch(e2){ return u + '：' + (e.message || e); } })());
+        tryNext();
+      });
+    }
+    tryNext();
   }
 
-  fetch(MANIFEST_URL, { cache: "no-store" })
-    .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    })
-    .then(function (m) { renderApk(m); renderModules(m); })
-    .catch(function () {
-      fail("无法读取 latest/release-manifest.json。若直接双击打开本文件，请改用本地 HTTP 服务（python3 -m http.server），或查看 modules/index.html 静态目录。");
-    });
+  $('reloadBtn').addEventListener('click', loadManifest);
+  loadManifest();
 })();
 </script>
 </body>
