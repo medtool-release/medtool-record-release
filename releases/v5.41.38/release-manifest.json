@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "appId": "com.medtool.record",
+  "versionCode": 207,
+  "versionName": "5.41.38",
+  "publishedAt": "2027-01-02T09:40:51Z",
+  "apkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk",
+  "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
+  "apkSha256": "54b32fea69b31af8464533bc52cdd92abb66a64878d7ee38035e76c22edd8943",
+  "apkSize": 22855013,
+  "minSupportedVersionCode": 181,
+  "forceUpdate": false,
+  "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
+  "releaseNotes": "1. OCR引擎回归原程序「PP-OCRv4 深度中文识别（默认推荐·本机推理）」，完整保留原 4 项识别引擎下拉（默认推荐、本地双路增强、极速单路、自部署接口），移除上一内测版引入的 ML Kit 原生通道。\n2. OCR入口合并去重：仅保留工作台「拍照/识别」统一入口与医学表单内对应拍照按钮，隐藏重复的悬浮大胶囊，不再遮挡病历文书页按钮；弹窗内按钮统一规范双列/通栏排版，业务名称清晰化。\n3. 报告时间核对窗「确认并继续代入」一键确认后自动完成本批代入，不再卡在确认弹窗；粘贴列表项与检验速录直接打通。\n4. 修复临床检验OCR解析两处错漏：斜杠连排「乳酸/pH」误把 pH 值当乳酸值（现已精准分离乳酸与血气pH）；跨行断项与顿号分号混合检验行（如PCT、乳酸、肌酐等）漏识别问题修复。\n5. 出院带药安全门禁增强：不良反应严禁填写「无不良反应」敷衍项、强制明确疗程总量与过敏核查；同一药品冲突错误合并去重展示；医生例外原因留痕审计，暂存草稿不误拦截。\n6. 青霉素过敏红线复核：生成文书严禁出现青霉素类用药，安全警示语不误报，跨文书逻辑一致性核查通过。",
+  "artifactStatus": "release",
+  "publicationStatus": "published",
+  "apkUrlStatus": "published",
+  "downloadPageStatus": "published",
+  "moduleCatalog": "modules/module-catalog.json",
+  "releaseNotesList": [
+    "1. OCR引擎回归原程序「PP-OCRv4 深度中文识别（默认推荐·本机推理）」，完整保留原 4 项识别引擎下拉（默认推荐、本地双路增强、极速单路、自部署接口），移除上一内测版引入的 ML Kit 原生通道。",
+    "2. OCR入口合并去重：仅保留工作台「拍照/识别」统一入口与医学表单内对应拍照按钮，隐藏重复的悬浮大胶囊，不再遮挡病历文书页按钮；弹窗内按钮统一规范双列/通栏排版，业务名称清晰化。",
+    "3. 报告时间核对窗「确认并继续代入」一键确认后自动完成本批代入，不再卡在确认弹窗；粘贴列表项与检验速录直接打通。",
+    "4. 修复临床检验OCR解析两处错漏：斜杠连排「乳酸/pH」误把 pH 值当乳酸值（现已精准分离乳酸与血气pH）；跨行断项与顿号分号混合检验行（如PCT、乳酸、肌酐等）漏识别问题修复。",
+    "5. 出院带药安全门禁增强：不良反应严禁填写「无不良反应」敷衍项、强制明确疗程总量与过敏核查；同一药品冲突错误合并去重展示；医生例外原因留痕审计，暂存草稿不误拦截。",
+    "6. 青霉素过敏红线复核：生成文书严禁出现青霉素类用药，安全警示语不误报，跨文书逻辑一致性核查通过。"
+  ],
+  "sourceLayout": {
+    "latestManifest": "latest/release-manifest.json",
+    "versionedManifest": "releases/v5.41.32/release-manifest.json",
+    "modulesDir": "modules/",
+    "sourceDir": "web-code201/",
+    "sourceHtml": "web-code201/assets/medical-record-v541.html",
+    "nativeShellDir": "sources/android-shell-code201/",
+    "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
+  },
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.38",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.38/medtool-record-v5.41.38-code207-release.apk",
+  "signature": "qsGr0TfvNoxw8rQVspDZNyCDRwUpdgIDgE3JAei_XbhgbQm71RZatGuQ5uSWw2nLYFE_401yMmP2XRXgjGxlkQ"
+}

@@ -2,26 +2,29 @@
   "schemaVersion": 1,
   "channel": "stable",
   "appId": "com.medtool.record",
-  "versionCode": 205,
-  "versionName": "5.41.36",
-  "publishedAt": "2027-01-02T07:26:27Z",
-  "apkUrl": "https://aka.doubaocdn.com/s/AZkzBfGj5f",
+  "versionCode": 207,
+  "versionName": "5.41.38",
+  "publishedAt": "2027-01-02T09:40:51Z",
+  "apkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk",
   "downloadPageUrl": "https://medtool-release.github.io/medtool-record-release/latest/index.html",
-  "apkSha256": "cb39398e75570fbe5c63f1b2df7c350ac5d093738e0c00724f4bdcd633080cf4",
-  "apkSize": 19471602,
+  "apkSha256": "54b32fea69b31af8464533bc52cdd92abb66a64878d7ee38035e76c22edd8943",
+  "apkSize": 22855013,
   "minSupportedVersionCode": 181,
   "forceUpdate": false,
   "signingCertificateSha256": "4E:EB:EB:77:F7:9F:0F:3C:2E:2A:C5:89:9E:5C:B5:E4:25:71:F9:86:C7:94:DC:02:D7:42:67:71:73:E2:2F:F1",
-  "releaseNotes": "界面视觉重设计（设计师版式与配色）：\n1）本机账号页：重构为清爽浅灰画布+白卡细边框卡片流；白底吸顶标题栏配紧凑单行关闭键；未激活/已激活状态合并为一张柔和状态卡；昵称输入框与保存键并排；开通区去掉多层套卡和橙色大圆点，改为横向三步进度条与统一克制蓝主按钮；顶部与底部重复法律长文合并为唯一默认折叠的协议说明；检查更新入口仍只在本页底部显示。\n2）快捷工作台悬浮按钮：改为对称圆角白底胶囊浮起样式，蓝色方格线性图标替代原文件夹emoji，位置固定右下角右对齐，展开面板同步右对齐贴合。",
+  "releaseNotes": "1. OCR引擎回归原程序「PP-OCRv4 深度中文识别（默认推荐·本机推理）」，完整保留原 4 项识别引擎下拉（默认推荐、本地双路增强、极速单路、自部署接口），移除上一内测版引入的 ML Kit 原生通道。\n2. OCR入口合并去重：仅保留工作台「拍照/识别」统一入口与医学表单内对应拍照按钮，隐藏重复的悬浮大胶囊，不再遮挡病历文书页按钮；弹窗内按钮统一规范双列/通栏排版，业务名称清晰化。\n3. 报告时间核对窗「确认并继续代入」一键确认后自动完成本批代入，不再卡在确认弹窗；粘贴列表项与检验速录直接打通。\n4. 修复临床检验OCR解析两处错漏：斜杠连排「乳酸/pH」误把 pH 值当乳酸值（现已精准分离乳酸与血气pH）；跨行断项与顿号分号混合检验行（如PCT、乳酸、肌酐等）漏识别问题修复。\n5. 出院带药安全门禁增强：不良反应严禁填写「无不良反应」敷衍项、强制明确疗程总量与过敏核查；同一药品冲突错误合并去重展示；医生例外原因留痕审计，暂存草稿不误拦截。\n6. 青霉素过敏红线复核：生成文书严禁出现青霉素类用药，安全警示语不误报，跨文书逻辑一致性核查通过。",
   "artifactStatus": "release",
   "publicationStatus": "published",
   "apkUrlStatus": "published",
   "downloadPageStatus": "published",
   "moduleCatalog": "modules/module-catalog.json",
   "releaseNotesList": [
-    "界面视觉重设计（设计师版式与配色）：",
-    "1）本机账号页：重构为清爽浅灰画布+白卡细边框卡片流；白底吸顶标题栏配紧凑单行关闭键；未激活/已激活状态合并为一张柔和状态卡；昵称输入框与保存键并排；开通区去掉多层套卡和橙色大圆点，改为横向三步进度条与统一克制蓝主按钮；顶部与底部重复法律长文合并为唯一默认折叠的协议说明；检查更新入口仍只在本页底部显示。",
-    "2）快捷工作台悬浮按钮：改为对称圆角白底胶囊浮起样式，蓝色方格线性图标替代原文件夹emoji，位置固定右下角右对齐，展开面板同步右对齐贴合。"
+    "1. OCR引擎回归原程序「PP-OCRv4 深度中文识别（默认推荐·本机推理）」，完整保留原 4 项识别引擎下拉（默认推荐、本地双路增强、极速单路、自部署接口），移除上一内测版引入的 ML Kit 原生通道。",
+    "2. OCR入口合并去重：仅保留工作台「拍照/识别」统一入口与医学表单内对应拍照按钮，隐藏重复的悬浮大胶囊，不再遮挡病历文书页按钮；弹窗内按钮统一规范双列/通栏排版，业务名称清晰化。",
+    "3. 报告时间核对窗「确认并继续代入」一键确认后自动完成本批代入，不再卡在确认弹窗；粘贴列表项与检验速录直接打通。",
+    "4. 修复临床检验OCR解析两处错漏：斜杠连排「乳酸/pH」误把 pH 值当乳酸值（现已精准分离乳酸与血气pH）；跨行断项与顿号分号混合检验行（如PCT、乳酸、肌酐等）漏识别问题修复。",
+    "5. 出院带药安全门禁增强：不良反应严禁填写「无不良反应」敷衍项、强制明确疗程总量与过敏核查；同一药品冲突错误合并去重展示；医生例外原因留痕审计，暂存草稿不误拦截。",
+    "6. 青霉素过敏红线复核：生成文书严禁出现青霉素类用药，安全警示语不误报，跨文书逻辑一致性核查通过。"
   ],
   "sourceLayout": {
     "latestManifest": "latest/release-manifest.json",
@@ -32,7 +35,7 @@
     "nativeShellDir": "sources/android-shell-code201/",
     "pagesApkUrl": "https://medtool-release.github.io/medtool-record-release/latest/latest.apk"
   },
-  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.36/medtool-record-v5.41.36-code205-release.apk",
-  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.36/medtool-record-v5.41.36-code205-release.apk",
-  "signature": "nW_jjEaRrvPNLKIsVA6Oi4aVDE8xy4AoQtzgN3gDexRYYaVQl1pJv8QpCnLJFzui0t9xsZ4z1J9oByI0OtlYNw"
+  "githubReleaseUrl": "https://github.com/medtool-release/medtool-record-release/releases/tag/v5.41.38",
+  "githubApkUrl": "https://github.com/medtool-release/medtool-record-release/releases/download/v5.41.38/medtool-record-v5.41.38-code207-release.apk",
+  "signature": "qsGr0TfvNoxw8rQVspDZNyCDRwUpdgIDgE3JAei_XbhgbQm71RZatGuQ5uSWw2nLYFE_401yMmP2XRXgjGxlkQ"
 }
