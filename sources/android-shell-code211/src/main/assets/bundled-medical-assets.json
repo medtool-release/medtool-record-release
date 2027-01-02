@@ -1,0 +1,105 @@
+{
+  "version": "code194-20270102.1",
+  "updatedAt": "2027-01-02",
+  "note": "本文件仅记录 APK 内置公共医学资源的来源、校验值和导入边界。ZIP 被 .gitignore 忽略时不影响本地构建；发布前必须从本文件登记的本地候选路径复制并再次校验 SHA256。资源均为公共医学库/示例模板，不含患者数据。OCR 模型、中文语言包、WASM/ONNX/Tesseract 运行时不进入主 APK；当前无可发布、已签名且完成运行时适配的 OCR 资源包。",
+  "assets": [
+    {
+      "id": "icd10",
+      "file": "icd10-medical-insurance-v2-20270101.zip",
+      "sourceCandidate": "/home/user/Doubao/chats/38462738330906626/release-update-center-v542/modules/icd10-medical-insurance-v2-20270101.zip",
+      "size": 3331497,
+      "sha256": "e3de07ba70265398e661202c38fc447fff709f8b45a7a23dfef55debfdd1d8ee",
+      "importPolicy": "首启优先本地导入；成功后更新中心显示已导入计数/待核对，失败显示重试与手动 ZIP。"
+    },
+    {
+      "id": "lab_templates",
+      "file": "lab-entry-templates-20270101.zip",
+      "sourceCandidate": "/home/user/Doubao/chats/38462738330906626/release-update-center-v542/modules/lab-entry-templates-20270101.zip",
+      "size": 2377,
+      "sha256": "82cc0f61951ece72205b8d11365f880868ecea0ad184b810c729592beef4f834",
+      "importPolicy": "仅为空白/示例 CSV 速录模板，不是用户医院真实检验目录；按需导入/恢复，不覆盖用户已录入检验项。"
+    },
+    {
+      "id": "textbook",
+      "file": "textbook-grassroots-v2-14books-20270101.zip",
+      "size": 10598730,
+      "sha256": "3864689f12fdc3f131c647049e8899ae6e92043f49adb533bf28782b552d2e6f",
+      "importPolicy": "随包内置，首启/版本不一致时按 bookId 原子替换本地教材；同时支持 Git 清单在线升级（自动后台校验下载替换，无手动选包/下载按钮）。",
+      "libraryVersion": "20270102.1"
+    },
+    {
+      "id": "drg",
+      "file": "drg30-core-dictionary-20270101.zip",
+      "sourceCandidate": "/home/user/Doubao/chats/38462738330906626/release-update-center-v542/modules/drg30-core-dictionary-20270101.zip",
+      "size": 76386,
+      "sha256": "fe9a1140dd954896d2a941e46a5dc8bd306c79abed40f09ad1276988c4cb9dd8",
+      "importPolicy": "按需保存/导入原始字典；当前不提供完整 DRG→ICD 映射、医保分组计算或自动编码。"
+    },
+    {
+      "id": "dip",
+      "file": "dip-grassroots-first-batch-20261008.zip",
+      "sourceCandidate": "/home/user/Doubao/chats/38462738330906626/release-update-center-v542/modules/dip-grassroots-first-batch-20261008.zip",
+      "size": 16386,
+      "sha256": "eddfce08ae0cab6308e99f376b994e90c2a115b6f55fbd8586c508ce431cd93d",
+      "importPolicy": "仅 127 条基层第一批子集，不是完整 DIP 字典；不能替代医保分组/编码审核。"
+    },
+    {
+      "id": "ocr",
+      "file": "",
+      "sourceCandidate": "",
+      "size": 0,
+      "sha256": "",
+      "importPolicy": "不内置主 APK、不首启下载、不后台重试；仅在用户主动下载已签名校验包或手动导入 ZIP 时处理。当前真实模型/语言包/运行时未发布或未适配，UI 必须显示不可用，校验失败不得解压启用。"
+    }
+  ],
+  "centerLibrary": {
+    "schemaVersion": 1,
+    "libraryVersion": "20270102.1",
+    "versionCode": 2027010201,
+    "updatedAt": "2027-01-02T01:22:02Z",
+    "note": "中心文库在线升级清单：14本教材章节条目 + 药品副作用（仅不良反应）原文；不含患者数据或病历。",
+    "textbooks": {
+      "version": "20270102.1",
+      "versionCode": 2027010201,
+      "file": "textbooks/textbooks-14books-20270102.1.zip",
+      "bundledFile": "textbook-grassroots-v2-14books-20270101.zip",
+      "bundledSha256": "3864689f12fdc3f131c647049e8899ae6e92043f49adb533bf28782b552d2e6f",
+      "sha256": "3864689f12fdc3f131c647049e8899ae6e92043f49adb533bf28782b552d2e6f",
+      "size": 10598730,
+      "bookCount": 14,
+      "recordCount": 9199,
+      "sourcePdfSha256": {
+        "obstetrics_gynecology_v10": "cb2b0a63bc6c4a80562dedd29941d9875ae51cba281ae3ab3a6b1bea1ff32374",
+        "doctor_patient_communication_v3": "f5b42353c49b77d80ead89cfd6ce197f0f4d4289b1947c4a62bb12a23d651030",
+        "diagnostics_v10": "5c5198d99664db5bfe46029702d5e67f6be4b0fac8fe4f6ca986754b2c46b96d",
+        "pediatrics_v10": "f7a625ecbcdbb29fc9fe09952b7b4f2d47c7918337ebe6dd59c670956573082e",
+        "emergency_disaster_medicine_v4": "55ab2382278b9b7b514f4bbb342a2d91560d69643598527c2830537eff5c86ed",
+        "chinese_medicine_v10": "e8c630b1a1612f3fec299498d962016c3aacd42c0f2d0a898ab04ce3be8c6c46",
+        "dermatology_v10": "49313784a7b20ea26e41e456b8b407aa67ee4192a96324517ce1a8a0d0fc926c",
+        "pathology_v10": "ab05b412123d4f7d71379adc39d0c96fbc300d8339b71a52407d6560872f19a1",
+        "internal_medicine_v10": "c0bb559fa2c8448a54612f7edf751c9342df584d15ce90d0cf7e4f97bf852d78",
+        "surgery_v10": "6dcb90c23d1fa2c408f089943a2f9a68c76f712a1c97d5f05143693a74dc9624",
+        "clinical_pharmacology_v7": "1661d12609d5eb91d6a5267eb8702944aac560c0a14bcb35d7615c61020ca463",
+        "infectious_diseases_v10": "ac9147c7e3db8603dddf785a0b892cbbce5f3725f2ef079c647a48576cc17ece",
+        "psychiatry_v9": "c0ee049e050091448ba9c907119e02aa871d6c0488f1493ef2ef5d9d54e27d7c",
+        "anesthesiology_v5": "a53b1e06659759772b5a94d0e2329faf7d4678a2602a34305ec97f98e51efc6d"
+      }
+    },
+    "drugAdr": {
+      "version": "20270102.1",
+      "versionCode": 2027010201,
+      "file": "drug-adr/drug-adr-20270102.1.jsonl.gz",
+      "bundledFile": "drug-adr-20270102.1.jsonl.gz",
+      "bundledSha256": "5986af4321ca7a465d394e8d6fe5ba51f40a8c7734e695e8046d82da2b8c26cf",
+      "sha256": "5986af4321ca7a465d394e8d6fe5ba51f40a8c7734e695e8046d82da2b8c26cf",
+      "size": 1368134,
+      "jsonlSha256": "e27949f3f219443996d6016a7c953d6e57dc223204bfac7adcdba0b2d1c9d68d",
+      "recordCount": 15445,
+      "availableCount": 8478,
+      "unknownOrMissingCount": 6967,
+      "extractVersion": "adr-only-excel-v1-20270102",
+      "sourceExcelSha256": "79c3a086f7d71916891a21d21bfda84c5b51aecb8039edae4203b5ff3dffb58d",
+      "scope": "仅不良反应（副作用说明）原文"
+    }
+  }
+}
